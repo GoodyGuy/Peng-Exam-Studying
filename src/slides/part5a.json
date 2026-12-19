@@ -1,0 +1,645 @@
+{"part": 5, "questions": [
+  {"slide": 4, "area": "IV", "topic": "Tendering: mistaken bid",
+   "q": "The deadline for submitting or revising bids passed yesterday. Today you discover an error in how you worked out your price, and the number you submitted is far too low. Most likely",
+   "o": [
+    "You may pull the bid, provided the price was so absurdly low that the error was obvious AND you can show you could not possibly earn a profit at it",
+    "You may pull the bid, provided you can show the error was an honest one",
+    "You may pull the bid, unless a tender deposit went in with it",
+    "You may not pull the bid"
+   ],
+   "a": 3,
+   "why": "Submitting a compliant bid creates a preliminary contract with the owner (often called Contract A, from the Supreme Court's Ron Engineering decision), and its usual terms make the bid irrevocable once tenders close, honest pricing mistakes included. Proving the mistake was genuine does not release you, and a tender deposit is what you stand to lose, not the thing that binds you. The first option is the tempting one because an owner cannot snap up a bid whose error is plain on its face, but that is a narrow limit on the owner, not a right to withdraw, and there is no 'no possible profit' test.",
+   "hint": "Think about what legal relationship comes into existence the moment a bid goes in under the tender rules.",
+   "refs": ["TEXT_LAW"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 5, "area": "IV", "topic": "Tendering: undisclosed criteria",
+   "q": "You are the owner's consultant on a construction project. You wrote the plans and specifications that contractors bid on, helped screen bidders on technical grounds so that only approved firms could go on to submit a price, and must now assess the price bids and help the owner, a municipality, choose the winner. Before you give your recommendation, a municipal councillor points out that the low bidder is from outside the municipality and says the job should go to a local firm instead, perhaps by now removing an item the plans called for so that the lowest local bidder becomes the lowest overall. The call for bids said nothing about preferring local bidders and nothing about whether the owner may or may not cancel the bid. Likely,",
+   "o": [
+    "The lowest local bidder can get the contract, since we are free to judge bids on whatever basis we choose",
+    "The lowest local bidder can get the contract, but only if we now remove an item from the requirements",
+    "The lowest local bidder cannot get the contract, but we can cancel the bid and call a new one after stating that the lowest local bidder will be preferred",
+    "None of the above will work, AND each of them would leave us personally liable to the true low bidder for its lost profit"
+   ],
+   "a": 2,
+   "why": "Once bids are in, the owner owes every compliant bidder fair and equal treatment and must judge the bids only on the criteria the tender documents disclosed, so an unstated local preference, or a scope change made after opening to produce a different winner, breaches that duty. With nothing in the documents preventing it, the clean route is to cancel and re-tender with the preference stated up front. The last option overreaches: a claim for breach of the bidding contract lies against the owner, not against the consultant personally. In real life a bad-faith cancellation can still be attacked, and trade agreements restrict local preferences on larger public procurements.",
+   "hint": "Bids may only be judged on rules the bidders were told about before they bid.",
+   "refs": ["TEXT_LAW", "CFTA"],
+   "confidence": "medium", "flag": "Runner-up is option 3. Option 2 assumes a good-faith cancellation and a procurement below trade-agreement thresholds; stem left as on the slide."},
+
+  {"slide": 6, "area": "IV", "topic": "Privacy law: PIPEDA",
+   "q": "Because of COVID-19, a dental practice in Toronto makes patients complete a health-screening questionnaire before an appointment. To keep physical distancing at a maximum, the questionnaire is sent and returned by email, through a server hosted in Washington. This arrangement likely means the practice must meet the requirements of:",
+   "o": [
+    "FIPPA, Ontario's Freedom of Information and Protection of Privacy Act",
+    "PIPEDA, Canada's Personal Information Protection and Electronic Documents Act",
+    "The federal Privacy Act",
+    "All of the above"
+   ],
+   "a": 1,
+   "why": "PIPEDA is the federal private-sector privacy law, and it reaches an organization whose handling of personal information in the course of commercial activity crosses a provincial or national border, as it does here with a server outside Canada. FIPPA binds Ontario public institutions and the Privacy Act binds federal government institutions, so neither applies to a private clinic, which rules out 'All of the above'. (An Ontario health provider also answers to provincial health-privacy law, but that is not among the choices.)",
+   "hint": "Sort the three statutes by who they bind: private businesses, provincial public bodies, or federal government bodies.",
+   "refs": ["PIPEDA"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 7, "area": "V", "topic": "Who makes engineering law",
+   "q": "Ultimate responsibility for the laws that regulate the engineering professions rests with:",
+   "o": [
+    "The Government of Canada",
+    "The governments of the provinces and territories",
+    "The engineers themselves",
+    "The engineering associations"
+   ],
+   "a": 1,
+   "why": "Professions fall under provincial and territorial legislative power, so each province or territory passes its own engineering statute; in Ontario that is the Professional Engineers Act. The associations administer those statutes and engineers run the associations, but neither is ultimately responsible for the law itself. The trap is mixing up who makes the law with who carries out the regulating.",
+   "hint": "The question is about the laws, not about who applies them day to day.",
+   "refs": ["PEA", "CONSTITUTION:s. 92(13)"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 8, "area": "I", "topic": "Self-regulating profession",
+   "q": "Regulating the engineering professions is carried out by:",
+   "o": [
+    "The Government of Canada",
+    "The provincial or territorial government",
+    "The engineers themselves",
+    "Nobody"
+   ],
+   "a": 2,
+   "why": "Engineering is a self-regulating profession: the provincial statute hands licensing, standards and discipline to an association governed mostly by engineers (in Ontario, PEO, whose Council is largely elected by the members). The provincial government is the tempting choice because it passes the Act, but passing the law is not the same as doing the regulating.",
+   "hint": "The question is about who does the regulating, not about who passed the statute.",
+   "refs": ["PEA:s. 2(3)", "ENGCAN"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 9, "area": "V", "topic": "PEO Council selection",
+   "q": "The people who sit on PEO Council are chosen by:",
+   "o": [
+    "The Lieutenant Governor and the sitting PEO Council",
+    "PEO's members and the Lieutenant Governor",
+    "The sitting PEO Council and PEO's members",
+    "OSPE, the Ontario Society of Professional Engineers"
+   ],
+   "a": 1,
+   "why": "Section 3(2) of the Professional Engineers Act fills Council with members elected by the membership, plus members and lay people appointed by the Lieutenant Governor in Council. The sitting Council does not pick its successors, which removes both options that mention it, and OSPE is a separate advocacy society with no part in governing PEO.",
+   "hint": "Council has two kinds of seat: elected and appointed.",
+   "refs": ["PEA:s. 3(2)"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 10, "area": "II", "topic": "Paramount duty: limits",
+   "q": "The duty an engineer has to protect the public welfare means",
+   "o": [
+    "The employer's interests may be treated as irrelevant",
+    "The client's interests may be treated as irrelevant",
+    "Both of the above",
+    "None of the above"
+   ],
+   "a": 3,
+   "why": "Making public welfare paramount (Regulation 941 s. 77(2)(i)) settles which duty wins when duties collide; it does not erase the others. The same Code still demands fairness and loyalty to employers and clients (s. 77(1)(i)), so their interests are outranked in a conflict but never irrelevant. 'Both of the above' tempts anyone who reads paramount as meaning the only duty.",
+   "hint": "Paramount means first in rank, which is not the same as alone.",
+   "refs": ["REG:s. 77(2)(i)", "REG:s. 77(1)(i)"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 11, "area": "II", "topic": "Paramount duty: example",
+   "q": "Which action below best shows the importance of an engineer's duty to the public welfare?",
+   "o": [
+    "Ranking their employer above their client",
+    "Ranking themselves above their employer",
+    "Ranking the environment above their client",
+    "Ranking their employees above the environment"
+   ],
+   "a": 2,
+   "why": "Protecting the environment is part of protecting the public, and the duty to public welfare is paramount over what a client wants (Regulation 941 s. 77(2)(i)). The other three choices rank one private interest over another, or over the environment, and none of them puts the public first.",
+   "hint": "Find the one option in which something shared by everyone outranks a private interest.",
+   "refs": ["REG:s. 77(2)(i)", "TEXT_ETHICS"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 12, "area": "II", "topic": "Ethical versus legal duties",
+   "q": "As a matter of ethics, an engineer is required to",
+   "o": [
+    "Tell the government about any breach of environmental law by an employer, so as to protect the public welfare",
+    "Apply an engineer's seal wherever it is appropriate and keep their licence in good standing",
+    "Make sure that fellow practitioners in their office are not breaching the Professional Engineers Act, and report them if they are",
+    "All of the above"
+   ],
+   "a": 2,
+   "why": "The words to weigh are 'as a matter of ethics': the question wants a duty that comes from the Code of Ethics, and Regulation 941 s. 77(8) tells a practitioner to expose unprofessional, dishonest or unethical conduct by other practitioners before the proper tribunals. Sealing and keeping a licence in good standing are legal requirements, not Code duties, and going to government over 'any' employer violation overstates a duty that normally begins with raising the matter internally. 'All of the above' is the runner-up, defensible if every item is read as flowing from the paramount duty to the public, but it fails once one item is a legal requirement and another is overstated.",
+   "hint": "Separate what a statute or regulation orders you to do from what the Code of Ethics asks of you, and watch for absolute words.",
+   "refs": ["REG:s. 77(8)", "REG:s. 53"],
+   "confidence": "low", "flag": "Two defensible options: 2 (report fellow practitioners, s. 77(8)) and 3 (all of the above). Kept as ambiguous as the slide, which italicises 'ethically'."},
+
+  {"slide": 13, "area": "VI", "topic": "Consequences of unethical conduct",
+   "q": "Blatantly breaching the code of ethics will most likely result in",
+   "o": [
+    "PEO penalties such as losing your licence",
+    "PEO laying criminal charges",
+    "PEO suing you",
+    "No action of any kind by PEO"
+   ],
+   "a": 0,
+   "why": "A regulator answers serious unethical conduct through its discipline process, and the Discipline Committee can go as far as suspending or revoking a licence (Professional Engineers Act s. 28(4)). PEO has no power to lay criminal charges and does not sue members over ethics. 'No action' tempts those who know that in Ontario a breach of the Code alone is not misconduct (Regulation 941 s. 72(2)(g)), but blatant conduct will almost always also be disgraceful, dishonourable or unprofessional under s. 72(2)(j).",
+   "hint": "Think about which tools a professional regulator actually has, and which belong to the courts and the Crown.",
+   "refs": ["PEA:s. 28(4)", "REG:s. 72(2)(j)", "PEO_DISCIPLINE"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 14, "area": "V", "topic": "Regulator versus advocacy",
+   "q": "Which action below would do the least to fulfil PEO's purpose?",
+   "o": [
+    "Working with government so that legislation serves the best interests of the profession's members",
+    "Disciplining Ontario engineers who practise negligently",
+    "Issuing fines when people without a licence call themselves engineers",
+    "Writing detailed practice standards for biomedical engineering"
+   ],
+   "a": 0,
+   "why": "PEO's principal object is to regulate the practice of professional engineering so that the public interest is served and protected (Professional Engineers Act s. 2(3)). Shaping legislation for the benefit of members is advocacy, the work of a member-interest society such as OSPE. Discipline, action against unlicensed use of the title and practice standards are all regulatory work; the catch is that PEO does work with government on legislation, but for the public's benefit and not its members'.",
+   "hint": "Ask whose interests each activity serves.",
+   "refs": ["PEA:s. 2(3)", "OSPE"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 15, "area": "II", "topic": "Reviewing a colleague's work",
+   "q": "If your employer asks you to review another practitioner's [current] work without that practitioner knowing, you should",
+   "o": [
+    "Refuse this work no matter the circumstances",
+    "Accept if the other practitioner is incompetent or hates being told when their work is under review",
+    "Accept only if public safety urgently depends on it",
+    "Accept provided it is a project you are not working on, so your review can be independent"
+   ],
+   "a": 2,
+   "why": "Regulation 941 s. 77(7)(ii) says not to accept an engagement to review another practitioner's work for the same employer unless that practitioner knows, or their connection with the work has ended; the word 'current' rules out the second exception. Nothing in the Code makes incompetence, touchiness or your own independence an exception. A flat refusal is the literal reading and the runner-up, but the duty to public welfare is paramount (s. 77(2)(i)) and outranks a courtesy owed to a colleague, so an urgent safety need is the one thing that can justify going ahead.",
+   "hint": "Which single duty in the Code outranks every duty owed to a fellow practitioner?",
+   "refs": ["REG:s. 77(7)(ii)", "REG:s. 77(2)(i)", "GL_REVIEW"],
+   "confidence": "low", "flag": "Two defensible options: 2 (only for urgent public safety) and 0 (never). Kept as ambiguous as the slide."},
+
+  {"slide": 16, "area": "III", "topic": "Sealing outside your discipline",
+   "q": "When a project is being sealed, a civil engineer",
+   "o": [
+    "May never seal the mechanical engineering aspects",
+    "May seal the mechanical engineering aspects provided they have also obtained a mechanical engineering licence",
+    "May seal the mechanical engineering aspects provided they are competent to do so",
+    "May seal the mechanical engineering aspects provided a mechanical engineer has also reviewed the work for them"
+   ],
+   "a": 2,
+   "why": "The Ontario licence is not tied to a discipline, so there is no separate mechanical licence to obtain. The limit is competence: taking on work you are not competent to perform by training and experience is professional misconduct under Regulation 941 s. 72(2)(h), and sealing means you accept responsibility for that content. A second engineer's review is the tempting choice, but it neither supplies competence you lack nor is required when you have it.",
+   "hint": "The licence does not name a discipline, so look for what does limit the work you may take on.",
+   "refs": ["REG:s. 72(2)(h)", "GL_SEAL"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 17, "area": "II", "topic": "Foreign assignments: bribery",
+   "q": "An Ontario engineer is on a project in Libya for a global consulting firm headquartered in Canada. The engineer and the engineer's manager, who is also an Ontario P.Eng., recently met a Libyan government official who offered to make sure they won the contract in return for a bribe. The manager accepted, and afterwards told the engineer that this is how business is normally done here and that refusing would be culturally insensitive and not in the public's best interest. The engineer objected to the manager but gave way when threatened with losing the job. Once this comes to light,",
+   "o": [
+    "The manager, the consulting firm and the engineer could all lose their licence or certificate, be sued, and face criminal charges in both Libya and Canada.",
+    "The manager could face criminal charges in Libya, the manager and the engineer could lose their licences in Canada, and the consulting firm could face lawsuits, criminal charges and loss of its certificate in both Libya and Canada, with no other penalties for any of them.",
+    "The manager could face criminal charges in Libya, the manager and the engineer could lose their licences in Canada, and the consulting firm could face lawsuits and criminal charges in both Libya and Canada, with no other penalties for any of them.",
+    "The manager and the consulting firm could face criminal charges, lawsuits and loss of licence or certificate in Canada and Libya, but the engineer faces no consequences, having given way only after being threatened."
+   ],
+   "a": 0,
+   "why": "Bribing a foreign official is a crime where it happens and also in Canada under the Corruption of Foreign Public Officials Act, which reaches Canadian people and companies acting abroad. Everyone who took part or knowingly went along is exposed to prosecution, to civil claims and to PEO discipline against the licences and the firm's certificate of authorization, because Ontario practitioners answer to PEO for conduct outside the province. A threat to your job is not a defence, and the two middle options fail only on the small print limiting who can face what.",
+   "hint": "Local custom changes neither Canadian law nor the reach of your regulator, and pressure from a boss is not an excuse.",
+   "refs": ["TEXT_ETHICS", "REG:s. 72(2)(j)", "PEA:s. 28(4)"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 18, "area": "II", "topic": "Confidentiality versus public safety",
+   "q": "An engineer working as an independent contractor is doing soil tests for a client on land the client is interested in acquiring from its owner. In the course of the work the engineer finds a large, previously unknown uranium deposit on the land, and finds that it has formed a natural reactor. The engineer should:",
+   "o": [
+    "Tell the client about it.",
+    "Tell the owner about it.",
+    "Tell both the client and the owner about it.",
+    "Tell no one about it, buy the land personally, mine the uranium, and give all the profits to the fight against extreme poverty."
+   ],
+   "a": 2,
+   "why": "What an engineer learns on a client's job belongs to the client and is normally confidential, which is why a find that is merely valuable (gold, say) would be reported to the client alone. A natural reactor is different: it is a radiation hazard to whoever is on the land now, and the duty to public welfare is paramount and overrides confidentiality when silence leaves people at risk (Regulation 941 s. 77(2)(i) and s. 72(2)(c)). So the client is told because the engineer is its faithful agent, and the owner is told because the owner's safety is at stake. 'Client only' is the runner-up and would be right if the reactor detail were read as colour and not as a hazard.",
+   "hint": "Ask whether the find is only valuable or also dangerous, and to whom.",
+   "refs": ["REG:s. 77(2)(i)", "REG:s. 72(2)(c)", "TEXT_ETHICS"],
+   "confidence": "low", "flag": "Answer changed from the raw proposal 0 (client only) to 2 (client and owner): the 'natural reactor' detail signals a safety hazard that overrides confidentiality. Still two defensible options, 0 and 2; kept as ambiguous as the slide."},
+
+  {"slide": 19, "area": "II", "topic": "Escalation: first step",
+   "q": "You are an engineer employed by a gas turbine company, and you are on site to make sure the turbine is installed correctly for your client. While there, you see that the client's construction workers, who are explicitly another engineer's responsibility, have not installed the turbine correctly. Initially, you should:",
+   "o": [
+    "Talk over your concerns with the other engineer",
+    "Talk over your concerns with your employer",
+    "Talk over your concerns with your professional association",
+    "Report the infraction to the client and to the appropriate government authority"
+   ],
+   "a": 0,
+   "why": "The first rung of the usual escalation ladder is a direct conversation with the person responsible: it is the fastest way to get the fault fixed and it is the courtesy and good faith owed to another practitioner (Regulation 941 s. 77(7)(i)). Your employer is the runner-up, and is where you would go next, but the question asks what to do initially. The association, the client and government are for when the direct approach fails or the public is in immediate danger.",
+   "hint": "Who can fix this fastest, and who is owed the first chance to?",
+   "refs": ["REG:s. 77(7)(i)", "TEXT_ETHICS"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 20, "area": "II", "topic": "Escalation: faulty tests",
+   "q": "You are an engineer employed by a gas turbine company, and you are on site to make sure the turbine is installed correctly for your client. While there, you see that the client's technicians, who are explicitly another engineer's responsibility, have run the tests incorrectly, so that the turbine appears to deliver the required power when in fact it does not. Initially you should:",
+   "o": [
+    "Do nothing, since in the end it is their responsibility",
+    "Talk the situation over with the other engineer",
+    "Take a report about that engineer to your professional association",
+    "Report the infraction to the client and to the appropriate government authority"
+   ],
+   "a": 1,
+   "why": "A wrong test result that hides a shortfall cannot be left alone, because your own job on site is to see that the client gets a working installation. The first step is still to raise it with the engineer responsible so that it can be corrected. Reporting to the association, the client or government before that conversation skips the step the escalation ladder starts with, and so far the facts show an error by technicians, not unprofessional conduct by the engineer.",
+   "hint": "Nothing yet shows that the responsible engineer even knows about the problem.",
+   "refs": ["REG:s. 77(7)(i)", "TEXT_ETHICS"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 21, "area": "II", "topic": "Escalation: proposed cover-up",
+   "q": "You are an engineer employed by a gas turbine company, and you are on site to make sure the turbine is installed correctly for your client. While there, you see that the client's technicians, who are explicitly another engineer's responsibility, have run the tests incorrectly, so that the turbine appears to deliver the required power when in fact it does not. You raise it with the other engineer, who tells you he has no budget to redo the tests or correct the installation, but that he will keep quiet about it if you will. Initially you should:",
+   "o": [
+    "Do nothing, since in the end it is their responsibility",
+    "Ask that the engineer pay your company compensation for looking the other way",
+    "Report the infraction to the relevant government authority",
+    "Report the infraction to the client and to the professional association"
+   ],
+   "a": 3,
+   "why": "The direct conversation has failed and the other engineer has proposed a cover-up, so the matter moves up the ladder. The client is the party being misled about what it is getting and must be told, and an engineer's offer to conceal false test results is the kind of dishonest conduct that Regulation 941 s. 77(8) says to expose before the proper tribunal, meaning the association. Government is the runner-up, but nothing in the facts points to a public hazard or to a breach of a law that a government body enforces; staying quiet or taking payment would make you part of the concealment.",
+   "hint": "The friendly conversation has been tried; ask who is being deceived and who polices an engineer's honesty.",
+   "refs": ["REG:s. 77(8)", "TEXT_ETHICS", "PEO_COMPLAINTS"],
+   "confidence": "medium", "flag": "Runner-up is option 2 (government authority); stem left as on the slide."},
+
+  {"slide": 22, "area": "V", "topic": "Firms practising without permit",
+   "q": "A company offers technical design services for hire, but it does not describe itself as an engineering firm. This company:",
+   "o": [
+    "Must have a permit to practice from its provincial regulator, or it is breaking the law",
+    "Must have a permit to practice from its provincial regulator, or it is guilty of professional misconduct",
+    "Must have a permit to practice from its provincial regulator, or it is liable for damages",
+    "Has no need of a permit to practice"
+   ],
+   "a": 0,
+   "why": "What triggers the requirement is offering engineering services to the public, not the name on the door. In Ontario the permit is called a certificate of authorization: Professional Engineers Act s. 12(2) requires one and s. 40(1) makes offering services without it an offence, so the consequence is breaking the law. Professional misconduct applies only to people and firms already inside the regulator's system, and damages depend on someone actually suffering a loss. 'No permit needed' is the runner-up and would be right only if the design work fell outside the practice of engineering.",
+   "hint": "Decide first whether the label a firm gives itself changes what it is actually doing, then ask what kind of wrong an outsider to the profession can commit.",
+   "refs": ["PEA:s. 12(2)", "PEA:s. 40(1)"],
+   "confidence": "medium", "flag": "'Technical design services' is left as vague as on the slide; the answer assumes they fall within the practice of engineering. 'Permit to practice' is the national (Alberta) term; Ontario's is certificate of authorization."},
+
+  {"slide": 23, "area": "II", "topic": "Conflict of interest: remedy",
+   "q": "The usual way to resolve a conflict of interest situation is to:",
+   "o": [
+    "Keep it secret",
+    "Stop work on that project",
+    "Disclose your situation to every relevant party",
+    "Disclose your situation to the right person at your provincial association"
+   ],
+   "a": 2,
+   "why": "Secrecy is what makes a conflict of interest harmful, so the standard cure is prompt and full disclosure to everyone affected, who can then decide whether you carry on. Regulation 941 s. 72(2)(i) makes failure to disclose professional misconduct, and s. 77(3) and (4) of the Code require disclosure to employer and client. Withdrawing is the runner-up: it is needed in badly compromised cases, but it is not the usual answer, and the association is not a party whose interests are affected.",
+   "hint": "Note the word 'usual', and ask what exactly makes a conflict of interest dangerous.",
+   "refs": ["REG:s. 72(2)(i)", "REG:s. 77(4)"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 24, "area": "V", "topic": "Certificate of authorization requirements",
+   "q": "Delgado Engineering Consulting offers environmental impact consulting on wastewater. In Ontario,",
+   "o": [
+    "It needs a licence, a C of A, and professional liability insurance",
+    "It needs a C of A, at least one responsible consulting engineer on staff, and professional liability insurance or an exemption from it",
+    "It needs a C of A, any reasonably skilled responsible holder of a licence, temporary licence or limited licence on staff, and professional liability insurance or an exemption from it",
+    "It needs a C of A, any reasonably skilled responsible holder of a licence, temporary licence or limited licence on staff, and MUST have professional liability insurance"
+   ],
+   "a": 2,
+   "why": "A firm that offers engineering services to the public needs a certificate of authorization (Professional Engineers Act s. 12(2)) and must name a holder of a licence, temporary licence or limited licence who takes responsibility for and supervises the services (Regulation 941 s. 47). Regulation 941 s. 74 requires professional liability insurance but lists exemptions, one of them for pollution hazards, so 'MUST' is wrong. 'Consulting engineer' is a separate designation needed only to use that title, and the certificate, not a licence, is what the firm itself holds.",
+   "hint": "Three things to check in each option: what the firm holds, who may be the responsible person, and whether insurance is absolute.",
+   "refs": ["PEA:s. 12(2)", "REG:s. 47", "REG:s. 74(2)"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 25, "area": "II", "topic": "Duty to report an employer",
+   "q": "Your employer knowingly adds gluten to its food products beyond the legal limit and hides this from the government. Your manager, who also owns the company, says they know what they are doing and tells you to just ignore it. No further information seems able to change the manager's mind. Personally, you think the gluten laws are wrong and that the practice poses no threat. You should:",
+   "o": [
+    "Work overtime to redesign the process so that it secretly uses a legal gluten substitute",
+    "Tell the government what the company is doing",
+    "Do as your manager says, out of duty to your employer",
+    "Disregard the gluten laws, out of your duty to the public"
+   ],
+   "a": 1,
+   "why": "The manager is the owner, so there is no higher level inside the company to take this to, and the conduct is a knowing, concealed breach of a law made to protect the public. The duty to public welfare is paramount (Regulation 941 s. 77(2)(i)), and an engineer's private view that a law is mistaken does not license ignoring it. A secret redesign is the tempting 'fix', but it is done without authority and leaves the breach hidden.",
+   "hint": "Check how many rungs of the internal ladder are left, and whether your personal opinion of a law changes your duty to it.",
+   "refs": ["REG:s. 77(2)(i)", "TEXT_ETHICS"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 26, "area": "II", "topic": "Purpose of the code",
+   "q": "The principal intended use of the code of ethics is to",
+   "o": [
+    "decide whether a professional is guilty of negligence",
+    "help in appreciating the value of a meaningful professional life",
+    "help in working out the right course of action in hypothetical situations",
+    "help in working out the right course of action in actual work situations"
+   ],
+   "a": 3,
+   "why": "A code of ethics is a working guide: it states the duties a practitioner has to weigh when deciding what to do on a real job. Negligence is judged against a standard of care by a court or a discipline panel, not against the code, and the code is not a philosophy text. The 'hypothetical' option is the near miss, since the code is studied through invented cases but is written to govern real conduct.",
+   "hint": "Think about when a practising engineer would actually reach for the code.",
+   "refs": ["REG:s. 77", "TEXT_ETHICS"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 27, "area": "II", "topic": "Environmental dilemma: worst option",
+   "q": "You have just been hired as chief engineer of a paper mill near a remote village in Northern Ontario. The town depends on the mill staying open, because the mill employs everyone in town, directly or indirectly. Once on the job you find that the mill has been discharging a hazardous substance into a local river beyond legal limits, and that the government authorities do not know of the discharge. When you report this to your manager, she tells you the mill is only barely profitable and that head office would close it sooner than spend what is needed to upgrade it to meet environmental standards. The worst thing you could do is to:",
+   "o": [
+    "Stop the discharge at once",
+    "Consult the town council to find out what the town would prefer to do in the circumstances",
+    "Ask the government for permission to keep the mill running as-is until an economic alternative can be found",
+    "Stay quiet and carry on as-is so that the townspeople keep their jobs"
+   ],
+   "a": 3,
+   "why": "The question asks for the worst choice, not the best. Saying nothing while an illegal hazardous discharge continues abandons the paramount duty to public welfare (Regulation 941 s. 77(2)(i)), is a failure to act to correct or report a danger to the public (s. 72(2)(c)), and makes the engineer part of a continuing offence. Each of the other choices, whatever its cost, either stops the harm or brings it into the open.",
+   "hint": "Read the last line of the stem twice before you look at the options.",
+   "refs": ["REG:s. 77(2)(i)", "REG:s. 72(2)(c)", "EPA"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 28, "area": "V", "topic": "Professional society's role",
+   "q": "A professional society is mostly about:",
+   "o": [
+    "Protecting the public by making sure unlicensed people are stopped from practising",
+    "Making sure people seeking licensure meet adequate standards",
+    "Binding its practitioners to a distinctive code of ethics and a high standard of personal honour and professional integrity in their dealings with employers, clients, the public and fellow practitioners",
+    "Offering members professional development opportunities that help them improve their career prospects"
+   ],
+   "a": 3,
+   "why": "A professional society such as OSPE exists to serve its members through advocacy, member services and professional development. The first three choices describe what a regulator such as PEO does for the public: enforcement against unlicensed practice, admission standards and a binding code of ethics. The code-of-ethics option is the near miss because it sounds like the definition of a profession, but binding practitioners to a code is the regulator's job, not a society's.",
+   "hint": "A society and a regulator are different bodies; decide which one each option describes.",
+   "refs": ["OSPE", "PEA:s. 2(3)"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 29, "area": "V", "topic": "Moonlighting: licences needed",
+   "q": "You have a full-time job with a company that designs telecom equipment, and you add to your income on evenings and weekends by consulting part time for telecom companies on how to solve their problems. In that part-time consulting you sometimes recommend equipment made by your full-time employer. Typically, to do this work you would need",
+   "o": [
+    "no licensing, because telecom is federally regulated",
+    "a licence to practise engineering",
+    "a licence to practise engineering plus a Certificate of Authorization (C of A)",
+    "a licence to practise engineering, a C of A, and professional liability insurance that you either carry or have been exempted from needing"
+   ],
+   "a": 3,
+   "why": "Offering engineering services to the public in your own right, even part time, needs a certificate of authorization as well as the licence (Professional Engineers Act s. 12(2)), and a certificate holder must carry professional liability insurance unless an exemption in Regulation 941 s. 74(2) applies. The licence-plus-certificate option is the near miss because it stops one requirement short. Federal regulation of the telecom industry does not displace provincial regulation of the profession.",
+   "hint": "Your consulting clients are 'the public', and the business licence comes with a condition attached.",
+   "refs": ["PEA:s. 12(2)", "REG:s. 74", "PEO_COFA"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 30, "area": "II", "topic": "Moonlighting: disclosure",
+   "q": "You have a full-time job with a company that designs telecom equipment, and you add to your income on evenings and weekends by consulting part time for telecom companies on how to solve their problems. In that part-time consulting you sometimes recommend equipment made by your full-time employer. That means you must disclose conflicts of interest to",
+   "o": [
+    "the clients you consult for",
+    "your full-time employer",
+    "both of the above",
+    "none of the above"
+   ],
+   "a": 2,
+   "why": "Recommending your own employer's products to consulting clients is a conflict that both sides are entitled to know about. Regulation 941 s. 77(5) requires an employee-engineer doing outside work to tell clients in writing about their employee status and to inform the employer of the work, and s. 72(2)(i) makes an undisclosed prejudicial interest professional misconduct. Telling only the clients is the near miss, because the employer's interests are affected as well.",
+   "hint": "Count the parties whose trust in your judgment could be affected by the arrangement.",
+   "refs": ["REG:s. 77(5)", "REG:s. 72(2)(i)"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 31, "area": "IV", "topic": "Tort: what liability needs",
+   "q": "For tort liability there must be",
+   "o": [
+    "an absence of effective liability-limiting provisions",
+    "consideration",
+    "physical injury",
+    "a greater burden of proof than breach of contract"
+   ],
+   "a": 0,
+   "why": "Liability in tort needs a duty of care, a breach of the standard of care and resulting damage, and it can be defeated by an effective disclaimer or limitation of liability, so the awkwardly worded first option is true. Consideration belongs to contract, and the damage can be purely financial. The burden-of-proof option is the runner-up because tort is often harder to prove in practice, but the legal burden is the same balance of probabilities for both kinds of civil claim.",
+   "hint": "Eliminate what belongs to contract law and what is too narrow, then ask what can stop a duty of care from arising at all.",
+   "refs": ["TEXT_LAW"],
+   "confidence": "medium", "flag": "Runner-up is option 3 (burden of proof); kept as worded on the slide."},
+
+  {"slide": 32, "area": "IV", "topic": "Business forms: owner liability",
+   "q": "When an engineering firm is sued and goes bankrupt, the owner will lose personal wealth to cover the firm's debts...",
+   "o": [
+    "Whatever the business form and whether or not there was negligence",
+    "If there was negligence, whatever the business form",
+    "If the business was not a corporation, whether or not there was negligence",
+    "Only where there was negligence and the business is not a corporation"
+   ],
+   "a": 2,
+   "why": "Whether an owner's personal assets stand behind the firm's debts depends on the form of the business. A sole proprietor or general partner has unlimited liability for the firm's debts whatever caused them, while a corporation is a separate legal person whose shareholders normally risk only what they invested. Negligence decides whether the firm owes the debt in the first place, not whose pocket it comes from, which is why the last option is a near miss.",
+   "hint": "Two variables appear in the options; only one of them decides whose assets pay the firm's debts.",
+   "refs": ["TEXT_LAW", "PARTNERSHIPS", "OBCA"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 33, "area": "III", "topic": "ISO environmental standard",
+   "q": "An industrial plant wants to be sure it has eliminated all the pollution it can, complied with every relevant environmental regulation, and generally done a good job of being environmentally responsible. The most appropriate standard for the company to implement for this goal is:",
+   "o": [
+    "ISO 9000",
+    "ISO 9001",
+    "ISO 14000",
+    "ISO 31000"
+   ],
+   "a": 2,
+   "why": "ISO 14000 is the family of environmental management standards, with ISO 14001 setting out the management system itself. ISO 9000 and ISO 9001 deal with quality management and ISO 31000 with risk management; two quality numbers sit side by side in the list to pull you toward the more familiar series.",
+   "hint": "Three management topics, three number series: quality, environment and risk.",
+   "refs": ["TEXT_ETHICS"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 34, "area": "III", "topic": "ISO risk standard",
+   "q": "ISO 31000 is a family of standards concerned with",
+   "o": [
+    "Regulatory compliance",
+    "Risk management",
+    "Quality assurance",
+    "Environmental management"
+   ],
+   "a": 1,
+   "why": "ISO 31000 is the international standard for risk management: setting up ways to identify risks and to reduce both their likelihood and their impact. Quality belongs to the ISO 9000 series and environmental management to the ISO 14000 family; the numbers are easy to swap, which is the whole difficulty here.",
+   "hint": "It is the highest-numbered of the three series a candidate is expected to know.",
+   "refs": ["TEXT_ETHICS"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 35, "area": "IV", "topic": "Tort: who can recover",
+   "q": "An engineer whose design of an industrial process was negligent would likely be liable to:",
+   "o": [
+    "A customer who read about the accident in the newspaper",
+    "A third-party company to which the engineer disclaimed responsibility and which later bought the process",
+    "The client, if the process injured it only financially",
+    "All of the above"
+   ],
+   "a": 2,
+   "why": "The client is owed a duty of care (and has a contract), and a purely financial loss is recoverable damage, so the client can recover. Someone who only read about the accident suffered no loss caused by the engineer, and an effective disclaimer given to a third party defeats the duty of care to that party. With two choices failing, 'All of the above' fails too; the trap is assuming that a money-only loss does not count.",
+   "hint": "Test each claimant against the three parts of negligence: a duty owed, a breach, and a loss caused by it.",
+   "refs": ["TEXT_LAW"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 36, "area": "IV", "topic": "Directors' duties",
+   "q": "A corporation's director",
+   "o": [
+    "Owes a duty to act in the corporation's best interest",
+    "Is obliged to act with due diligence",
+    "May have to surrender personal profits to the corporation after failing to disclose a conflict of interest",
+    "All of the above"
+   ],
+   "a": 3,
+   "why": "Directors owe the corporation a fiduciary duty to act honestly and in good faith in its best interests and a duty of care to act as a reasonably prudent person would (Ontario Business Corporations Act s. 134(1)). A director with an interest in a corporate transaction must disclose it, and one who does not can be made to account to the corporation for the profit (s. 132). All three statements are therefore true, and stopping at the first one that looks right is the mistake.",
+   "hint": "Directors owe both loyalty and care, and loyalty has a remedy attached.",
+   "refs": ["OBCA:s. 134(1)", "OBCA:s. 132", "TEXT_LAW"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 37, "area": "III", "topic": "Speaking to the media",
+   "q": "An engineer's employer finds itself at the centre of a legal scandal over a government project the engineer was working on. If the engineer was personally involved in the potential wrongdoing, and a reporter approaches the engineer for comment, then the engineer should",
+   "o": [
+    "Decline to comment and send the reporter to the company's PR office",
+    "Comment only on the technical aspects they know about",
+    "Give their full opinion of the right thing for a company to do in such a situation, so as to educate the public on best practices",
+    "Take the opportunity to confess to any potential personal wrongdoing they committed"
+   ],
+   "a": 0,
+   "why": "With a legal dispute under way and the engineer personally implicated, anything said to the press risks breaching the confidentiality owed to the employer (Regulation 941 s. 77(3)) and prejudicing the proceedings, so the right move is to decline and point the reporter to the company's spokesperson. 'Technical aspects only' is the runner-up, but the technical details of a disputed project are still the employer's confidential information. Admissions belong before the proper legal or regulatory body, not in the media.",
+   "hint": "Ask whose information this is, and which forum is the right place for an admission.",
+   "refs": ["REG:s. 77(3)", "TEXT_ETHICS"],
+   "confidence": "medium", "flag": "Runner-up is option 1 (technical aspects only); stem left as on the slide."},
+
+  {"slide": 38, "area": "II", "topic": "Identifying an ethical theory",
+   "q": "Sr. Engineer Alpha is wrapping up for the day and about to begin her weekend when Jr. Engineer Beta phones, worried about the design certification they have just released. Beta has realized that the uncertainty stated on the form was not accurate enough: Beta's measurement was in fact good to 3 significant figures, not the 2 given in the report. Beta therefore worries that the report does not fully represent all the information their firm determined and should be corrected. Alpha realizes that, for the part of the report Beta is concerned about, reporting fewer significant figures than were measured will make no difference, because the measurement was very far inside tolerance. Alpha also reasons that sending out a correction over something so trivial would cause significant public cost and would be in nobody's best interest. But Alpha believes too that Beta will not be able to drop the concern, and that brushing it off would only leave Beta more frustrated and hurt Beta's ability to do good, detailed engineering work in future. Before deciding, Alpha thinks of Omega, a former manager she greatly admires, and asks herself: what would Omega do in this situation? Following the example of the Omega she imagines, Alpha tells Beta, \"You're absolutely right - I'll correct the report right away! Thanks for catching it, and have a great weekend!\" Beta relaxes and has a good weekend, and Alpha never sends the correction. Alpha's ethical reasoning in this situation is most closely aligned with:",
+   "o": [
+    "Human rights ethics",
+    "Virtue ethics",
+    "Duty ethics",
+    "Utilitarian ethics"
+   ],
+   "a": 1,
+   "why": "Alpha settles the matter by asking what an admired person would do and copying that person, which is how virtue ethics works: right action follows from being, or imitating, a person of good character. The story is full of costs and benefits to pull you toward utilitarianism, the runner-up, but the stem says the decision came from following her imagined role model, not from adding up outcomes. The question asks which theory matches her reasoning, not whether telling Beta something untrue was acceptable.",
+   "hint": "Ignore what Alpha did and look only at the last thing she consulted before deciding.",
+   "refs": ["TEXT_ETHICS"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 39, "area": "III", "topic": "Engineering managers' duties",
+   "q": "Managers in engineering",
+   "o": [
+    "Should technically do their subordinates' work for them whenever they would be more competent at it than the subordinate",
+    "Should coach interested subordinates on professional development opportunities",
+    "Have no obligation to keep up their technical competence",
+    "Do not need to be licensed in most provinces"
+   ],
+   "a": 1,
+   "why": "Helping subordinates develop is part of a manager's professional role: the Code of Ethics calls for providing opportunity for the professional development and advancement of associates and subordinates (Regulation 941 s. 77(7)(v)). A manager delegates and supervises instead of taking the work over, must stay competent enough to be responsible for what is supervised, and managing engineering work is itself engineering practice that needs a licence. The 'do it for them' option is the near miss, because being more capable is not a reason to stop delegating.",
+   "hint": "Three options describe a manager stepping back from a professional obligation; one describes meeting it.",
+   "refs": ["REG:s. 77(7)(v)", "GL_PRACTICE"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 40, "area": "II", "topic": "Review: knowledge, not consent",
+   "q": "Your boss asks you to check the calculations a colleague made for a pressure vessel design, because you have expertise in pressure vessel design and your colleague has had problems at home and seems distracted. The colleague hears about this and is insulted, tells you that he does not consent to the review, and says you should delete the email containing the technical material instead of reviewing it. You should:",
+   "o": [
+    "Review the documents in spite of these protests",
+    "Review the documents only if your colleague later changes his mind",
+    "Review the documents only if public safety urgently depends on it",
+    "Review the documents only if your colleague changes his mind OR public safety urgently depends on it"
+   ],
+   "a": 0,
+   "why": "Regulation 941 s. 77(7)(ii) requires that the other practitioner know about the review; it does not require consent. The colleague plainly knows, so the condition is met and the employer is entitled to have a pressure vessel design checked. The last option is the most tempting because it sounds balanced, but like the two before it, it adds a consent or urgency condition the Code does not contain.",
+   "hint": "Check exactly which word the Code of Ethics uses about the other practitioner: is it knowledge or is it agreement?",
+   "refs": ["REG:s. 77(7)(ii)", "GL_REVIEW"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 41, "area": "IV", "topic": "Securities law: insider tipping",
+   "q": "You work as a research engineer at a Canadian aerospace company that is developing an efficient new jet engine design that promises to revolutionize air travel. To attract investment, the company puts out a press release that optimistically describes the benefits that could follow if the technology succeeds and notes that its engineering team is working on final tests toward implementing it soon. You are on that team, and while going over some calculations ahead of the tests you realize that a co-worker substantially miscalculated a critical parameter early on. Fixing it will set the company back at least 6 months and puts in doubt whether the technology will ever succeed. That evening, at a family dinner for your father's birthday, you vent about the bad news over the meal. Right after dinner your brother goes online and sells the $5000 in shares he held in your company. What probably follows is,",
+   "o": [
+    "Nothing, because your company has failed in its obligation to maintain its prospectus",
+    "Nothing, because you sold no shares in the company yourself and are not responsible for what your brother does",
+    "Possible professional misconduct charges against you for disclosing confidential information, but no other consequences",
+    "Criminal charges, with possible jail time, for both you and your brother"
+   ],
+   "a": 3,
+   "why": "Passing material non-public information to someone else is tipping, and trading on it is insider trading; both are offences under provincial securities law and section 382.1 of the Criminal Code and can bring fines and imprisonment, so both siblings are exposed. The misconduct option is the near miss: the engineer did breach the confidentiality owed to the employer, but the words 'no other consequences' make it wrong. Not trading yourself is no defence to tipping.",
+   "hint": "Two different acts happened at and after that dinner, and the law has a name for each.",
+   "refs": ["CRIMINAL:s. 382.1", "REG:s. 77(3)", "TEXT_LAW"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 42, "area": "IV", "topic": "Construction liens: claimants",
+   "q": "A lien is not available to",
+   "o": [
+    "An owner, after the general contractor fails to perform its work",
+    "An architect who has not been paid for design work",
+    "An electrician who has not been compensated for materials",
+    "None of the above"
+   ],
+   "a": 0,
+   "why": "A construction lien is a claim against the owner's interest in the land by someone who supplied services or materials to improve it and was not paid (Ontario Construction Act s. 14(1)). An owner has no need and no right to lien their own land; the remedy against a defaulting contractor is a claim for breach of contract or a call on a performance bond. Unpaid designers and trades can both claim, so 'None of the above' is wrong, and the double negative is the trap.",
+   "hint": "A lien attaches to land; ask who already owns it.",
+   "refs": ["CONSTRUCTION:s. 14(1)", "TEXT_LAW"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 43, "area": "III", "topic": "Risk management: whose job",
+   "q": "Principally, responsibility for risk management lies with",
+   "o": [
+    "the owner",
+    "the contractor",
+    "the consultant",
+    "the engineer"
+   ],
+   "a": 0,
+   "why": "On a project, the risks to cost, schedule and business success are the owner's to manage: the owner decides how they are identified, shared out and transferred through contracts, bonds and insurance, while consultants and engineers advise and contractors manage what is assigned to them. 'The engineer' is the runner-up, because an engineer is professionally responsible for risks to public safety in their own work, but 'principally' points to the party who carries the project's risk and makes the final decisions.",
+   "hint": "Think of a doctor and a patient: one gives expert advice, the other decides what to do with it.",
+   "refs": ["TEXT_ETHICS", "TEXT_LAW"],
+   "confidence": "medium", "flag": "Runner-up is option 3 (the engineer); stem kept as bare as the slide."},
+
+  {"slide": 44, "area": "III", "topic": "Risk management: scope",
+   "q": "Normally, risk management would not include:",
+   "o": [
+    "Making sure bids are competitive during the tendering process",
+    "Putting guardrails around a dangerous machine",
+    "Writing a contract term that extends the completion deadline if there is a labour dispute",
+    "Setting up a training program so that operators use equipment safely"
+   ],
+   "a": 0,
+   "why": "Risk management means identifying risks and acting to reduce their likelihood or impact. Guardrails are an engineering control, training is an administrative control, and a deadline extension for a labour dispute is a force majeure term that allocates a risk by contract. Keeping bids competitive is about price and procurement, not about controlling a risk; the contract-term option is the one most often mistaken for the odd one out.",
+   "hint": "Risk can be handled physically, by procedure, or on paper.",
+   "refs": ["TEXT_ETHICS", "TEXT_LAW"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 45, "area": "IV", "topic": "Force majeure clauses",
+   "q": "A force majeure provision would be a good way of dealing with:",
+   "o": [
+    "The possibility that a long run of bad weather delays the laying of the foundation",
+    "The risks that come with the owner going bankrupt during the project",
+    "The possibility that the contractor removes hazardous subsurface material much more slowly than promised",
+    "The possibility that the site is designated a national heritage location, preventing further development"
+   ],
+   "a": 0,
+   "why": "A force majeure clause extends the deadline, or gives other relief, when an outside event beyond either party's control delays the work, and severe weather is the textbook case. An owner's insolvency is dealt with by holdbacks, liens and bonds, and a contractor working slower than promised is that contractor's own risk. The heritage designation is the runner-up because it is also an outside event, but one that stops the project altogether is a matter of frustration of the contract, where extra time is no help.",
+   "hint": "The clause is about delay caused by something neither party controls; test each option for both parts.",
+   "refs": ["TEXT_LAW"],
+   "confidence": "medium", "flag": "Runner-up is option 3 (heritage designation); kept as worded on the slide."},
+
+  {"slide": 46, "area": "III", "topic": "Environmental breach at client site",
+   "q": "While working at a client's site, you notice that the environmental protection equipment in place is inadequate and that the site is exhausting nonhazardous material beyond legal limits. If this has nothing to do with the reason you are on site, your first course of action should be:",
+   "o": [
+    "The work you came to do, carried out with due diligence",
+    "Raising the issue directly with the responsible people on site",
+    "Raising the issue with your employer",
+    "Reporting the client to the environment ministry"
+   ],
+   "a": 1,
+   "why": "The material is nonhazardous, so there is no emergency that justifies going straight to the ministry, but a breach of legal limits is not something an engineer may simply walk past, which rules out just carrying on with your own work. The usual ladder starts with a direct conversation with those responsible, who can fix it fastest, and moves up only if that fails. Your own employer is the runner-up, since the site belongs to your employer's client and the matter is outside your assignment, and it is where you would go next.",
+   "hint": "Weigh two things: how urgent the harm is, and who is closest to being able to fix it.",
+   "refs": ["TEXT_ETHICS", "EPA"],
+   "confidence": "low", "flag": "Two defensible options: 1 (responsible people on site) and 2 (your employer). Kept as ambiguous as the slide."},
+
+  {"slide": 47, "area": "III", "topic": "Seal: improper use",
+   "q": "Which of the following is not an acceptable use of an engineering seal?",
+   "o": [
+    "Certifying that final-form documents involving engineering that you prepared were prepared competently, where they are for use within your employer's company",
+    "Certifying that final-form documents involving engineering that you prepared were prepared competently, where they are about to be issued to the client",
+    "Complying when a city inspector asks that invoices be sealed",
+    "None of the above"
+   ],
+   "a": 2,
+   "why": "A seal may be affixed only to an engineering document, meaning one with engineering content meant for an engineering purpose (Regulation 941 s. 53(9)), and an invoice is not one, whoever asks for it. Final engineering documents going to a client must be sealed, and sealing ones prepared solely for your employer's use is optional but allowed (s. 53(7)), which is why the internal-use option is the near miss and not the answer.",
+   "hint": "What the seal may go on depends on the document's content, not on who is asking.",
+   "refs": ["REG:s. 53(9)", "REG:s. 53(7)", "GL_SEAL"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 48, "area": "III", "topic": "Sealing an EIT's work",
+   "q": "If a document needs an engineer's stamp and the EIT preparing it does not have one, the EIT should:",
+   "o": [
+    "Borrow a colleague's stamp and apply it, while noting that the stamp is borrowed and that its owner does not necessarily endorse these designs",
+    "Issue it to the client with just their name, job title and only EIT where the stamp would go",
+    "Get a colleague (one who has a stamp) to stamp it instead",
+    "Not be doing this work as an EIT, even under engineering supervision"
+   ],
+   "a": 2,
+   "why": "An EIT may do engineering work when a licence holder assumes responsibility for it (Professional Engineers Act s. 12(3)(b)), and that engineer is the one who seals. So the colleague's seal is right, on the unstated condition that the colleague supervised or thoroughly reviewed the work and accepts responsibility for it, since Regulation 941 s. 53(2) ties the seal to preparing or assuming responsibility for the content. A seal is never lent, and a document that needs a seal cannot go out with 'EIT' in its place.",
+   "hint": "The seal follows responsibility for the work, not authorship of it.",
+   "refs": ["PEA:s. 12(3)(b)", "REG:s. 53(2)", "GL_SEAL"],
+   "confidence": "medium", "flag": "Option 2 is correct only if the colleague takes responsibility for the work; left unstated as on the slide and explained in the reasoning."},
+
+  {"slide": 49, "area": "III", "topic": "Documents that get sealed",
+   "q": "Which of these documents is not commonly sealed by an engineer?",
+   "o": [
+    "Process designs in final form",
+    "Reports of site inspections",
+    "Construction plans in final form",
+    "Assessments of financial risk"
+   ],
+   "a": 3,
+   "why": "A seal goes on final documents with engineering content: designs, plans and reports setting out engineering findings or opinions (Regulation 941 s. 53). A financial risk assessment is a business document, not an engineering one. Site inspection reports are the near miss because they look routine, but they record engineering observations and are commonly sealed.",
+   "hint": "Ask which document has no engineering content in it.",
+   "refs": ["REG:s. 53", "GL_SEAL"],
+   "confidence": "high", "flag": ""}
+]}

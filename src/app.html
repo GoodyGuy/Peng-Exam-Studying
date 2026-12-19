@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>NPPE study guide for the Ontario P.Eng. licence</title>
+<style>
+:root{
+  --paper:#F2F6EC; --grid:#D3E1C3; --sheet:#FFFFFF; --ink:#16233B; --muted:#536079;
+  --blue:#1B4FC4; --blue-soft:#E7EEFC; --line:#B9C5D4; --ok:#146C43; --ok-soft:#E3F3EA;
+  --bad:#B4281F; --bad-soft:#FBE9E7; --hl:#FFEB85; --warn:#8A5A00; --warn-soft:#FFF4D1;
+  --display:"Bahnschrift","DIN Alternate","Roboto Condensed","Arial Narrow",sans-serif;
+  --body:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;font:16px/1.55 var(--body);color:var(--ink);background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;margin:0 0 .5em;letter-spacing:.01em}
+h1{font-size:2.1rem;font-weight:700} h2{font-size:1.45rem;font-weight:600;margin-top:1.6em} h3{font-size:1.15rem;font-weight:600;margin-top:1.3em} h4{font-size:1rem;font-weight:600;margin-top:1em}
+p{margin:0 0 .8em}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:9}
+
+/* shell */
+.shell{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+nav{background:var(--ink);color:#fff;padding:20px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+nav .brand{font:700 1.25rem/1.1 var(--display);margin:0 6px 4px}
+nav .sub{font-size:.8rem;color:#B9C6DB;margin:0 6px 18px}
+nav a{display:block;color:#E8EEF8;text-decoration:none;padding:8px 10px;border-radius:4px;font-size:.95rem;border-left:3px solid transparent}
+nav a:hover{background:#22314F}
+nav a[aria-current=page]{background:#fff;color:var(--ink);border-left-color:var(--hl);font-weight:600}
+nav .grp{font:600 .78rem var(--display);color:#9FB0CB;margin:16px 10px 4px}
+nav a small{color:inherit;opacity:.7}
+.menu{display:none}
+main{padding:28px clamp(16px,4vw,48px) 80px;max-width:1040px;width:100%}
+main:focus{outline:none}
+
+/* drawing title block: the one loud element */
+.tb{display:grid;grid-template-columns:minmax(0,1fr) auto;border:2px solid var(--ink);background:var(--sheet);margin-bottom:22px}
+.tb .t{padding:16px 20px}
+.tb .t h1{margin:0}
+.tb .t p{margin:.35em 0 0;color:var(--muted);max-width:62ch}
+.tb .f{display:grid;grid-template-columns:repeat(2,minmax(96px,auto));border-left:2px solid var(--ink)}
+.tb .f div{padding:8px 14px;border-bottom:1px solid var(--ink);border-right:1px solid var(--ink)}
+.tb .f div:nth-child(2n){border-right:0}
+.tb .f div:nth-last-child(-n+2){border-bottom:0}
+.tb .f span{display:block;font-size:.72rem;color:var(--muted)}
+.tb .f b{font:600 1.15rem var(--display)}
+
+.sheet{background:var(--sheet);border:1px solid var(--line);padding:20px 24px;margin-bottom:18px}
+.sheet>h2:first-child,.sheet>h3:first-child{margin-top:0}
+.prose{max-width:74ch}
+.prose li{margin-bottom:.3em}
+mark{background:var(--hl);padding:0 .15em}
+table{border-collapse:collapse;width:100%;margin:.6em 0 1em;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#EEF2F7;font-family:var(--display);font-weight:600}
+.muted{color:var(--muted)} .small{font-size:.88rem}
+
+/* controls */
+button,.btn{font:600 .95rem var(--body);border:2px solid var(--ink);background:var(--sheet);color:var(--ink);padding:8px 14px;cursor:pointer;border-radius:3px;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:#EEF2F7}
+button.pri,.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+button.pri:hover,.btn.pri:hover{background:#163F9E}
+button.quiet{border-color:var(--line);font-weight:500}
+button:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.grow{flex:1}
+input[type=search],input[type=number],select{font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:3px;background:#fff;color:var(--ink)}
+label{font-size:.9rem}
+.tag{display:inline-block;font-size:.78rem;padding:1px 8px;border:1px solid var(--line);border-radius:999px;background:#F4F6FA;color:var(--muted);white-space:nowrap}
+.tag.unsure{background:var(--warn-soft);border-color:#E2C56B;color:var(--warn)}
+.tag.ok{background:var(--ok-soft);border-color:#9CCFB3;color:var(--ok)}
+.tag.bad{background:var(--bad-soft);border-color:#E6A9A3;color:var(--bad)}
+
+/* cards for picking a test */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.pick{background:var(--sheet);border:1px solid var(--line);border-top:4px solid var(--ink);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.pick h3{margin:0}
+.pick p{margin:0;color:var(--muted);font-size:.9rem;flex:1}
+.bar{height:8px;background:#E4E9F0;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--ok)}
+
+/* quiz */
+.qhead{position:sticky;top:0;z-index:3;background:var(--ink);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}
+.qhead b{font-family:var(--display);font-size:1.05rem}
+.qhead .clock{font:600 1.1rem var(--display);font-variant-numeric:tabular-nums}
+.qhead .clock.low{color:var(--hl)}
+.qhead button{border-color:#fff;background:transparent;color:#fff}
+.qhead button:hover{background:#22314F}
+.stem{font-size:1.12rem;white-space:pre-line;max-width:74ch}
+.opts{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px;max-width:78ch}
+.opts label{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;border:2px solid var(--line);padding:10px 12px;cursor:pointer;font-size:1rem;background:#fff;border-radius:3px}
+.opts label:hover{border-color:var(--ink)}
+.opts input{position:absolute;opacity:0}
+.opts .k{font:700 1rem var(--display);border:2px solid var(--ink);width:30px;height:30px;display:grid;place-items:center;border-radius:2px}
+.opts input:checked+label{border-color:var(--blue);background:var(--blue-soft)}
+.opts input:checked+label .k{background:var(--blue);border-color:var(--blue);color:#fff}
+.opts input:focus-visible+label{outline:3px solid var(--blue);outline-offset:2px}
+.opts label.right{border-color:var(--ok);background:var(--ok-soft)}
+.opts label.right .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.opts label.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opts label.wrong .k{background:var(--bad);border-color:var(--bad);color:#fff}
+.opts .note{display:block;font-size:.8rem;font-weight:600}
+.why{border-left:4px solid var(--blue);background:var(--blue-soft);padding:12px 16px;margin:12px 0;max-width:78ch}
+.why h4{margin:0 0 .3em}
+.why p{white-space:pre-line}
+.why .refs{font-size:.9rem;margin:0}
+.navgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:5px;margin-top:10px}
+.navgrid button{padding:5px 0;border:1px solid var(--line);font-weight:500;font-size:.85rem}
+.navgrid button.done{background:var(--blue-soft);border-color:var(--blue)}
+.navgrid button.flag{background:var(--warn-soft);border-color:#C99A1B}
+.navgrid button.cur{border:2px solid var(--ink);font-weight:700}
+.navgrid button.gok{background:var(--ok-soft);border-color:var(--ok)}
+.navgrid button.gbad{background:var(--bad-soft);border-color:var(--bad)}
+
+.opts label.out{opacity:.5;text-decoration:line-through;cursor:not-allowed}
+.hint{border-left:4px solid #C99A1B;background:var(--warn-soft);padding:10px 14px;margin:10px 0;max-width:78ch}
+fieldset.modes{border:0;padding:0;margin:0 0 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+fieldset.modes legend{font:600 1rem var(--display);padding:0;margin-bottom:6px}
+label.mode{display:grid;grid-template-columns:auto 1fr;gap:10px;border:2px solid var(--line);padding:12px 14px;cursor:pointer;font-size:.93rem;border-radius:3px}
+label.mode:has(input:checked){border-color:var(--blue);background:var(--blue-soft)}
+/* review */
+.rev{background:var(--sheet);border:1px solid var(--line);border-left:6px solid var(--line);padding:14px 18px;margin-bottom:12px}
+.rev.ok{border-left-color:var(--ok)} .rev.bad{border-left-color:var(--bad)} .rev.skip{border-left-color:#C99A1B}
+.rev header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.rev .qn{font:700 1rem var(--display)}
+.score{font:700 3.4rem/1 var(--display)}
+details.q{background:var(--sheet);border:1px solid var(--line);margin-bottom:8px}
+details.q>summary{cursor:pointer;padding:10px 14px;display:flex;gap:10px;align-items:baseline}
+details.q>summary .s{flex:1;white-space:pre-line}
+details.q>.in{padding:0 14px 12px;border-top:1px dashed var(--line)}
+details.sec{border:1px solid var(--line);background:var(--sheet);margin-bottom:10px}
+details.sec>summary{cursor:pointer;padding:12px 18px;font:600 1.15rem var(--display)}
+details.sec>.in{padding:0 22px 16px;max-width:80ch}
+details.sec h4{border-bottom:1px solid var(--grid);padding-bottom:3px}
+.toc{columns:2;column-gap:32px;padding-left:1.4em;margin:.5em 0 0;list-style:none}
+.prose h3{border-top:1px solid var(--line);padding-top:.9em}
+.prose h3:first-child{border-top:0;padding-top:0}
+.toc li{break-inside:avoid;margin-bottom:.25em}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.filters button[aria-pressed=true]{background:var(--ink);color:#fff}
+
+@media (max-width:820px){
+  .shell{display:block}
+  nav{position:fixed;inset:0 auto 0 0;width:260px;transform:translateX(-100%);z-index:10;transition:transform .15s}
+  nav.open{transform:none}
+  .menu{display:block;position:sticky;top:0;z-index:5;background:var(--ink);padding:8px 12px}
+  .menu button{border-color:#fff;background:transparent;color:#fff}
+  .tb{grid-template-columns:1fr}.tb .f{border-left:0;border-top:2px solid var(--ink)}
+  .toc{columns:1} h1{font-size:1.6rem}
+  .qhead{top:46px}
+  table{display:block;overflow-x:auto} select,input{max-width:100%} .row>label{min-width:0;max-width:100%}
+}
+@media print{nav,.menu,.qhead button,.noprint{display:none!important}body{background:#fff}.shell{display:block}details>.in{display:block}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="menu"><button type="button" id="menuBtn" aria-controls="nav" aria-expanded="false">Menu</button></div>
+<div class="shell">
+<nav id="nav" aria-label="Study guide sections"></nav>
+<main id="main" tabindex="-1"></main>
+</div>
+<script>const DATA=/*__DATA__*/null;</script>
+<script>
+"use strict";
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={
+  get(k,d){try{const v=JSON.parse(localStorage.getItem("nppe."+k));return v??d}catch{return d}},
+  set(k,v){try{localStorage.setItem("nppe."+k,JSON.stringify(v))}catch{}},
+  del(k){try{localStorage.removeItem("nppe."+k)}catch{}}
+};
+const Q=DATA.questions, QM=new Map(Q.map(q=>[q.id,q])), AM=new Map(DATA.areas.map(a=>[a.id,a]));
+const PASS=DATA.exam.pass;
+let stats=store.get("stats",{});   // id -> {n,r,last:"r"|"w"|"s",u:bool}
+let quiz=store.get("quiz",null);   // test in progress
+let result=store.get("result",null);
+let tick=null;
+
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const byArea=id=>Q.filter(q=>q.area===id);
+const isMissed=q=>{const s=stats[q.id];return !!s&&(s.last==="w"||s.u)};
+const fmtTime=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+":":"")+String(m).padStart(h?2:1,"0")+":"+String(x).padStart(2,"0")};
+const srcLabel=q=>q.src==="slides"?`Course slides, Part ${q.part}, slide ${q.slide}`:"Extra question written from the Act, Regulation 941 and the NPPE syllabus";
+const letter=i=>"abcdefgh"[i];
+
+function refsHtml(q){
+  const out=(q.refs||[]).map(r=>{
+    const [k,...rest]=r.split(":"),d=rest.join(":").trim(),s=DATA.sources[k];
+    if(!s)return esc(r);
+    return `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}${d?", "+esc(d):""}</a>`;
+  });
+  out.push(`<a href="#/study/${q.area}">Area ${esc(q.area)} notes in this guide</a>`);
+  return `<p class="refs"><b>Where to read it:</b> ${out.join("; ")}</p><p class="refs muted">${esc(srcLabel(q))}</p>`;
+}
+function whyHtml(q){
+  return `<div class="why"><h4>Correct answer: ${letter(q.a)}. ${esc(q.o[q.a])}</h4><p>${esc(q.why)}</p>${q.doubt?'<p><span class="tag unsure">Debatable</span> The course slides give no answer key, and two options can be defended here. The answer shown is the best-supported one.</p>':""}${refsHtml(q)}</div>`;
+}
+function areaProgress(id){
+  const qs=byArea(id);let seen=0,right=0;
+  for(const q of qs){const s=stats[q.id];if(s){seen++;if(s.last==="r")right++}}
+  return {total:qs.length,seen,right};
+}
+
+/* ---------- starting and grading tests ---------- */
+let setup=Object.assign({scope:"",src:"",n:50,timer:"pace",min:60,mode:"exam"},store.get("setup",{}));
+const PACE=()=>DATA.exam.mockMin*60/DATA.exam.mockN;   // seconds per question on the real exam
+function scopeQs(scope,src){
+  let p=!scope?Q:AM.has(scope)?byArea(scope):/^P\d+$/.test(scope)?Q.filter(q=>q.src==="slides"&&String(q.part)===scope.slice(1)):scope==="missed"?Q.filter(isMissed):scope==="new"?Q.filter(q=>!stats[q.id]):Q;
+  if(src)p=p.filter(q=>src==="slides"?q.src==="slides":q.src!=="slides");
+  return p;
+}
+function scopeLabel(scope){
+  return !scope?"All areas":AM.has(scope)?`Area ${scope}`:/^P\d+$/.test(scope)?`Course slides Part ${scope.slice(1)}`:scope==="missed"?"Missed and unsure":"Never tried";
+}
+function drawIds(pool,n,weighted){
+  // always a fresh random draw; "all areas" follows the exam's proportions and tops up if an area runs short
+  n=Math.min(n,pool.length);
+  if(!weighted)return shuffle(pool).slice(0,n).map(q=>q.id);
+  const total=DATA.areas.reduce((t,a)=>t+a.mock,0);let ids=[];
+  for(const a of DATA.areas)ids.push(...shuffle(pool.filter(q=>q.area===a.id)).slice(0,Math.round(a.mock*n/total)).map(q=>q.id));
+  const have=new Set(ids);
+  for(const q of shuffle(pool)){if(ids.length>=n)break;if(!have.has(q.id))ids.push(q.id)}
+  return shuffle(ids.slice(0,n));
+}
+function startQuiz({title,ids,mode,limitSec}){
+  if(!ids.length){alert("No questions match that choice yet.");return}
+  quiz={title,ids,mode,limit:Math.round(limitSec||0),start:Date.now(),ans:{},unsure:{},checked:{},hints:{},elim:{},i:0};
+  store.set("quiz",quiz);location.hash="#/quiz";render();
+}
+function startFromSetup(o){
+  const c=Object.assign({},setup,o),pool=scopeQs(c.scope,c.src),n=Math.max(1,Math.min(+c.n||pool.length,pool.length));
+  const ids=drawIds(pool,n,!c.scope);
+  startQuiz({title:`${c.mode==="exam"?"Full test":"Study session"}: ${scopeLabel(c.scope)}, ${ids.length} questions`,ids,mode:c.mode,
+    limitSec:c.timer==="pace"?ids.length*PACE():c.timer==="custom"?(+c.min||0)*60:0});
+}
+function hintText(q){
+  if(q.hint)return q.hint;
+  const r=(q.refs||[]).map(x=>{const [k,...d]=x.split(":"),s=DATA.sources[k];return s?s.name+(d.length?", "+d.join(":").trim():""):x});
+  return `This is about “${q.topic}”.`+(r.length?` The answer comes from ${r.join(" and ")}.`:"");
+}
+function finishQuiz(){
+  if(!quiz)return;
+  clearInterval(tick);
+  const items=quiz.ids.map(id=>({id,a:quiz.ans[id]??null,u:!!quiz.unsure[id],h:quiz.hints[id]||0}));
+  for(const it of items){
+    const q=QM.get(it.id),s=stats[it.id]||{n:0,r:0};
+    s.n++;s.u=it.u;
+    if(it.a==null)s.last="s";else if(it.a===q.a){s.last="r";s.r++}else s.last="w";
+    stats[it.id]=s;
+  }
+  const right=items.filter(it=>it.a===QM.get(it.id).a).length;
+  result={title:quiz.title,when:Date.now(),secs:Math.round((Date.now()-quiz.start)/1000),limit:quiz.limit,items,right};
+  const hist=store.get("history",[]);hist.unshift({title:result.title,when:result.when,right,total:items.length});
+  store.set("history",hist.slice(0,30));store.set("stats",stats);store.set("result",result);
+  quiz=null;store.del("quiz");location.hash="#/results";render();
+}
+
+/* ---------- views ---------- */
+function titleBlock(h,p,fields){
+  return `<div class="tb"><div class="t"><h1>${h}</h1>${p?`<p>${p}</p>`:""}</div>${fields?`<div class="f">${fields.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join("")}</div>`:""}</div>`;
+}
+function vHome(){
+  const E=DATA.exam,missed=Q.filter(isMissed).length,hist=store.get("history",[]);
+  const seen=Q.filter(q=>stats[q.id]).length;
+  return titleBlock("NPPE study guide","National Professional Practice Examination, written for the Ontario P.Eng. licence through PEO. Read each syllabus area, then test yourself and review the reasoning behind every answer.",
+    [["Questions on the exam",E.questions],["Time allowed",E.time],["Pass mark",E.passText],["Questions in this guide",Q.length]])
+  +`<div class="sheet"><h2>Start here</h2><div class="row">
+     ${quiz?`<button class="pri" data-go="#/quiz">Continue “${esc(quiz.title)}”</button>`:""}
+     <button class="${quiz?"":"pri"}" data-act="mock">Start a full mock exam</button>
+     <button data-act="quick">Study 20 random questions</button>
+     ${missed?`<button data-act="missed">Practise ${missed} missed or unsure questions</button>`:""}
+     <a class="btn quiet" href="#/tests">See all tests</a></div>
+     <p class="muted small" style="margin:.8em 0 0">You have tried ${seen} of ${Q.length} questions. Progress is saved in this browser only.</p></div>
+   <h2>The six syllabus areas</h2><div class="grid">${DATA.areas.map(a=>{const p=areaProgress(a.id);return `<div class="pick">
+     <h3>${esc(a.id)}. ${esc(a.name)}</h3><p>${esc(a.blurb)}</p>
+     <div class="small muted">${esc(a.weight)} of the exam. ${p.right} of ${p.total} answered correctly last time.</div>
+     <div class="bar" role="img" aria-label="${p.right} of ${p.total} correct"><i style="width:${p.total?100*p.right/p.total:0}%"></i></div>
+     <div class="row"><a class="btn" href="#/study/${a.id}">Read notes</a><a class="btn" href="#/tests/${a.id}">Test this area</a></div></div>`}).join("")}</div>
+   <h2>About the exam</h2><div class="sheet prose">${DATA.exam.html}</div>
+   ${hist.length?`<h2>Your recent tests</h2><div class="sheet"><table><tr><th>Test</th><th>Date</th><th>Score</th></tr>${hist.slice(0,10).map(h=>`<tr><td>${esc(h.title)}</td><td>${new Date(h.when).toLocaleString()}</td><td>${h.right} / ${h.total} (${Math.round(100*h.right/h.total)}%)</td></tr>`).join("")}</table><button class="quiet" data-act="reset">Clear all saved progress</button></div>`:""}`;
+}
+function vStudy(id){
+  const a=AM.get(id);if(!a)return vHome();
+  const p=areaProgress(id);
+  return titleBlock(`${esc(a.id)}. ${esc(a.name)}`,esc(a.blurb),[["Share of the exam",esc(a.weight)],["Practice questions",p.total],["Tried",p.seen],["Correct last time",p.right]])
+   +`<div class="row noprint" style="margin-bottom:16px"><a class="btn pri" href="#/tests/${id}">Set up a test on this area</a><a class="btn quiet" href="#/pool/${id}">Browse its questions</a></div>
+   ${withToc(a.html,"a"+id)}`;
+}
+// number each <h3> so long notes get a jump list
+function withToc(html,pre){
+  const heads=[];
+  html=html.replace(/<h3>([\s\S]*?)<\/h3>/g,(m,t)=>{heads.push(t);return `<h3 id="${pre}-${heads.length}" tabindex="-1">${t}</h3>`});
+  return (heads.length>3?`<div class="sheet"><b>On this page</b><ol class="toc">${heads.map((t,i)=>`<li><a href="#" data-jump="${pre}-${i+1}">${t}</a></li>`).join("")}</ol></div>`:"")+`<div class="sheet prose">${html}</div>`;
+}
+function vPage(key){
+  const pg=DATA.pages[key];
+  return titleBlock(esc(pg.title),esc(pg.blurb),pg.fields)+pg.sections.map(s=>`<div class="sheet prose"><h2>${esc(s.h)}</h2>${s.html}</div>`).join("");
+}
+function vTests(scope){
+  if(scope!==undefined&&(AM.has(scope)||/^P\d+$/.test(scope)||scope==="missed"||scope==="new")){setup.scope=scope}
+  const missed=Q.filter(isMissed).length,E=DATA.exam;
+  const parts=[...new Set(Q.filter(q=>q.src==="slides").map(q=>q.part))].sort();
+  const sel=(v,c)=>v===c?"selected":"";
+  return titleBlock("Tests and quizzes","Every test is a fresh random draw. Choose what to cover, how many questions, the clock and the mode, then start.",
+     [["Question pool",Q.length],["From course slides",Q.filter(q=>q.src==="slides").length],["Extra questions",Q.filter(q=>q.src!=="slides").length],["Missed or unsure",missed]])
+  +(quiz?`<div class="sheet"><b>You have a test in progress:</b> ${esc(quiz.title)} <button class="pri" data-go="#/quiz">Continue</button> <button class="quiet" data-act="abandon">Discard it</button></div>`:"")
+  +`<form class="sheet" id="setup"><h2>Set up a test</h2>
+    <fieldset class="modes"><legend>Mode</legend>
+     <label class="mode"><input type="radio" name="mode" value="exam" ${setup.mode==="exam"?"checked":""}><span><b>Full test mode</b><br>Like the real exam. No hints, no answers shown. You get your score and the reasoning for every question after you finish.</span></label>
+     <label class="mode"><input type="radio" name="mode" value="study" ${setup.mode==="study"?"checked":""}><span><b>Study mode</b><br>Submit each answer to see right away whether it is right and why. You can ask for a hint or reveal the answer.</span></label></fieldset>
+    <div class="row" style="align-items:flex-end">
+     <label>Questions from<br><select name="scope"><option value="">All areas, in exam proportions</option>${DATA.areas.map(a=>`<option value="${a.id}" ${sel(setup.scope,a.id)}>${esc(a.id)}. ${esc(a.name)}</option>`).join("")}${parts.map(p=>`<option value="P${p}" ${sel(setup.scope,"P"+p)}>Course slides, Part ${p}</option>`).join("")}<option value="missed" ${sel(setup.scope,"missed")}>Missed or marked not sure</option><option value="new" ${sel(setup.scope,"new")}>Never tried</option></select></label>
+     <label>Source<br><select name="src"><option value="">Slides and extra questions</option><option value="slides" ${sel(setup.src,"slides")}>Course slides only</option><option value="extra" ${sel(setup.src,"extra")}>Extra questions only</option></select></label>
+     <label>Number of questions<br><input type="number" name="n" min="1" value="${esc(setup.n)}" style="width:110px"></label>
+     <span class="row" role="group" aria-label="Quick question counts">${[10,20,50,E.mockN].map(n=>`<button type="button" class="quiet" data-act="setn" data-n="${n}">${n}</button>`).join("")}<button type="button" class="quiet" data-act="setn" data-n="all">All</button></span></div>
+    <div class="row" style="align-items:flex-end;margin-top:12px">
+     <label>Clock<br><select name="timer"><option value="pace" ${sel(setup.timer,"pace")}>Count down at exam pace (${Math.round(PACE())} seconds a question)</option><option value="custom" ${sel(setup.timer,"custom")}>Count down from my own time</option><option value="none" ${sel(setup.timer,"none")}>Stopwatch only, no limit</option></select></label>
+     <label id="minWrap" ${setup.timer==="custom"?"":"hidden"}>Minutes<br><input type="number" name="min" min="1" max="600" value="${esc(setup.min)}" style="width:100px"></label>
+     <span class="grow"></span><span id="setupInfo" class="muted" aria-live="polite"></span><button class="pri" type="submit">Start test</button></div></form>
+   <h2>Shortcuts</h2><div class="grid">
+    <div class="pick"><h3>Full mock exam</h3><p>${E.mockN} random questions in exam proportions, ${E.mockMin} minutes, full test mode.</p><button data-act="mock">Start mock exam</button></div>
+    <div class="pick"><h3>Study 20 questions</h3><p>20 random questions in study mode with a stopwatch.</p><button data-act="quick">Start studying</button></div>
+    <div class="pick"><h3>Missed and unsure</h3><p>${missed?`The ${missed} questions you got wrong last time or marked “not sure”, in study mode.`:"Nothing here yet. Questions you miss or mark “not sure” collect here."}</p><button data-act="missed" ${missed?"":"disabled"}>Study these</button></div></div>
+   <h2>What is in the pool</h2><div class="sheet"><table><tr><th>Syllabus area</th><th>Share of exam</th><th>Questions</th><th></th></tr>${DATA.areas.map(a=>`<tr><td>${esc(a.id)}. ${esc(a.name)}</td><td>${esc(a.weight)}</td><td>${byArea(a.id).length}</td><td><a href="#/pool/${a.id}">Browse</a></td></tr>`).join("")}</table>
+    <p class="muted small" style="margin:0">Course slide decks: ${parts.map(p=>`Part ${p} (${Q.filter(q=>q.src==="slides"&&q.part===p).length})`).join(", ")}.</p></div>`;
+}
+function readSetup(){
+  const f=$("#setup");if(!f)return;const d=new FormData(f);
+  setup={scope:d.get("scope"),src:d.get("src"),n:d.get("n"),timer:d.get("timer"),min:d.get("min"),mode:d.get("mode")};store.set("setup",setup);
+  const avail=scopeQs(setup.scope,setup.src).length,n=Math.max(1,Math.min(+setup.n||avail,avail));
+  $("#minWrap").hidden=setup.timer!=="custom";
+  const secs=setup.timer==="pace"?n*PACE():setup.timer==="custom"?(+setup.min||0)*60:0;
+  $("#setupInfo").textContent=avail?`${n} of ${avail} available questions${secs?", "+fmtTime(secs)+" on the clock":", no time limit"}.`:"No questions match this choice.";
+}
+function filterQs({area,src,st,text}){
+  const t=(text||"").trim().toLowerCase();
+  return Q.filter(q=>(!area||q.area===area)&&(!src||(src==="slides"?q.src==="slides":q.src!=="slides"))
+    &&(!st||(st==="new"?!stats[q.id]:st==="missed"?isMissed(q):st==="right"?stats[q.id]?.last==="r":true))
+    &&(!t||(q.q+" "+q.o.join(" ")+" "+q.why+" "+q.topic).toLowerCase().includes(t)));
+}
+let poolF={area:"",src:"",st:"",text:"",show:false};
+function vPool(area){
+  if(area!==undefined&&AM.has(area))poolF.area=area;
+  return titleBlock("Full question pool","Every question in this guide, with its answer and reasoning. Search it, filter it, or turn any filtered set into a test.",
+    [["All questions",Q.length],["From course slides",Q.filter(q=>q.src==="slides").length],["Extra questions",Q.filter(q=>q.src!=="slides").length],["Tried so far",Q.filter(q=>stats[q.id]).length]])
+  +`<div class="sheet noprint"><div class="row">
+    <label class="grow">Search<br><input type="search" id="pf-text" value="${esc(poolF.text)}" placeholder="Try “seal”, “lien”, “s. 12”" style="width:100%"></label>
+    <label>Area<br><select id="pf-area"><option value="">All areas</option>${DATA.areas.map(a=>`<option value="${a.id}" ${poolF.area===a.id?"selected":""}>${esc(a.id)}. ${esc(a.name)}</option>`).join("")}</select></label>
+    <label>Source<br><select id="pf-src"><option value="">All</option><option value="slides" ${poolF.src==="slides"?"selected":""}>Course slides</option><option value="extra" ${poolF.src==="extra"?"selected":""}>Extra</option></select></label>
+    <label>Status<br><select id="pf-st"><option value="">Any</option><option value="new" ${poolF.st==="new"?"selected":""}>Never tried</option><option value="missed" ${poolF.st==="missed"?"selected":""}>Missed or unsure</option><option value="right" ${poolF.st==="right"?"selected":""}>Correct last time</option></select></label>
+    </div><div class="row" style="margin-top:12px"><label><input type="checkbox" id="pf-show" ${poolF.show?"checked":""}> Show every answer and its reasoning</label><span class="grow"></span><button data-act="poolquiz" data-mode="study">Study these</button><button data-act="poolquiz" data-mode="exam">Full test of these</button></div></div>
+   <div id="poolList">${poolList()}</div>`;
+}
+function poolList(){
+  const qs=filterQs(poolF);
+  return `<p class="muted" aria-live="polite">${qs.length} question${qs.length===1?"":"s"} shown.</p>`+qs.map((q,i)=>{
+    const s=stats[q.id];
+    return `<details class="q" ${poolF.show?"open":""}><summary><b>${i+1}.</b><span class="s">${esc(q.q)}</span><span class="tag">${esc(q.area)}</span>${s?(s.u?'<span class="tag unsure">Not sure</span>':"")+(s.last==="r"?'<span class="tag ok">Correct</span>':s.last==="w"?'<span class="tag bad">Missed</span>':""):""}</summary>
+    <div class="in"><p class="small muted" style="margin-top:8px">${esc(q.topic)}</p><ol type="a">${q.o.map((o,j)=>`<li>${j===q.a?"<mark>":""}${esc(o)}${j===q.a?"</mark>":""}</li>`).join("")}</ol>${whyHtml(q)}</div></details>`}).join("");
+}
+function optsHtml(q,picked,reveal,elim){
+  return `<ul class="opts" role="radiogroup" aria-label="Answer choices">${q.o.map((o,i)=>{
+    const cls=reveal?(i===q.a?"right":i===picked?"wrong":""):i===elim?"out":"";
+    return `<li><input type="radio" name="opt" id="o${i}" value="${i}" ${picked===i?"checked":""} ${reveal||i===elim?"disabled":""}><label for="o${i}" class="${cls}"><span class="k">${letter(i)}</span><span>${esc(o)}${reveal&&i===q.a?'<span class="note" style="color:var(--ok)">Correct answer</span>':""}${reveal&&i===picked&&i!==q.a?'<span class="note" style="color:var(--bad)">Your answer</span>':""}${!reveal&&i===elim?'<span class="note muted">Ruled out by the hint</span>':""}</span></label></li>`}).join("")}</ul>`;
+}
+function vQuiz(){
+  if(!quiz)return titleBlock("No test in progress","Set one up on the tests page.")+`<a class="btn pri" href="#/tests">Set up a test</a>`;
+  const id=quiz.ids[quiz.i],q=QM.get(id),n=quiz.ids.length,picked=quiz.ans[id]??null,study=quiz.mode==="study",reveal=study&&quiz.checked[id];
+  const answered=quiz.ids.filter(x=>quiz.ans[x]!=null).length,h=quiz.hints[id]||0;
+  return `<div class="qhead"><b>${esc(quiz.title)}</b><span>Question ${quiz.i+1} of ${n}</span><span class="grow"></span><span>${answered} answered</span><span class="clock" id="clock" aria-label="${quiz.limit?"Time left":"Time used"}"></span><button data-act="finish">Finish and grade</button></div>
+  <div class="sheet"><div class="row" style="margin-bottom:10px"><span class="tag">${esc(q.area)}. ${esc(AM.get(q.area).name)}</span>${study?`<span class="tag">${esc(q.topic)}</span>`:""}</div>
+   <p class="stem" id="stem" tabindex="-1">${esc(q.q)}</p>${optsHtml(q,picked,reveal,quiz.elim[id])}
+   ${study&&h&&!reveal?`<div class="hint"><b>Hint.</b> ${esc(hintText(q))}</div>`:""}
+   ${reveal?(picked==null?`<p><span class="tag unsure">Answer revealed without answering</span></p>`:`<p><span class="tag ${picked===q.a?"ok":"bad"}">${picked===q.a?"Right":"Wrong"}</span></p>`)+whyHtml(q):""}
+   <div class="row"><button data-act="prev" ${quiz.i===0?"disabled":""}>Previous</button>
+     ${study&&!reveal?`<button class="pri" data-act="check" ${picked==null?"disabled":""}>Submit answer</button><button data-act="hint" ${h>=2||(h>=1&&q.o.length<3)?"disabled":""}>${h?"Rule out a wrong answer":"Give me a hint"}</button><button data-act="reveal">Reveal answer</button>`:""}
+     ${quiz.i<n-1?`<button class="${!study||reveal?"pri":""}" data-act="next">Next</button>`:`<button class="pri" data-act="finish">Finish and grade</button>`}
+     <span class="grow"></span><label><input type="checkbox" id="unsure" ${quiz.unsure[id]?"checked":""}> I am not sure about this one</label></div>
+   <p class="muted small" style="margin:.8em 0 0">Keys: a to ${letter(q.o.length-1)} picks an answer, left and right arrows move between questions.${study?"":" Full test mode: answers and reasoning appear after you finish."}</p></div>
+  <div class="sheet"><b>Jump to a question</b><div class="navgrid">${quiz.ids.map((x,i)=>{const qq=QM.get(x),c=quiz.checked[x];
+    const cls=[i===quiz.i?"cur":"",c?(quiz.ans[x]===qq.a?"gok":"gbad"):quiz.ans[x]!=null?"done":"",quiz.unsure[x]?"flag":""].join(" ");
+    return `<button class="${cls}" data-act="jump" data-i="${i}" aria-label="Question ${i+1}${quiz.ans[x]!=null?", answered":""}${quiz.unsure[x]?", marked not sure":""}">${i+1}</button>`}).join("")}</div>
+   <p class="small muted" style="margin:.8em 0 0">Blue is answered, yellow is marked not sure${study?", green and red are submitted answers":""}.</p></div>`;
+}
+let revF="all";
+function vResults(){
+  if(!result)return titleBlock("No results yet","Finish a test to see your score and the reasoning for each question.")+`<a class="btn pri" href="#/tests">See all tests</a>`;
+  const its=result.items,n=its.length,pct=Math.round(100*result.right/n);
+  const state=it=>it.a==null?"skip":it.a===QM.get(it.id).a?"ok":"bad";
+  const cnt={ok:0,bad:0,skip:0,unsure:0};for(const it of its){cnt[state(it)]++;if(it.u)cnt.unsure++}
+  const rows=DATA.areas.map(a=>{const x=its.filter(it=>QM.get(it.id).area===a.id);if(!x.length)return"";const r=x.filter(it=>state(it)==="ok").length;return `<tr><td>${esc(a.id)}. ${esc(a.name)}</td><td>${r} / ${x.length}</td><td>${Math.round(100*r/x.length)}%</td><td><a href="#/study/${a.id}">Read notes</a></td></tr>`}).join("");
+  const show=its.map((it,i)=>({it,i})).filter(({it})=>revF==="all"||(revF==="unsure"?it.u:state(it)===revF));
+  const F=[["all","All",n],["bad","Wrong",cnt.bad],["unsure","Marked not sure",cnt.unsure],["skip","Not answered",cnt.skip],["ok","Right",cnt.ok]];
+  return titleBlock(esc(result.title),`Finished ${new Date(result.when).toLocaleString()}.`,[["Score",`${result.right} / ${n}`],["Time used",fmtTime(result.secs)],["Wrong",cnt.bad],["Not answered",cnt.skip]])
+  +`<div class="sheet"><div class="row"><div class="score" style="color:${pct>=PASS?"var(--ok)":"var(--bad)"}">${pct}%</div><div class="grow"><b>${pct>=PASS?"At or above":"Below"} the ${PASS}% pass line.</b><br><span class="muted small">The real exam scales scores, so treat this as a guide. Aim well above ${PASS}% here.</span></div>
+    <button class="pri" data-act="retake" ${cnt.bad+cnt.skip+cnt.unsure?"":"disabled"}>Study the ones you missed or were unsure of</button><a class="btn" href="#/tests">Take another test</a></div>
+    <table><tr><th>Syllabus area</th><th>Right</th><th>Score</th><th></th></tr>${rows}</table></div>
+   <h2>Review every question</h2><div class="filters" role="group" aria-label="Filter questions">${F.map(([k,l,c])=>`<button data-act="revf" data-f="${k}" aria-pressed="${revF===k}">${l} (${c})</button>`).join("")}</div>
+   ${show.length?show.map(({it,i})=>{const q=QM.get(it.id),s=state(it);
+     return `<article class="rev ${s}"><header><span class="qn">Question ${i+1}</span><span class="tag ${s==="ok"?"ok":s==="bad"?"bad":"unsure"}">${s==="ok"?"Right":s==="bad"?"Wrong":"Not answered"}</span>${it.u?'<span class="tag unsure">Marked not sure</span>':""}${it.h?'<span class="tag">Hint used</span>':""}<span class="tag">${esc(q.area)}. ${esc(AM.get(q.area).name)}</span></header>
+      <p class="stem">${esc(q.q)}</p>${optsHtml(q,it.a,true).replace(/name="opt"|id="o\d"|for="o\d"/g,"")}${whyHtml(q)}</article>`}).join(""):`<p class="muted">No questions in this group.</p>`}`;
+}
+
+/* ---------- router ---------- */
+const NAV=()=>[["#/home","Home"],["#/tests","Tests and quizzes"],["#/pool","Full question pool"],["#/results","Last results"],
+  ["grp","Study notes"],...DATA.areas.map(a=>["#/study/"+a.id,`${a.id}. ${a.name}`]),
+  ["grp","Ontario law"],...Object.entries(DATA.pages).map(([k,p])=>["#/page/"+k,p.nav])];
+function render(){
+  clearInterval(tick);
+  const h=location.hash||"#/home",[,view,arg]=h.split("/");
+  $("#nav").innerHTML=`<p class="brand">NPPE study guide</p><p class="sub">Ontario P.Eng. licence, PEO</p>`+NAV().map(([u,l])=>u==="grp"?`<p class="grp">${esc(l)}</p>`:`<a href="${u}" ${h===u||(u!=="#/home"&&h.startsWith(u+"/"))?'aria-current="page"':""}>${esc(l)}</a>`).join("");
+  $("#nav").classList.remove("open");$("#menuBtn").setAttribute("aria-expanded","false");
+  const m=$("#main");
+  m.innerHTML=view==="study"?vStudy(arg):view==="page"&&DATA.pages[arg]?vPage(arg):view==="tests"?vTests(arg):view==="pool"?vPool(arg):view==="quiz"?vQuiz():view==="results"?vResults():vHome();
+  if(view==="quiz"&&quiz){
+    const clock=()=>{const el=$("#clock");if(!el)return;const used=(Date.now()-quiz.start)/1000;
+      if(quiz.limit){const left=quiz.limit-used;el.textContent=fmtTime(left)+" left";el.classList.toggle("low",left<300);if(left<=0){alert("Time is up. Your test will now be graded.");finishQuiz()}}
+      else el.textContent=fmtTime(used)};
+    clock();tick=setInterval(clock,1000);
+  }
+  if(view==="tests")readSetup();
+}
+function goQ(i){quiz.i=Math.max(0,Math.min(quiz.ids.length-1,i));store.set("quiz",quiz);render();window.scrollTo({top:0,behavior:"instant"});$("#stem")?.focus?.()}
+function confirmFinish(){
+  const left=quiz.ids.filter(x=>quiz.ans[x]==null).length;
+  if(!left||confirm(`${left} question${left===1?" is":"s are"} not answered. Grade the test anyway?`))finishQuiz();
+}
+const STARTS=["mock","quick","missed","poolquiz","retake"];
+const ACT={
+  mock:()=>startFromSetup({scope:"",src:"",n:DATA.exam.mockN,timer:"pace",mode:"exam"}),
+  quick:()=>startFromSetup({scope:"",src:"",n:20,timer:"none",mode:"study"}),
+  missed:()=>startFromSetup({scope:"missed",src:"",n:0,timer:"none",mode:"study"}),
+  poolquiz:d=>{const ids=shuffle(filterQs(poolF)).map(q=>q.id);startQuiz({title:`${d.mode==="exam"?"Full test":"Study session"}: ${ids.length} questions from the pool`,ids,mode:d.mode,limitSec:d.mode==="exam"?ids.length*PACE():0})},
+  retake:()=>startQuiz({title:"Study session: questions to review",ids:shuffle(result.items.filter(it=>it.u||it.a!==QM.get(it.id).a).map(it=>it.id)),mode:"study"}),
+  setn:d=>{const f=$("#setup");f.elements.n.value=d.n==="all"?scopeQs(f.elements.scope.value,f.elements.src.value).length:d.n;readSetup()},
+  abandon:()=>{if(confirm("Discard the test in progress? Your answers in it will be lost.")){quiz=null;store.del("quiz");render()}},
+  reset:()=>{if(confirm("Clear all saved progress, test history and results in this browser?")){stats={};result=null;quiz=null;["stats","result","quiz","history"].forEach(store.del);render()}},
+  prev:()=>goQ(quiz.i-1), next:()=>goQ(quiz.i+1), jump:d=>goQ(+d.i),
+  check:()=>{const id=quiz.ids[quiz.i];if(quiz.mode!=="study"||quiz.ans[id]==null)return;quiz.checked[id]=true;store.set("quiz",quiz);render()},
+  reveal:()=>{const id=quiz.ids[quiz.i];if(quiz.mode!=="study")return;delete quiz.ans[id];quiz.checked[id]=true;store.set("quiz",quiz);render()},
+  hint:()=>{const id=quiz.ids[quiz.i],q=QM.get(id);if(quiz.mode!=="study")return;
+    const h=quiz.hints[id]=(quiz.hints[id]||0)+1;
+    if(h===2){const wrong=q.o.map((_,i)=>i).filter(i=>i!==q.a);quiz.elim[id]=wrong[Math.floor(Math.random()*wrong.length)];if(quiz.ans[id]===quiz.elim[id])delete quiz.ans[id]}
+    store.set("quiz",quiz);render()},
+  finish:confirmFinish,
+  revf:d=>{revF=d.f;render()}
+};
+document.addEventListener("click",e=>{
+  const j=e.target.closest("[data-jump]");if(j){e.preventDefault();const el=document.getElementById(j.dataset.jump);el.scrollIntoView();el.focus({preventScroll:true});return}
+  const g=e.target.closest("[data-go]");if(g){location.hash=g.dataset.go;return}
+  const b=e.target.closest("[data-act]");if(b&&!b.disabled){
+    if(quiz&&STARTS.includes(b.dataset.act)&&!confirm("Starting a new test discards the one in progress. Continue?"))return;
+    ACT[b.dataset.act](b.dataset);
+  }
+});
+document.addEventListener("change",e=>{
+  const t=e.target;
+  if(t.name==="opt"&&quiz){const id=quiz.ids[quiz.i];if(quiz.checked[id])return;quiz.ans[id]=+t.value;store.set("quiz",quiz);
+    const c=$('[data-act="check"]');if(c)c.disabled=false;
+    const nb=document.querySelectorAll(".navgrid button")[quiz.i];if(nb)nb.classList.add("done")}
+  else if(t.id==="unsure"&&quiz){const id=quiz.ids[quiz.i];if(t.checked)quiz.unsure[id]=true;else delete quiz.unsure[id];store.set("quiz",quiz);
+    document.querySelectorAll(".navgrid button")[quiz.i]?.classList.toggle("flag",t.checked)}
+  else if(t.form&&t.form.id==="setup")readSetup();
+  else if(t.id&&t.id.startsWith("pf-")){const k=t.id.slice(3);poolF[k]=k==="show"?t.checked:t.value;$("#poolList").innerHTML=poolList()}
+});
+document.addEventListener("input",e=>{if(e.target.id==="pf-text"){poolF.text=e.target.value;$("#poolList").innerHTML=poolList()}else if(e.target.form&&e.target.form.id==="setup")readSetup()});
+document.addEventListener("submit",e=>{
+  if(e.target.id!=="setup")return;e.preventDefault();readSetup();
+  if(quiz&&!confirm("Starting a new test discards the one in progress. Continue?"))return;
+  startFromSetup({});
+});
+document.addEventListener("keydown",e=>{
+  if(!quiz||!location.hash.startsWith("#/quiz")||e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)&&e.target.type!=="radio"&&e.target.type!=="checkbox")return;
+  const i="abcdefgh".indexOf(e.key.toLowerCase());
+  if(i>=0){const r=$("#o"+i);if(r&&!r.disabled){r.checked=true;r.dispatchEvent(new Event("change",{bubbles:true}))}}
+  else if(e.key==="ArrowRight"&&e.target.type!=="radio")goQ(quiz.i+1);
+  else if(e.key==="ArrowLeft"&&e.target.type!=="radio")goQ(quiz.i-1);
+});
+$("#menuBtn").addEventListener("click",()=>{const o=$("#nav").classList.toggle("open");$("#menuBtn").setAttribute("aria-expanded",o)});
+window.addEventListener("hashchange",()=>{render();window.scrollTo({top:0,behavior:"instant"});$("#main").focus({preventScroll:true})});
+render();
+</script>
+</body>
+</html>

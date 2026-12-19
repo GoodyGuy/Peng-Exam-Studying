@@ -1,0 +1,369 @@
+{
+ "exam": {
+  "questions": "110",
+  "time": "2.5 hours",
+  "passText": "Scaled 65",
+  "pass": 65,
+  "mockN": 110,
+  "mockMin": 150
+ },
+ "areas": [
+  {
+   "id": "I",
+   "name": "Professionalism",
+   "weight": "7 to 10 questions",
+   "mock": 9,
+   "blurb": "What makes engineering a self-regulating profession, who regulates it in Canada, and what it owes the public."
+  },
+  {
+   "id": "II",
+   "name": "Ethics",
+   "weight": "17 to 21 questions",
+   "mock": 21,
+   "blurb": "Ethical theories, the Code of Ethics, conflicts of interest, the duty to report, and how to reason through a dilemma."
+  },
+  {
+   "id": "III",
+   "name": "Professional Practice",
+   "weight": "27 to 32 questions",
+   "mock": 32,
+   "blurb": "The biggest area: accountability for work, duties to employers and clients, standards, risk, insurance, the seal, whistleblowing and communication."
+  },
+  {
+   "id": "IV",
+   "name": "Law for Professional Practice",
+   "weight": "23 to 28 questions",
+   "mock": 28,
+   "blurb": "The Canadian legal system, contracts, torts, business and employment law, intellectual property, liens and bonds, safety and environmental law."
+  },
+  {
+   "id": "V",
+   "name": "Professional Law",
+   "weight": "7 to 10 questions",
+   "mock": 10,
+   "blurb": "The acts and regulations that create the regulators, how you get licensed, and enforcement against unlicensed practice."
+  },
+  {
+   "id": "VI",
+   "name": "Regulation of Members and Discipline Processes",
+   "weight": "7 to 10 questions",
+   "mock": 10,
+   "blurb": "Complaints, investigation, discipline hearings and penalties, practice reviews, and continuing professional development."
+  }
+ ],
+ "pages": {
+  "act": {
+   "nav": "Professional Engineers Act",
+   "title": "Professional Engineers Act",
+   "blurb": "The Ontario statute behind PEO, section by section, in plain words.",
+   "fields": [
+    [
+     "Citation",
+     "R.S.O. 1990, c. P.28"
+    ],
+    [
+     "Regulator",
+     "PEO"
+    ],
+    [
+     "Licence rule",
+     "s. 12"
+    ],
+    [
+     "Fines",
+     "s. 40"
+    ]
+   ]
+  },
+  "reg": {
+   "nav": "Regulation 941",
+   "title": "Regulation 941 and the performance standards",
+   "blurb": "Licensing rules, the seal, professional misconduct and the Code of Ethics.",
+   "fields": [
+    [
+     "Misconduct",
+     "s. 72"
+    ],
+    [
+     "Code of Ethics",
+     "s. 77"
+    ],
+    [
+     "Seal",
+     "s. 53"
+    ],
+    [
+     "Insurance",
+     "s. 74"
+    ]
+   ]
+  },
+  "numbers": {
+   "nav": "Numbers to memorize",
+   "title": "Numbers to memorize",
+   "blurb": "Every fine, time limit and count worth knowing cold, on one page.",
+   "fields": null
+  },
+  "links": {
+   "nav": "Official links",
+   "title": "Official links and study materials",
+   "blurb": "Where every fact in this guide comes from, and what else to read.",
+   "fields": null
+  }
+ },
+ "sources": {
+  "PEA": {
+   "name": "Professional Engineers Act",
+   "url": "https://www.ontario.ca/laws/statute/90p28"
+  },
+  "REG": {
+   "name": "Regulation 941",
+   "url": "https://www.ontario.ca/laws/regulation/900941"
+  },
+  "PS": {
+   "name": "O. Reg. 260/08, Performance Standards",
+   "url": "https://www.ontario.ca/laws/regulation/080260"
+  },
+  "GL_PRACTICE": {
+   "name": "PEO Professional Engineering Practice Guideline",
+   "url": "https://www.peo.on.ca/sites/default/files/2020-12/PEPGuideline_Nov2020.pdf"
+  },
+  "GL_SEAL": {
+   "name": "PEO guideline, Use of the Professional Engineer's Seal",
+   "url": "https://www.peo.on.ca/sites/default/files/2022-03/PEOUseOfSeal2022.pdf"
+  },
+  "GL_REVIEW": {
+   "name": "PEO guideline, Reviewing Work Prepared by Another Professional Engineer",
+   "url": "https://www.peo.on.ca/sites/default/files/2019-07/Professional%20Engineers%20Reviewing%20Work%20Prepared%20by%20Another%20Professional%20Engineer%20%282011%29.pdf"
+  },
+  "GL_SUPERVISE": {
+   "name": "PEO guideline, Assuming Responsibility and Supervising Engineering Work",
+   "url": "https://www.peo.on.ca/sites/default/files/2019-11/Assumingresponsibilityandsupervisingengineeringworkguideline.pdf"
+  },
+  "GL_EXPERT": {
+   "name": "PEO guideline, The Professional Engineer as an Expert Witness",
+   "url": "https://www.peo.on.ca/sites/default/files/2019-07/The%20Professional%20Engineer%20as%20an%20Expert%20Witness.pdf"
+  },
+  "GL_SOFTWARE": {
+   "name": "PEO guideline, Professional Engineers Using Software-Based Engineering Tools",
+   "url": "https://www.peo.on.ca/sites/default/files/2019-07/Professional%20Engineers%20Using%20Software-Based%20Engineering%20Tools.pdf"
+  },
+  "GL_HR": {
+   "name": "PEO Guideline on Human Rights in Professional Practice",
+   "url": "https://www.peo.on.ca/sites/default/files/2019-07/Guideline%20on%20Human%20Rights%20in%20Professional%20Practice%20%282009%29.pdf"
+  },
+  "GL_ASBUILT": {
+   "name": "PEO guideline, Preparing As-Built and Record Documents",
+   "url": "https://www.peo.on.ca/sites/default/files/2020-04/PrepAsBuiltRecordGdln-Mar2020.pdf"
+  },
+  "GL_GENREVIEW": {
+   "name": "PEO guideline, General Review of Construction",
+   "url": "https://www.peo.on.ca/sites/default/files/2022-10/GuidelineEngProvideGenReviewConstr.pdf"
+  },
+  "GL_SUSTAIN": {
+   "name": "Guideline on Sustainable Development and Environmental Stewardship",
+   "url": "https://www.peo.on.ca/sites/default/files/2020-03/Guideline-Sustainable-Development-And-Environmental-Stewardship.pdf"
+  },
+  "GL_LIST": {
+   "name": "PEO practice guidelines",
+   "url": "https://www.peo.on.ca/knowledge-centre/practice-advice-resources-and-guidelines/practice-guidelines"
+  },
+  "PEO_NPPE": {
+   "name": "PEO, National Professional Practice Exam",
+   "url": "https://www.peo.on.ca/apply/become-professional-engineer/national-professional-practice-exam"
+  },
+  "PEO_APPLY": {
+   "name": "PEO application requirements",
+   "url": "https://www.peo.on.ca/apply/become-professional-engineer/application-requirements"
+  },
+  "PEO_LICENCES": {
+   "name": "PEO licence types",
+   "url": "https://www.peo.on.ca/apply"
+  },
+  "PEO_COFA": {
+   "name": "PEO, Certificate of Authorization",
+   "url": "https://www.peo.on.ca/apply/certificate-authorization"
+  },
+  "PEO_CONSULT": {
+   "name": "PEO, Consulting Engineer designation",
+   "url": "https://www.peo.on.ca/apply/consulting-engineer-designation"
+  },
+  "PEO_COMPLAINTS": {
+   "name": "PEO, complaints against licence holders",
+   "url": "https://www.peo.on.ca/public-protection/complaints-and-unlicensed-practice/complaints-against-licensed-engineers-or-companies"
+  },
+  "PEO_UNLICENSED": {
+   "name": "PEO, reporting unlicensed practice",
+   "url": "https://www.peo.on.ca/public-protection/complaints-and-unlicensed-practice/report-unlicensed-individuals-or-companies"
+  },
+  "PEO_DISCIPLINE": {
+   "name": "PEO, discipline",
+   "url": "https://www.peo.on.ca/public-protection/discipline"
+  },
+  "PEO_TRIBUNALS": {
+   "name": "PEO, tribunals and hearings",
+   "url": "https://www.peo.on.ca/public-protection/tribunals-and-hearings"
+  },
+  "PEO_CPD": {
+   "name": "PEO, mandatory continuing professional development (PEAK)",
+   "url": "https://www.peo.on.ca/licence-holders/mandatory-cpd"
+  },
+  "PEO_PUBLIC": {
+   "name": "PEO, public protection",
+   "url": "https://www.peo.on.ca/public-protection"
+  },
+  "NPPE_BLUEPRINT": {
+   "name": "NPPE blueprint",
+   "url": "https://www.nppexam.ca/en/preparation/blueprint/"
+  },
+  "NPPE_FORMAT": {
+   "name": "NPPE exam format",
+   "url": "https://www.nppexam.ca/en/preparation/exam-format/"
+  },
+  "NPPE_GUIDE": {
+   "name": "NPPE candidate guide",
+   "url": "https://www.peo.on.ca/sites/default/files/2026-05/nppe-candidate-guide.pdf"
+  },
+  "NPPE_READING": {
+   "name": "NPPE suggested reading",
+   "url": "https://www.nppexam.ca/en/preparation/suggested-reading-materials/"
+  },
+  "ENGCAN": {
+   "name": "Engineers Canada",
+   "url": "https://engineerscanada.ca/about/about-engineers-canada"
+  },
+  "ENGCAN_ETHICS": {
+   "name": "Engineers Canada Guideline on the code of ethics",
+   "url": "https://engineerscanada.ca/sites/default/files/2024-07/Guideline_on_the_code_of_ethics-2024.pdf"
+  },
+  "APEGA_ETHICS": {
+   "name": "APEGA Guideline for Ethical Practice",
+   "url": "https://www.apega.ca/docs/default-source/pdfs/standards-guidelines/ethical-practice.pdf"
+  },
+  "APEGA_PROF": {
+   "name": "APEGA practice standards, bulletins and guidelines",
+   "url": "https://www.apega.ca/about-apega/publications/standards-guidelines"
+  },
+  "OSPE": {
+   "name": "Ontario Society of Professional Engineers",
+   "url": "https://ospe.on.ca/"
+  },
+  "CFTA": {
+   "name": "Canadian Free Trade Agreement",
+   "url": "https://www.cfta-alec.ca/"
+  },
+  "OHSA": {
+   "name": "Occupational Health and Safety Act (Ontario)",
+   "url": "https://www.ontario.ca/laws/statute/90o01"
+  },
+  "WSIA": {
+   "name": "Workplace Safety and Insurance Act, 1997 (Ontario)",
+   "url": "https://www.ontario.ca/laws/statute/97w16"
+  },
+  "CONSTRUCTION": {
+   "name": "Construction Act (Ontario)",
+   "url": "https://www.ontario.ca/laws/statute/90c30"
+  },
+  "LIMITATIONS": {
+   "name": "Limitations Act, 2002 (Ontario)",
+   "url": "https://www.ontario.ca/laws/statute/02l24"
+  },
+  "NEGLIGENCE": {
+   "name": "Negligence Act (Ontario)",
+   "url": "https://www.ontario.ca/laws/statute/90n01"
+  },
+  "EPA": {
+   "name": "Environmental Protection Act (Ontario)",
+   "url": "https://www.ontario.ca/laws/statute/90e19"
+  },
+  "ESA": {
+   "name": "Employment Standards Act, 2000 (Ontario)",
+   "url": "https://www.ontario.ca/laws/statute/00e41"
+  },
+  "HRC": {
+   "name": "Human Rights Code (Ontario)",
+   "url": "https://www.ontario.ca/laws/statute/90h19"
+  },
+  "ARBITRATION": {
+   "name": "Arbitration Act, 1991 (Ontario)",
+   "url": "https://www.ontario.ca/laws/statute/91a17"
+  },
+  "BUILDINGCODE": {
+   "name": "Building Code Act, 1992 (Ontario)",
+   "url": "https://www.ontario.ca/laws/statute/92b23"
+  },
+  "OCCUPIERS": {
+   "name": "Occupiers' Liability Act (Ontario)",
+   "url": "https://www.ontario.ca/laws/statute/90o02"
+  },
+  "PARTNERSHIPS": {
+   "name": "Partnerships Act (Ontario)",
+   "url": "https://www.ontario.ca/laws/statute/90p05"
+  },
+  "OBCA": {
+   "name": "Business Corporations Act (Ontario)",
+   "url": "https://www.ontario.ca/laws/statute/90b16"
+  },
+  "SALEOFGOODS": {
+   "name": "Sale of Goods Act (Ontario)",
+   "url": "https://www.ontario.ca/laws/statute/90s01"
+  },
+  "ARCHITECTS": {
+   "name": "Architects Act (Ontario)",
+   "url": "https://www.ontario.ca/laws/statute/90a26"
+  },
+  "COPYRIGHT": {
+   "name": "Copyright Act (Canada)",
+   "url": "https://laws-lois.justice.gc.ca/eng/acts/C-42/"
+  },
+  "PATENT": {
+   "name": "Patent Act (Canada)",
+   "url": "https://laws-lois.justice.gc.ca/eng/acts/P-4/"
+  },
+  "TRADEMARK": {
+   "name": "Trademarks Act (Canada)",
+   "url": "https://laws-lois.justice.gc.ca/eng/acts/T-13/"
+  },
+  "INDDESIGN": {
+   "name": "Industrial Design Act (Canada)",
+   "url": "https://laws-lois.justice.gc.ca/eng/acts/I-9/"
+  },
+  "CIPO": {
+   "name": "Canadian Intellectual Property Office guides",
+   "url": "https://ised-isde.canada.ca/site/canadian-intellectual-property-office/en"
+  },
+  "COMPETITION": {
+   "name": "Competition Act (Canada)",
+   "url": "https://laws-lois.justice.gc.ca/eng/acts/C-34/"
+  },
+  "CRIMINAL": {
+   "name": "Criminal Code (Canada)",
+   "url": "https://laws-lois.justice.gc.ca/eng/acts/C-46/"
+  },
+  "CONSTITUTION": {
+   "name": "Constitution Acts, 1867 to 1982, including the Charter",
+   "url": "https://laws-lois.justice.gc.ca/eng/const/"
+  },
+  "PIPEDA": {
+   "name": "Personal Information Protection and Electronic Documents Act (Canada)",
+   "url": "https://laws-lois.justice.gc.ca/eng/acts/P-8.6/"
+  },
+  "CEPA": {
+   "name": "Canadian Environmental Protection Act, 1999",
+   "url": "https://laws-lois.justice.gc.ca/eng/acts/C-15.31/"
+  },
+  "CCQ": {
+   "name": "Civil Code of Québec",
+   "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/CCQ-1991"
+  },
+  "TEXT_LAW": {
+   "name": "Marston, Law for Professional Engineers (textbook)",
+   "url": "https://www.nppexam.ca/en/preparation/suggested-reading-materials/"
+  },
+  "TEXT_ETHICS": {
+   "name": "Andrews, Shaw and McPhee, Canadian Professional Engineering and Geoscience: Practice and Ethics (textbook)",
+   "url": "https://www.nppexam.ca/en/preparation/suggested-reading-materials/"
+  }
+ },
+ "parts": {}
+}

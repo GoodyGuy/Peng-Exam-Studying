@@ -1,0 +1,980 @@
+{
+ "part": 5,
+ "questions": [
+  {
+   "slide": 50,
+   "area": "III",
+   "topic": "Life of a seal",
+   "q": "The seal applied to a drawing remains in effect:",
+   "o": [
+    "For whatever period the contract sets out",
+    "Until 1 year after construction is complete",
+    "Up to the date written beside the seal",
+    "Permanently"
+   ],
+   "a": 3,
+   "why": "A seal has no expiry. The date written beside it records when the document was authenticated, not when responsibility ends, and Regulation 941 s. 53(11) presumes that a seal shows the practitioner took responsibility for the content. The dated-seal option tempts because every seal carries a date, but what eventually cuts off civil claims is limitations law, not the seal.",
+   "hint": "Ask whether the date beside a seal marks an end point or only records a moment.",
+   "refs": [
+    "REG:s. 53",
+    "GL_SEAL"
+   ],
+   "confidence": "high",
+   "flag": ""
+  },
+  {
+   "slide": 51,
+   "area": "III",
+   "topic": "When whistleblowing fits",
+   "q": "Blowing the whistle is generally not appropriate when:",
+   "o": [
+    "There is an immediate threat to public welfare",
+    "Public welfare is threatened (though not urgently), and efforts to fix the problem internally have not worked",
+    "Public welfare is not threatened, and efforts to fix the problem internally have not worked",
+    "It consists of reporting a crime to a government agency"
+   ],
+   "a": 2,
+   "why": "Going outside the organisation overrides the loyalty and confidentiality owed to an employer, and the thing that justifies it is a risk to the public. If the public is not at risk, a failed internal disagreement does not justify it. The option with a non-urgent risk looks similar, but there the public is at risk and internal routes are exhausted, which is exactly when external reporting is proper; reporting an offence to the authorities is protected by s. 425.1 of the Criminal Code.",
+   "hint": "Decide what it is that justifies overriding the duty of confidentiality to an employer.",
+   "refs": [
+    "REG:s. 77(2)(i)",
+    "TEXT_ETHICS",
+    "CRIMINAL:s. 425.1"
+   ],
+   "confidence": "high",
+   "flag": ""
+  },
+  {
+   "slide": 52,
+   "area": "II",
+   "topic": "Illegal instruction from manager",
+   "q": "Your manager finds out that a competitor is breaking the law by building an illegal workaround into a process so that it gets around government tests, and asks you to do the same. You should",
+   "o": [
+    "Decline to design the workaround",
+    "Design the workaround, but also look for new ways to raise the engine's efficiency in the next model",
+    "Go ahead and design the workaround, while reporting the manager to people higher up in management",
+    "First ask an engineer at a rival company for a second opinion on whether the manager has the facts right about what they are doing"
+   ],
+   "a": 0,
+   "why": "An engineer cannot knowingly design something meant to defeat a legal test, whoever asks and whatever a competitor does: the duty to public welfare is paramount (Regulation 941 s. 77(2)(i)) and failing to provide for compliance with statutes and regulations is misconduct under s. 72(2)(d). Reporting the manager upward sounds responsible, but that option still has you build the illegal design first. Asking a rival's engineer would also leak your employer's confidential information.",
+   "hint": "Check which options still leave you having produced the illegal design.",
+   "refs": [
+    "REG:s. 77(2)(i)",
+    "REG:s. 72(2)(d)",
+    "TEXT_ETHICS"
+   ],
+   "confidence": "high",
+   "flag": ""
+  },
+  {
+   "slide": 53,
+   "area": "III",
+   "topic": "Escalation sequence",
+   "q": "Consider these actions:\nA: talking it over with a coworker, B: talking to management, C: talking to higher management, D: correcting the situation, E: reporting to the government, F: talking it over with a colleague outside the company, G: reporting to the public through social media\n\nYour manager finds out that a competitor is breaking the law by building an illegal workaround into a process so that it gets around government tests, and asks you to do the same. Which escalation sequence is the most appropriate?",
+   "o": [
+    "A, B, C, E",
+    "D, A, C, E",
+    "F, C, E, G",
+    "C, E"
+   ],
+   "a": 0,
+   "why": "With no immediate danger, concerns are escalated one level at a time and kept inside the organisation as long as possible: check your understanding with a coworker, raise it with the manager who made the request, go above that manager, and only then go to the government authority. The two-step sequence tempts because the manager is the source of the problem, but it skips any attempt to resolve it with the person responsible. The other sequences either start by correcting something that is not yours to correct or take confidential matters to outsiders and social media.",
+   "hint": "Think about the order of the rungs on the ladder, and which rungs stay inside the company.",
+   "refs": [
+    "TEXT_ETHICS",
+    "GL_PRACTICE",
+    "REG:s. 77(3)"
+   ],
+   "confidence": "medium",
+   "flag": ""
+  },
+  {
+   "slide": 54,
+   "area": "V",
+   "topic": "Misuse of engineer title",
+   "q": "Someone employed by a university, who is not a member of any provincial licensing body, lists \"research engineer\" as their job title on social media because that is the title the university gave them. The likely consequences are:",
+   "o": [
+    "Nothing, since this use of the title puts no one's safety at risk",
+    "The person will face criminal charges for this dangerous breach of public safety",
+    "The provincial or territorial association will charge the person with professional misconduct",
+    "The person will be ordered to drop the title and may be fined, but will not face criminal charges"
+   ],
+   "a": 3,
+   "why": "The title is protected by the provincial act no matter who handed it out or whether anyone is endangered. In Ontario a non-licensee who uses \"engineer\" in a way that suggests they may practise commits a provincial offence under s. 40(2) of the Professional Engineers Act (fine of up to $10,000 for a first offence), which the regulator normally pursues by first demanding that the use stop. It is not a Criminal Code matter, and professional misconduct tempts but applies only to people who hold a licence.",
+   "hint": "Consider who a regulator can discipline, and what kind of offence a provincial act creates.",
+   "refs": [
+    "PEA:s. 40(2)",
+    "PEO_UNLICENSED"
+   ],
+   "confidence": "high",
+   "flag": ""
+  },
+  {
+   "slide": 55,
+   "area": "V",
+   "topic": "Obligations of consulting firms",
+   "q": "Engineering consulting firms do not",
+   "o": [
+    "Usually have to register with the provincial regulator",
+    "Usually have to carry professional liability insurance",
+    "Usually have to employ engineers with expertise in the areas where the firm will practise",
+    "Usually have to seal internal documents as part of quality assurance processes"
+   ],
+   "a": 3,
+   "why": "A firm offering engineering services to the public needs a certificate of authorization (Professional Engineers Act s. 12(2)), must be insured or fall under an exemption (s. 34 and Regulation 941 s. 74), and needs licence holders competent in the work who take responsibility for it. Sealing is aimed at engineering documents issued to others; under Regulation 941 s. 53(7) a seal is optional on documents prepared solely for the employer's own use. A firm may choose to seal internal documents as a quality measure, but nothing requires it.",
+   "hint": "Three of these come from the act or regulation; one is only an optional house practice.",
+   "refs": [
+    "REG:s. 53(7)",
+    "PEA:s. 12(2)",
+    "PEO_COFA"
+   ],
+   "confidence": "high",
+   "flag": ""
+  },
+  {
+   "slide": 56,
+   "area": "III",
+   "topic": "What accompanies a seal",
+   "q": "An engineer's seal has to be accompanied by:",
+   "o": [
+    "A signature and a date",
+    "A qualifying statement that explains which aspect is being sealed",
+    "Details of the sealing engineer's discipline",
+    "Details making clear who coordinated the engineering work"
+   ],
+   "a": 0,
+   "why": "Regulation 941 s. 53(2) requires the practitioner to sign, date and seal an engineering document, and s. 53(4) puts the signature and date beside the seal. A qualifying statement is the tempting choice, but it is needed only when the practitioner takes responsibility for part of a document (s. 53(6)), not with every seal. Discipline and coordination notes arise only on multidisciplinary documents.",
+   "hint": "Separate what every sealed document needs from what only some need.",
+   "refs": [
+    "REG:s. 53(2)",
+    "GL_SEAL"
+   ],
+   "confidence": "high",
+   "flag": ""
+  },
+  {
+   "slide": 57,
+   "area": "III",
+   "topic": "Duty to report: first step",
+   "q": "A registered member worked years ago on a line of city buses for Mississauga and finds out afterwards (with the buses already in service) that under some operating conditions a bus will emit far more carbon monoxide than it is meant to. The engineer raises the problem with their manager, but is told that the project is finished and not to worry about it. The engineer is confident that this breaches environmental standards and is an unnecessary hazard to commuters' long-term health. The engineer should first:",
+   "o": [
+    "Make clear to the manager that this is something the engineer must take to the government authorities",
+    "Report it to the government environmental authorities without involving the manager, since it may be seriously affecting public welfare",
+    "Tweet about it at once",
+    "Quietly report it to local news"
+   ],
+   "a": 0,
+   "why": "The hazard is long-term rather than immediate, so there is time to respect the duty to act as a faithful agent of the employer (Regulation 941 s. 77(3)) by making clear what is at stake and that the matter will have to be reported, which gives the employer a last chance to act. Going straight to the regulator behind the manager's back is tempting because public welfare is paramount, but it is the next step if the manager still refuses, not the first. News media and social media are not proper channels.",
+   "hint": "Weigh how urgent the danger is against what is still owed to the employer before anything leaves the company.",
+   "refs": [
+    "REG:s. 77(3)",
+    "REG:s. 77(2)(i)",
+    "TEXT_ETHICS"
+   ],
+   "confidence": "medium",
+   "flag": "Same stem as slide 58 with different options. Option b (straight to the regulator) is defensible because one internal report has already failed; a is preferred because the harm is long-term and the employer has not yet been told it will be reported."
+  },
+  {
+   "slide": 58,
+   "area": "III",
+   "topic": "Duty to report: outside channel",
+   "q": "A registered member worked years ago on a line of city buses for Mississauga and finds out afterwards (with the buses already in service) that under some operating conditions a bus will emit far more carbon monoxide than it is meant to. The engineer raises the problem with their manager, but is told that the project is finished and not to worry about it. The engineer is confident that this breaches environmental standards and is an unnecessary hazard to commuters' long-term health. The engineer should first:",
+   "o": [
+    "Report it to the news, since that is the quickest way to get people off the buses right away",
+    "Report it to the government environmental authorities, since it may be seriously affecting public welfare",
+    "Ask a colleague at another firm for a second opinion, as the engineer is not entirely certain about the hazards and the standards",
+    "Stay quiet about it, since it is not in the best interests of their employer or profession"
+   ],
+   "a": 1,
+   "why": "The internal report has been turned away and the engineer is confident of both the violation and the health hazard, so the paramount duty to public welfare (Regulation 941 s. 77(2)(i)) points to the proper government authority; failing to act to correct or report a danger to the public is misconduct under s. 72(2)(c). The outside second opinion tempts, but it contradicts the stated confidence and would disclose the employer's confidential information. The news media is not the proper channel, and silence abandons the public.",
+   "hint": "Of the routes offered, ask which one goes to a body with the legal power to act.",
+   "refs": [
+    "REG:s. 77(2)(i)",
+    "REG:s. 72(2)(c)",
+    "TEXT_ETHICS"
+   ],
+   "confidence": "high",
+   "flag": ""
+  },
+  {
+   "slide": 59,
+   "area": "VI",
+   "topic": "Who finds misconduct",
+   "q": "In Ontario you",
+   "o": [
+    "Automatically become guilty of professional misconduct on being convicted of criminal negligence",
+    "Automatically become guilty of professional misconduct on losing a negligence lawsuit brought against you",
+    "Both A and B",
+    "Are guilty of professional misconduct only if the Discipline Committee has found that you committed professional misconduct as defined in Regulation 941"
+   ],
+   "a": 3,
+   "why": "A finding of professional misconduct can be made only by PEO's Discipline Committee after a hearing (Professional Engineers Act s. 28), measured against the definition in Regulation 941 s. 72. A criminal conviction tempts because s. 28(2)(a) lets the Committee rely on a conviction for an offence relevant to suitability to practise, but the Committee still has to make the finding, so nothing is automatic. A civil judgment is only evidence that might lead to a complaint.",
+   "hint": "Notice the word that two of the options share.",
+   "refs": [
+    "PEA:s. 28(2)",
+    "REG:s. 72",
+    "PEO_DISCIPLINE"
+   ],
+   "confidence": "medium",
+   "flag": "Option d slightly overstates the law (s. 28(2)(a) also allows a finding based on a relevant conviction), but it is the only option without 'automatically'."
+  },
+  {
+   "slide": 60,
+   "area": "IV",
+   "topic": "Negligence without damage",
+   "q": "Someone whose work on a design was extremely negligent, yet who by extreme luck did not injure anybody [financially or physically]",
+   "o": [
+    "Is unlikely to be charged criminally",
+    "Is unlikely to be charged with professional misconduct",
+    "Is unlikely to be sued for damages",
+    "Is likely to be charged criminally, charged with professional misconduct, and sued for damages."
+   ],
+   "a": 2,
+   "why": "A negligence action needs three things: a duty of care, a breach, and resulting damage. With no financial or physical injury to anyone there is nothing to compensate, so a claim for damages fails. Discipline does not depend on harm, because negligence under Regulation 941 s. 72(1) is simply falling below the standard of a reasonable and prudent practitioner. The criminal option is the runner-up, since criminal negligence charges normally follow death or bodily harm, but the bracketed words point at the missing damage element of tort.",
+   "hint": "List the elements a plaintiff must prove in tort and see which one luck has removed.",
+   "refs": [
+    "TEXT_LAW",
+    "REG:s. 72(1)",
+    "CRIMINAL:s. 219"
+   ],
+   "confidence": "medium",
+   "flag": "Option a is also defensible (criminal negligence offences require death or bodily harm); c is chosen because the stem's bracket targets the damage element of tort."
+  },
+  {
+   "slide": 61,
+   "area": "IV",
+   "topic": "Answering a precedent",
+   "q": "If a precedent is causing you to lose a case, which of these are good defences?",
+   "o": [
+    "Locate a more relevant precedent from a higher court that favours your position",
+    "Demonstrate that, in this situation, following the precedent would not in the end be the fair result",
+    "Show that the precedent no longer matches society's values",
+    "All of the above"
+   ],
+   "a": 3,
+   "why": "Precedent guides courts but can be answered in several ways: a more relevant decision, especially from a higher court, can displace it; a court can decline to apply it where the facts differ enough that applying it would be unjust; and a precedent can be overturned when social values have moved on. Because each of the three is a recognised route, picking only the higher-court option is the trap.",
+   "hint": "Ask whether a precedent is an absolute rule or a strong guide that can be distinguished or outgrown.",
+   "refs": [
+    "TEXT_LAW"
+   ],
+   "confidence": "medium",
+   "flag": ""
+  },
+  {
+   "slide": 62,
+   "area": "IV",
+   "topic": "Elements of a contract",
+   "q": "Which of these creates a contract?",
+   "o": [
+    "Taking on an EIT for engineering work that no engineer will supervise",
+    "Using threats to make someone sign a contract",
+    "Agreeing to deliver a pizza in return for $1",
+    "You engage a person who has no power of attorney to carry out an audit"
+   ],
+   "a": 2,
+   "why": "A contract needs offer and acceptance, consideration, capacity, a lawful purpose and genuine intent. The pizza delivery has all of them: consideration must exist but need not be adequate, so $1 is enough. Unsupervised engineering by an EIT has an unlawful purpose and a contract signed under threats fails for duress. The audit option is the awkward one; it is aimed at a missing authority or capacity, and the pizza is the answer with no element in doubt.",
+   "hint": "Run each option through the list of essential elements, and remember that a price can be tiny.",
+   "refs": [
+    "TEXT_LAW",
+    "PEA:s. 12(1)"
+   ],
+   "confidence": "medium",
+   "flag": "Option d is poorly drafted on the slide and arguably also forms an ordinary services contract; c is the clean answer."
+  },
+  {
+   "slide": 63,
+   "area": "IV",
+   "topic": "Equitable estoppel",
+   "q": "Equitable estoppel is likely to result from which of the following?",
+   "o": [
+    "Jones owes Ragis money and, under the loan contract, has to pay an instalment by the first of every month; otherwise Ragis can trigger a default clause that makes the whole balance due at once. In spite of that clause, Jones pays late for 5 months running without asking, and Ragis takes the payments without complaint (the two never discuss the payments being late, or going to be late). In the 6th month Jones is late again and Ragis abruptly tries to invoke the default clause.",
+    "World Chem promises to give $10000 to your favourite charity if you raise the output of its cyanide processing facility by 50%, but decides to withdraw the offer once you have finished the work.",
+    "Tom Engineering is working on a design contract for Robotech that is due June 4th, but on May 3rd Tom realizes he is too far behind to finish and tells Robotech. On hearing this, Robotech lets him know he can still submit by June 28th for 75% of the fee originally agreed. Tom submits the design on June 24th, but Robotech then says Tom is owed none of his fee because the design was late, as the official contract provides.",
+    "Matt is preparing survey results for Bob under a contract that terminates unless Bob pays Matt's expenses within 10 days of receiving each invoice. Matt realizes he is likely to lose money on the contract, so when Bob asks him to explain a charge on the 4th invoice before paying it, Matt agrees to provide an explanation (though the contract does not require one) but holds off until the payment deadline has passed, and then declares the contract over because Bob has defaulted on his payment obligations."
+   ],
+   "a": 3,
+   "why": "Estoppel stops a party from enforcing a strict contractual right after its own gratuitous promise or assurance led the other side to act differently. Matt's agreement to explain the charge before payment is what caused Bob to hold off, so Matt cannot rely on the 10-day term, as in Owen Sound Public Library Board v. Mial Developments. Silently accepting late payments with no promise at all was held not to be enough in John Burrows v. Subsurface Surveys. The Robotech extension is the closest competitor, but it came with a reduced fee, so each side gave something and it stands as an amendment supported by consideration.",
+   "hint": "Look for a gratuitous assurance about an existing contract that the other side relied on, as opposed to silence or a bargained change.",
+   "refs": [
+    "TEXT_LAW"
+   ],
+   "confidence": "medium",
+   "flag": "Fixed a date slip in option c (the slide's extended deadline of May 28 fell before the June 4 due date; now June 28, submitted June 24). c remains the runner-up."
+  },
+  {
+   "slide": 64,
+   "area": "IV",
+   "topic": "Contract validity cases",
+   "q": "Consider these situations:\nA. While very drunk, you agree to sell your house by writing the contract out on a napkin\nB. You seal an agreement obliging you to perform 50 concerts in exchange for nothing\nC. You agree verbally to mow a lawn tomorrow in exchange for $20\nD. You take on an EIT for engineering work that no engineer will supervise\n\nIn which of the situations is no contract formed?",
+   "o": [
+    "A, B, and C",
+    "A, B, and D",
+    "A and D",
+    "D"
+   ],
+   "a": 2,
+   "why": "A fails on capacity, because a person who is very drunk cannot give real consent, and D fails on lawful purpose, because unsupervised engineering by an EIT breaches the licensing requirement. B binds because a seal takes the place of consideration, and C is a valid verbal contract with consideration on both sides. The trap is B: a promise for nothing looks unenforceable until you notice the seal. Choosing D alone is the runner-up, since a contract made while intoxicated is strictly voidable rather than void.",
+   "hint": "For each situation, name the one essential element that might be missing, and what can stand in for consideration.",
+   "refs": [
+    "TEXT_LAW",
+    "PEA:s. 12(1)"
+   ],
+   "confidence": "medium",
+   "flag": "D alone is defensible (intoxication makes a contract voidable, not void); 'A and D' matches the capacity and legality elements being tested."
+  },
+  {
+   "slide": 65,
+   "area": "IV",
+   "topic": "Discharge after breach",
+   "q": "One party breaches a contract. Which of these situations would be enough for the contract to be discharged?\nA. An express term dealing specifically with this breach gave that as the remedy\nB. Having been told by the guilty party that it no longer intends to perform the contract, the innocent party elects to treat the contract as discharged\nC. As a result, both parties later agree to terminate\nD. The guilty party announces that it no longer intends to perform the contract, but the innocent party does not go along with that\nE. The innocent party announces that it intends to treat the contract as discharged, but the guilty party does not go along with that",
+   "o": [
+    "A or C",
+    "A, B, or C",
+    "A, B, C, or E",
+    "A, B, C, D, or E"
+   ],
+   "a": 1,
+   "why": "A contract ends after a breach if an express term says so (A), if one side repudiates and the innocent side accepts the repudiation (B), or if both agree to end it (C). In D the innocent party has chosen to keep the contract alive, so it continues. E is the tempting extra: an innocent party cannot end a contract over just any breach, only one serious enough to go to its root, so notice alone is not sufficient.",
+   "hint": "Ask who gets to choose whether a repudiated contract lives or dies, and whether every breach gives that choice.",
+   "refs": [
+    "TEXT_LAW"
+   ],
+   "confidence": "medium",
+   "flag": "E would be sufficient only for a breach of a condition or a fundamental breach; the stem does not say the breach is that serious."
+  },
+  {
+   "slide": 66,
+   "area": "IV",
+   "topic": "Frustration of contract",
+   "q": "Which of these would be grounds for discharging a contract by frustration?",
+   "o": [
+    "A labour shortage makes it impossible for the contractor to finish by the deadline",
+    "War breaks out in a region where the contractor meant to buy material, pushing prices up",
+    "The government abruptly changes the law and orders the parties to stop work, declaring that carrying on with the contract amounts to treason",
+    "All of the above"
+   ],
+   "a": 2,
+   "why": "Frustration needs an unforeseen event, caused by neither party, that makes performance impossible or illegal or changes it into something radically different. A change in the law that makes the work illegal is the classic case. A labour shortage or higher prices only make performance harder or dearer, which is a commercial risk the contractor carries, so 'all of the above' is the trap.",
+   "hint": "Separate events that make a contract harder or costlier from events that make it unlawful or impossible.",
+   "refs": [
+    "TEXT_LAW"
+   ],
+   "confidence": "high",
+   "flag": ""
+  },
+  {
+   "slide": 67,
+   "area": "IV",
+   "topic": "Amending a contract",
+   "q": "If you want to change the terms of a contract you are party to, you may do so provided that:",
+   "o": [
+    "The contract foresaw these changes and built them into an exemption clause",
+    "The changes leave the other party with an equal or better outcome",
+    "A lawyer drafts the changes properly",
+    "You and the other party both agree to it"
+   ],
+   "a": 3,
+   "why": "A contract is an agreement, so its terms can be changed only by a further agreement of the parties (which itself normally needs fresh consideration or a seal). One side cannot impose a change because it thinks the other is no worse off, and a lawyer's drafting adds nothing without consent. The exemption-clause option tempts, but an exemption clause limits liability for a breach; it does not authorise changes.",
+   "hint": "Recall what a contract is at its root, then ask who must take part in rewriting it.",
+   "refs": [
+    "TEXT_LAW"
+   ],
+   "confidence": "high",
+   "flag": ""
+  },
+  {
+   "slide": 68,
+   "area": "IV",
+   "topic": "Tort: breach of duty",
+   "q": "Liability for damages in tort would probably not attach to an engineer who designs an airplane if:",
+   "o": [
+    "The engineer lacked the competence for that kind of design",
+    "The engineer was not negligent",
+    "Nobody suffered physical injury, only financial injury",
+    "Responsibility to third parties was clearly disclaimed by the engineer"
+   ],
+   "a": 1,
+   "why": "Negligence requires a breach of the standard of care; an engineer who met that standard has committed no tort even if something went wrong. Lack of competence makes a breach more likely, and financial loss still counts as damage. The disclaimer is the tempting choice, but a disclaimer cannot be relied on against strangers who never agreed to it and are hurt by a defective aircraft.",
+   "hint": "Go through duty, breach and damage and find the option that removes one of them outright.",
+   "refs": [
+    "TEXT_LAW"
+   ],
+   "confidence": "high",
+   "flag": ""
+  },
+  {
+   "slide": 69,
+   "area": "IV",
+   "topic": "Limitation periods",
+   "q": "Contractor builds an apartment complex for Owner1 between Feb and Nov of 2010. While it is being built, Contractor brings in Engineer to design the electrical system for the building. In 2015 Owner1 sells the apartment complex to Owner2. A sale of this kind requires Owner2 to inspect the electrical system, but the problem is a subtle one that such an inspection could not reasonably be expected to catch, so the electrical issue goes unnoticed. Significant damage results when an electrical fire breaks out in the building in 2020. The investigation that follows shows that the system was designed with fuses far too large for the current limit of the building's wiring, and that the fire would not have happened had the design called for the correct fuses. What is the latest point at which Engineer could be sued for this in Ontario?",
+   "o": [
+    "2012",
+    "2017",
+    "2022",
+    "2025"
+   ],
+   "a": 2,
+   "why": "Ontario's Limitations Act, 2002 gives a basic period of 2 years from the day the claim was discovered or ought reasonably to have been discovered (ss. 4 and 5), capped by an ultimate period of 15 years from the act or omission (s. 15). The defect could not reasonably have been found before the 2020 fire, so the 2 years run from 2020 and end in 2022. The 15-year cap would reach 2025, which is the trap, but the earlier of the two dates governs.",
+   "hint": "Two clocks run in Ontario; work out when each one starts and which one stops first.",
+   "refs": [
+    "LIMITATIONS:s. 4",
+    "LIMITATIONS:s. 15",
+    "TEXT_LAW"
+   ],
+   "confidence": "high",
+   "flag": ""
+  },
+  {
+   "slide": 70,
+   "area": "IV",
+   "topic": "Injunction or specific performance",
+   "q": "Which of these are examples of injunctions?\nA. A contractor (deliberately or not) gets in the way of the owner's ability to meet its obligations under the contract\nB. A court orders you to hand over a painting\nC. The owner fails to make payments it owes under the contract\nD. A court orders you to stop billboard advertising",
+   "o": [
+    "A, B, C, or D",
+    "C",
+    "B or D",
+    "D"
+   ],
+   "a": 3,
+   "why": "An injunction is a court order that forbids a party from doing something, such as continuing to advertise. An order to do a positive thing, like handing over a particular painting, is specific performance, which is why 'B or D' is the trap. A and C describe breaches of contract by the parties, not court orders.",
+   "hint": "Sort the court orders by whether they tell someone to do a thing or to stop doing it.",
+   "refs": [
+    "TEXT_LAW"
+   ],
+   "confidence": "medium",
+   "flag": "'B or D' is defensible if a mandatory order is counted as an injunction; the teaching material treats an order to surrender a painting as specific performance."
+  },
+  {
+   "slide": 71,
+   "area": "IV",
+   "topic": "Dispute resolution formality",
+   "q": "Order these alternatives to a lawsuit from least formal to most formal",
+   "o": [
+    "mediation, arbitration, DRB",
+    "DRB, mediation, arbitration",
+    "arbitration, mediation, DRB",
+    "mediation, DRB, arbitration"
+   ],
+   "a": 3,
+   "why": "In mediation a neutral helps the parties reach their own agreement and decides nothing, so it is the least formal. A dispute resolution board (DRB) is a standing panel, usually set up in the contract, that hears the dispute and gives a decision or recommendation, which is a step up. Arbitration is the most formal of the three: a private hearing run much like a trial that ends in a binding award.",
+   "hint": "Rank them by how much the neutral third party decides and how binding the result is.",
+   "refs": [
+    "TEXT_LAW",
+    "ARBITRATION"
+   ],
+   "confidence": "medium",
+   "flag": ""
+  },
+  {
+   "slide": 72,
+   "area": "IV",
+   "topic": "Binding arbitration",
+   "q": "An arbitration is legally binding provided that\nA. both parties agreed to arbitration\nB. the innocent party agreed to arbitration\nC. a later lawsuit upheld the arbitration decision\nD. the arbitrator was licensed by the provincial arbitration regulator\nE. the country where enforcement is sought has signed the New York Convention",
+   "o": [
+    "A and E",
+    "B, C, D, and E",
+    "A, C, D, and E",
+    "A, C, and D"
+   ],
+   "a": 0,
+   "why": "Arbitration rests on consent, so both parties must have agreed to it, and an award is enforced abroad because the enforcing country is a party to the 1958 New York Convention on the recognition and enforcement of arbitral awards. No follow-up lawsuit is needed to make an award binding, and arbitrators are not licensed by a provincial regulator, so every combination containing C or D fails.",
+   "hint": "Strike out any statement that describes something arbitration does not actually require.",
+   "refs": [
+    "ARBITRATION",
+    "TEXT_LAW"
+   ],
+   "confidence": "high",
+   "flag": ""
+  },
+  {
+   "slide": 73,
+   "area": "IV",
+   "topic": "Industrial design term",
+   "q": "For how long is an industrial design protected in Canada?",
+   "o": [
+    "3-5 years",
+    "10-15 years",
+    "20 years",
+    "It can be renewed indefinitely"
+   ],
+   "a": 1,
+   "why": "Under the Industrial Design Act the exclusive right ends on the later of 10 years after registration and 15 years after the filing date. Twenty years is the tempting figure, but that is the term of a patent (counted from filing), and indefinite renewal describes a trademark.",
+   "hint": "Match each duration on the list to the kind of intellectual property it belongs to.",
+   "refs": [
+    "INDDESIGN",
+    "CIPO"
+   ],
+   "confidence": "high",
+   "flag": ""
+  },
+  {
+   "slide": 74,
+   "area": "IV",
+   "topic": "What industrial design protects",
+   "q": "Industrial design registration would be the right way to protect",
+   "o": [
+    "A mark or symbol that sets your business apart from competitors",
+    "The distinctive appearance of your product",
+    "A useful method or process applied in industry",
+    "Any invention that is new, useful and non-obvious"
+   ],
+   "a": 1,
+   "why": "An industrial design protects the visual features of a finished article: its shape, configuration, pattern or ornament. A distinguishing mark or symbol is a trademark, while useful processes and new, useful, non-obvious inventions belong to patents. The word 'industrially' in the process option is bait.",
+   "hint": "Think about whether the right covers how a thing looks or how it works.",
+   "refs": [
+    "INDDESIGN",
+    "CIPO"
+   ],
+   "confidence": "high",
+   "flag": ""
+  },
+  {
+   "slide": 75,
+   "area": "IV",
+   "topic": "Material witness testimony",
+   "q": "Which statement is true of engineers acting as material witnesses?",
+   "o": [
+    "Their evidence is limited to facts; opinions are not allowed",
+    "Their evidence may consist of facts or of opinions",
+    "They cannot be professionally discredited through the proceedings",
+    "They may give opinions on areas of engineering in which they are not expert, provided those areas still fall within the professional definition of engineering"
+   ],
+   "a": 0,
+   "why": "A material witness is a fact witness: someone called because they saw, heard or did something relevant to the case, and they may give facts only. Opinion evidence is reserved for a witness the court accepts as an expert, and then only within that person's expertise, which is why 'facts or opinions' is the trap for anyone who reads 'engineer' as 'expert'. Any witness can be cross-examined and discredited.",
+   "hint": "Being an engineer does not settle which kind of witness you are; the reason you were called does.",
+   "refs": [
+    "GL_EXPERT",
+    "TEXT_LAW",
+    "REG:s. 77(2)(iii)"
+   ],
+   "confidence": "high",
+   "flag": "Settled from the teaching notes for IV.8: a material witness states facts only; an expert witness may give opinions as well."
+  },
+  {
+   "slide": 76,
+   "area": "IV",
+   "topic": "Material witness limits",
+   "q": "A steel plant has an industrial accident, and a mechanical engineer is afterwards called as a material witness to testify. For the mechanical engineer, it would not be appropriate:\nA. To state facts\nB. To offer opinions that fall inside their area of expertise\nC. To offer opinions that fall outside their area of expertise\nD. To be paid under a secret arrangement that adds a bonus if their side wins the lawsuit\nE. To be paid under an arrangement that adds a monetary bonus if their side wins the lawsuit, even where the arrangement is disclosed",
+   "o": [
+    "A, C, D, E",
+    "B, C, D, E",
+    "C, D, E",
+    "C, D"
+   ],
+   "a": 1,
+   "why": "A material witness is a fact witness, so stating facts is the only proper item and opinions of any kind, inside or outside the engineer's field, are out. A fee that depends on which side wins destroys a witness's impartiality whether or not it is disclosed. 'C, D, E' is the trap: it would be right for an expert witness, who may give opinions within their expertise, but the stem says material witness.",
+   "hint": "Read the kind of witness named in the stem before deciding whether any opinion is allowed.",
+   "refs": [
+    "GL_EXPERT",
+    "TEXT_LAW",
+    "REG:s. 77(2)(iii)"
+   ],
+   "confidence": "medium",
+   "flag": "Hinges on the same definition as slide 75. If the engineer were an expert witness the answer would be c (C, D, E)."
+  },
+  {
+   "slide": 77,
+   "area": "IV",
+   "topic": "Workers' compensation",
+   "q": "WSIB, in Canada, illustrates",
+   "o": [
+    "no-fault compensation for injury",
+    "injury compensation available only when your employer was negligent",
+    "injury compensation available only when you were exercising due diligence",
+    "injury compensation available only when your employer was negligent and you were exercising due diligence as well"
+   ],
+   "a": 0,
+   "why": "Workers' compensation, run in Ontario by the Workplace Safety and Insurance Board under the Workplace Safety and Insurance Act, 1997, is no-fault insurance: a worker hurt on the job is compensated whoever was to blame, and in return gives up the right to sue the employer. The other options import negligence and due diligence, which belong to tort claims and occupational health and safety prosecutions, not to entitlement to benefits.",
+   "hint": "Ask whether an injured worker has to prove anything about blame to receive benefits.",
+   "refs": [
+    "WSIA",
+    "TEXT_LAW"
+   ],
+   "confidence": "high",
+   "flag": ""
+  },
+  {
+   "slide": 78,
+   "area": "IV",
+   "topic": "Who can sue",
+   "q": "Contractor builds an apartment complex for Owner1 between Feb and Nov of 2010. While it is being built, Contractor brings in Engineer to design the electrical system for the building. In 2015 Owner1 sells the apartment complex to Owner2. The sale is supposed to include an inspection of the electrical system that would catch this, but Owner2 was negligent and did not bother with it. Significant damage results when an electrical fire breaks out in the building in 2020. The investigation that follows shows that the system was designed with fuses far too large for the current limit of the building's wiring, and that the fire would not have happened had the design called for the correct fuses. Which of these lawsuits is most likely to succeed in 2021?",
+   "o": [
+    "Owner1 vs. Engineer in tort.",
+    "Owner1 vs. Contractor in tort.",
+    "Owner1 vs. Engineer in contract.",
+    "None of the above"
+   ],
+   "a": 3,
+   "why": "Every listed action is brought by Owner1, who sold the building in 2015 and lost nothing in the 2020 fire, and a tort claim fails without damage. Owner1 also has no contract with Engineer, who was retained by Contractor, so the contract claim fails for lack of privity. The party with a real claim is Owner2, and Owner2's carelessness about the inspection is a distraction that would at most reduce that claim.",
+   "hint": "Before looking at the defendants, check who actually suffered the loss and who contracted with whom.",
+   "refs": [
+    "TEXT_LAW"
+   ],
+   "confidence": "medium",
+   "flag": ""
+  },
+  {
+   "slide": 79,
+   "area": "IV",
+   "topic": "Negligent misstatement and disclaimers",
+   "q": "Fro Doe owns a piece of land and asks his friend Bill Bow, P.Eng., to check out its soil. Bow says yes because the property lies on the route to his cottage, and one weekend on the way there he gives it a quick glance. Bow then sends Doe a letter that says \"Having thoroughly inspected the soil in question, I find the piece of land looks good for construction. This advice is given without responsibility.\" Later, Sam Wise acquires the land from Doe and, relying on Bow's soils report, starts to build a house there. Partway through construction the foundation cracks because the soil is wholly unsuitable for building, and the project has to be abandoned. Wise therefore seeks tort damages from Bow for the value of the house. Which of these statements are true?",
+   "o": [
+    "Wise will succeed in a claim against Bow: as a P.Eng., Bow implicitly owes a duty of care to everyone who uses his advice and cannot remove it with an illegal, unconscionably broad disclaimer; he breached that duty by his negligent inspection; and reliance on that breach caused Wise financial injury.",
+    "Wise will not succeed because he is a third party, but had Doe rather than Wise built the house on the strength of the soils report, Doe would succeed in a claim against Bow.",
+    "Bow's blanket disclaimer means that a claim against him would fail whether brought by Wise or by Doe.",
+    "Wise would not succeed in a claim against Bow, because Bow was paid nothing for his services."
+   ],
+   "a": 2,
+   "why": "This is the pattern of Hedley Byrne v. Heller: someone who gives advice can owe a duty of care for a negligent misstatement even with no contract and no fee, but a clear disclaimer of responsibility given with the advice defeats that duty for everyone who relies on it. Bow's 'without responsibility' wording therefore protects him against Doe and Wise alike. The no-payment option reaches the right result for the wrong reason, since free advice can attract liability, and the option calling the disclaimer illegal and unconscionable misdescribes it.",
+   "hint": "Recall the leading case on careless advice given for free, and what saved the adviser in it.",
+   "refs": [
+    "TEXT_LAW"
+   ],
+   "confidence": "medium",
+   "flag": "Option a is the runner-up: the letter claims a thorough inspection that never happened, and a disclaimer may not cover a knowingly false statement. The teaching position is that a clear disclaimer holds unless unconscionable."
+  },
+  {
+   "slide": 80,
+   "area": "V",
+   "topic": "Interprovincial mobility",
+   "q": "Professional engineers licensed in Saskatchewan",
+   "o": [
+    "May work in Ontario automatically, with no steps required",
+    "Have to contact PEO and complete some simple, nominal steps to become licensed in Ontario",
+    "Have to contact PEO and go through significant further steps, including writing the PPE and possibly an experience interview",
+    "Are treated like ordinary applicants in Ontario"
+   ],
+   "a": 1,
+   "why": "Licensing is provincial, so a Saskatchewan licence gives no right to practise in Ontario. Under the labour mobility rules of the Canadian Free Trade Agreement, an engineer in good standing with another Canadian regulator is licensed through a transfer application (proof of standing, fee, good character) without repeating examinations or the experience assessment. 'Automatically' is the trap: the steps are light, but there are steps.",
+   "hint": "Mobility between provinces is made easy, which is not the same as being made unnecessary.",
+   "refs": [
+    "CFTA",
+    "PEO_APPLY",
+    "PEO_LICENCES"
+   ],
+   "confidence": "high",
+   "flag": ""
+  },
+  {
+   "slide": 81,
+   "area": "V",
+   "topic": "Out-of-province title use",
+   "q": "A professional member in Alberta vacations in Ontario for 4 months each year, where he holds a leadership position with a community club. He does no technical work here, but his LinkedIn profile and email signature say he is a \"professional engineer\", while making clear that this is through APEGA and applies only in Alberta. At first, the most likely result is:",
+   "o": [
+    "Nothing, since he has been clear about which jurisdiction he means",
+    "Nothing, since he may go on using the title \"professional engineer\" so long as he takes on no professional engineering work in Ontario",
+    "PEO's enforcement committee will ask that he clarify his title, so as not to be holding himself out as an engineer here",
+    "PEO's enforcement committee will fine him heavily and he will probably face jail time"
+   ],
+   "a": 0,
+   "why": "Section 40(2) of the Professional Engineers Act restricts the title in Ontario for anyone without an Ontario licence, but PEO's enforcement guidance accepts a P.Eng. designation from another province when it is qualified by naming that province. He has already done that, so there is nothing left to ask of him. The other 'nothing' option gives the wrong reason, because the title restriction applies even to someone doing no engineering work, and the Act provides fines, not jail.",
+   "hint": "Work out what the regulator would ask him to do, then check whether he has already done it.",
+   "refs": [
+    "PEA:s. 40(2)",
+    "PEO_UNLICENSED"
+   ],
+   "confidence": "medium",
+   "flag": "Options a and b both say 'nothing'; a is right because of the jurisdiction qualifier, not because he is not practising."
+  },
+  {
+   "slide": 82,
+   "area": "VI",
+   "topic": "Discipline of certificate holders",
+   "q": "CofA holders",
+   "o": [
+    "Cannot themselves be subject to professional misconduct, though the engineers responsible for their conduct may be",
+    "May be found guilty of professional misconduct only after being found guilty of a relevant criminal offence",
+    "Are automatically guilty of professional misconduct where the engineers responsible for them have been found guilty of it in separate proceedings",
+    "May be found guilty of professional misconduct on account of what the engineers responsible for them have done"
+   ],
+   "a": 3,
+   "why": "PEO governs holders of certificates of authorization as well as individuals (Professional Engineers Act s. 2(3)), and s. 28(2) lets the Discipline Committee find a member or a holder guilty of professional misconduct, so a firm answers for what its engineers do in its name. A conviction is one possible ground, not a precondition. The 'automatically' option tempts, but a finding against the individual engineers does not carry over; the Committee has to make its own finding against the firm.",
+   "hint": "Check whether the Discipline Committee's jurisdiction stops at individuals.",
+   "refs": [
+    "PEA:s. 28(2)",
+    "PEA:s. 2(3)",
+    "PEO_DISCIPLINE"
+   ],
+   "confidence": "high",
+   "flag": ""
+  },
+  {
+   "slide": 83,
+   "area": "II",
+   "topic": "Ethical theories applied",
+   "q": "Senior engineer Alpha is wrapping up for the day and about to start her weekend when junior engineer Beta phones, worried about the design certification they have just released. Beta has noticed that the uncertainty stated on the form was not accurate enough: the measurement Beta took was actually good to 3 significant figures, not the 2 given in the report. Beta is worried that the report therefore does not fully reflect all the information their firm determined, and so should be corrected. Alpha sees that the part of the report troubling Beta is unaffected by being reported to fewer significant figures than the measurement was taken with, because the measurement was very far inside tolerance. Alpha also reasons that issuing a correction over something so trivial would impose significant public cost and serve nobody's best interests. Yet Alpha believes Beta will be unable to let the concern go, and that brushing it off would only frustrate Beta further and harm Beta's ability to do good, detailed engineering work in future. So, weighing all of the consequences, Alpha tells Beta \"You're absolutely right - I'll correct the report right away! Thanks for catching it, and have a great weekend!\" Beta relaxes and enjoys the weekend, and Alpha never sends the correction. Alpha's ethical reasoning here is least aligned with:",
+   "o": [
+    "Human Rights Ethics",
+    "Virtue Ethics",
+    "Duty Ethics",
+    "Utilitarian Ethics"
+   ],
+   "a": 2,
+   "why": "Alpha decides purely by weighing outcomes, which is utilitarian reasoning, and gets there by telling a lie. Duty ethics holds that duties such as honesty bind whatever the consequences, so it is the theory most directly opposed to what Alpha did. Rights ethics is the runner-up, since Beta arguably has a right to the truth, but the head-on clash is between acting on consequences and acting on duty.",
+   "hint": "Identify the theory Alpha is using, then find its most direct opposite.",
+   "refs": [
+    "TEXT_ETHICS",
+    "ENGCAN_ETHICS"
+   ],
+   "confidence": "medium",
+   "flag": "Pairs with slide 38 (same scenario with a role-model step, asking 'most aligned'). Rights and virtue ethics also object to the lie; duty ethics is the direct opposite of consequence-weighing."
+  },
+  {
+   "slide": 84,
+   "area": "III",
+   "topic": "Sealing record and as-built drawings",
+   "q": "Which of these would an engineer not normally seal?",
+   "o": [
+    "Record Drawings",
+    "As-Built Drawings",
+    "Permit application drawings",
+    "All three of the above are normally sealed"
+   ],
+   "a": 1,
+   "why": "PEO's guidance separates the two terms that sound alike. As-built drawings are prepared by the contractor to show what was actually built, from information the engineer has not verified, so they are not sealed. Record drawings are prepared by the engineer, who has considered and verified the contents, and are sealed; drawings submitted for a permit are final engineering documents and must be sealed.",
+   "hint": "Two of these names are often used interchangeably; ask who prepares each one.",
+   "refs": [
+    "GL_ASBUILT",
+    "GL_SEAL",
+    "REG:s. 53"
+   ],
+   "confidence": "high",
+   "flag": ""
+  },
+  {
+   "slide": 85,
+   "area": "V",
+   "topic": "Provisional licence limits",
+   "q": "Alpha, who had a successful career in Europe as a consulting engineer, has recently moved to Canada. Since arriving in Ontario, Alpha has applied for and been granted a provisional licence by PEO. Even so, Alpha has struggled to find engineering employment in Ontario, and so has placed advertisements that read \"Alpha Engineering - Professional Service, Discount Prices Guaranteed!\". The advertisements work, and before long Alpha is taking on private clients and gaining valuable engineering experience in Canada through independent engineering consulting. In this situation,",
+   "o": [
+    "Both Alpha's advertisement and his engineering consulting work amount to professional misconduct, but neither is illegal",
+    "Both Alpha's advertisement and his engineering consulting work are illegal, but neither is professional misconduct",
+    "Alpha's advertisement amounts to professional misconduct without being illegal, while his engineering consulting work is illegal as well as professional misconduct.",
+    "Both Alpha's advertisement and his engineering consulting work are illegal as well as professional misconduct"
+   ],
+   "a": 3,
+   "why": "Nobody may offer or provide engineering services to the public without a certificate of authorization (Professional Engineers Act s. 12(2)), so the advertisement, which is an offer to the public, and the consulting are both offences under s. 40. A provisional licence allows practice only under a professional engineer's supervision (Regulation 941 s. 44.1(2)), and its holder is subject to discipline: breaching the Act and the licence conditions is misconduct under s. 72(2)(g) and (k), and the discount-price slogan offends the advertising rules in s. 75. The split option tempts by treating the advertisement as merely unprofessional. PEO no longer issues provisional licences in practice, though they remain in the Act.",
+   "hint": "Test the advertisement and the consulting work separately against both the Act's offences and the misconduct definition.",
+   "refs": [
+    "PEA:s. 12(2)",
+    "REG:s. 44.1(2)",
+    "REG:s. 75"
+   ],
+   "confidence": "medium",
+   "flag": ""
+  },
+  {
+   "slide": 86,
+   "area": "IV",
+   "topic": "Bid bonds and tender mistakes",
+   "q": "Windsor, Ontario wants to build a new water treatment facility and invites competitive bids from contractors for the project. In its call for bidders, Windsor's tender documents state that every tender must be submitted as a sealed irrevocable offer that becomes fixed and unchangeable after the submission deadline of June 1st, accompanied by a $200 000 bid bond as a tender deposit. The tender documents add that if the successful bidder fails to give the city a signed final construction contract within 7 days of being notified by the city of its selection, Windsor may go on to select any other bidder and keep the deposit for its own use. XYZ submitted a bid and bid bond that complied with the tender documents ahead of the deadline. On June 2nd one of XYZ's engineers noticed a significant error in the calculation of their final price for the project, which made the price far too low. XYZ notified Windsor at once; Windsor agreed the mistake looked genuine but would not let XYZ modify or revoke its bid. Windsor told XYZ on June 21st that its bid had been chosen and put the final contract in front of it for signature; XYZ refused to sign. What outcome is most likely in this situation?",
+   "o": [
+    "The principal will receive compensation equal to the value of the bid bond.",
+    "The surety will sue the principal.",
+    "The obligee will sue the principal.",
+    "The surety will be entitled to keep the tender deposit."
+   ],
+   "a": 1,
+   "why": "In a bid bond the bidder (XYZ) is the principal, the owner (Windsor) is the obligee and the bonding company is the surety. Following R. v. Ron Engineering, the bid became irrevocable at the deadline despite the honest mistake, so refusing to sign is a default: Windsor claims on the bond, the surety pays, and the surety then recovers that money from XYZ under its indemnity. The obligee suing the principal is the near miss, but the obligee's remedy is the bond itself. The principal is the party who pays in the end, not the one compensated.",
+   "hint": "Put a name to each of the three bond parties first, then follow the money after a default.",
+   "refs": [
+    "TEXT_LAW"
+   ],
+   "confidence": "medium",
+   "flag": "Corrected the slide's 'oblige' to 'obligee'. Option c is the runner-up; b is preferred because the obligee collects from the surety, who then pursues the principal for indemnity."
+  },
+  {
+   "slide": 87,
+   "area": "II",
+   "topic": "Pressure to falsify results",
+   "q": "NorthPharm, a multinational pharmaceutical company, has hired BuildMax to construct and set up a new vaccine production facility in Ontario so that it can meet tight timelines on a lucrative government contract. NorthPharm hires EngCo, an engineering consulting company, to oversee the setup of the new automated vaccine production system that they've designed and to certify that it runs within tolerances so that production can start immediately. EngCo sends junior engineer Green together with senior engineer Alpha to oversee the project on its behalf. All goes well until the final stages of testing, when the system turns out to have a higher error rate than expected: initial testing shows that 3% of bottles end up contaminated beyond the legal limits for this type of system. Alpha and Green write NorthPharm a report explaining the situation and advising that they will need 2 more months to find and correct the problem. Shortly after the report goes out, NorthPharm's president calls Alpha personally and explains that if the system is delayed the company will have to pay the government a large penalty, and many people will suffer from the delay of the essential medicine the system would otherwise be producing. The president suggests EngCo \"double-check\" the test results and then report that the system operates within specs, and promises to indemnify EngCo against any loss that results from doing so. Alpha explains the situation to Green and suggests they do as the president proposes. Green is unsure what the consequences for public health would be, but suspects the legal limits must exist for a reason. In this situation,",
+   "o": [
+    "If they do as the president suggests, neither Green nor Alpha would face any consequences, since doing so serves the public's best interest.",
+    "Doing as the president suggests would bring professional misconduct charges against Alpha but not Green, since Alpha, as Green's superior here, bears more of the responsibility.",
+    "Professional misconduct charges would follow for both Alpha and Green, although the indemnification would be successful.",
+    "Professional misconduct charges would follow for both Alpha and Green, and the indemnification would be unsuccessful."
+   ],
+   "a": 3,
+   "why": "Certifying a system known to exceed legal contamination limits is a false report that endangers the public, which is misconduct under Regulation 941 s. 72(2) for every practitioner who takes part; a junior engineer is personally accountable and cannot shelter behind a senior's direction. The promise to indemnify is an agreement to cover the results of an unlawful act, and courts will not enforce a contract with an illegal purpose. The trap is the option that gets the misconduct right but assumes the indemnity would hold.",
+   "hint": "Answer two separate questions: who is personally accountable, and can a contract protect someone from the results of an illegal act.",
+   "refs": [
+    "REG:s. 72(2)",
+    "REG:s. 77(2)(i)",
+    "TEXT_LAW"
+   ],
+   "confidence": "high",
+   "flag": ""
+  },
+  {
+   "slide": 88,
+   "area": "III",
+   "topic": "Insurance exemptions",
+   "q": "An engineering firm would not be exempted from having to carry professional liability insurance by which of the following?",
+   "o": [
+    "Nuclear engineering hazards are the only kind the firm will work with.",
+    "The firm's hazards are covered by the Ontario Association of Architects' indemnity plan.",
+    "Before receiving its CofA, the firm submits to PEO a properly completed insurance requirement waiver request form in accordance with section 74 of the Regulation, and receives approval for it before taking on any clients.",
+    "The firm would not be exempted from having to carry professional liability insurance by any of the above."
+   ],
+   "a": 2,
+   "why": "Regulation 941 s. 74(2) lists the exemptions: participation in the Ontario Association of Architects' indemnity plan, other insurance that covers substantially all claims, pollution, nuclear, aviation or shipping hazards, and written notice to each client that the holder is uninsured together with the client's written authority to proceed. The uninsured route runs through disclosure to clients, not through approval by PEO, so the official-sounding waiver form describes a process that does not exist. The nuclear-hazards and architects' plan options are real exemptions, which also rules out 'none of the above'.",
+   "hint": "For the uninsured route, ask whose consent the regulation actually requires.",
+   "refs": [
+    "REG:s. 74(2)",
+    "PEA:s. 34",
+    "PEO_COFA"
+   ],
+   "confidence": "high",
+   "flag": ""
+  },
+  {
+   "slide": 89,
+   "area": "IV",
+   "topic": "Tort: defamation",
+   "q": "If an engineering colleague's public statements on social media damage your reputation, which of the following is true?",
+   "o": [
+    "You can sue them for the damage to your reputation, but you will have to prove beyond a reasonable doubt that the statements are untrue",
+    "You can sue them for the damage to your reputation, but only if you can quantify the harm these statements have done to it",
+    "You cannot sue them for the damage to your reputation if they are currently facing professional misconduct charges over these statements.",
+    "You cannot sue them for the damage to your reputation unless the statements were vexatious enough to amount to harassment sufficient for professional misconduct charges."
+   ],
+   "a": 1,
+   "why": "Defamation is a tort, so you can sue, and a discipline proceeding neither blocks nor is needed for a civil action; that removes the two 'cannot sue' options. The 'beyond a reasonable doubt' option uses the criminal standard of proof and puts the burden on the wrong side: civil cases are decided on a balance of probabilities, and truth is a defence the defendant must prove. That leaves the damage option, on the general tort principle that a plaintiff recovers for the injury shown. It overstates the law a little, because for written statements (libel, which includes social media posts) some damage to reputation is presumed, but it is the best of the four.",
+   "hint": "Eliminate on the standard of proof and on whether discipline and lawsuits depend on each other.",
+   "refs": [
+    "TEXT_LAW",
+    "REG:s. 77(7)(iii)"
+   ],
+   "confidence": "medium",
+   "flag": "Kept as on the slide. No option is fully accurate in Canadian law (libel is actionable without proof of special damage, and truth is the defendant's defence); b is the best answer and a is the runner-up."
+  },
+  {
+   "slide": 90,
+   "area": "IV",
+   "topic": "International disputes",
+   "q": "Your Ontario-based company is working with a supplier based in China, and the two disagree over whether parts the supplier has produced meet the standards you specified in the contract. Which of these statements are true?",
+   "o": [
+    "One advantage of resolving this dispute by lawsuit is that a lawsuit typically gives the most enforceable and fair result, even though it is typically expensive.",
+    "Ontario law alone is relevant to deciding whether the parts meet the specified standards, because a company in Ontario was the one supplied.",
+    "Chinese law alone is relevant to deciding whether the parts meet the specified standards, because a company in China was the one that made them.",
+    "Compared with suing, arbitration has more advantages for resolving this dispute than it would have if an Alberta-based company had supplied the parts."
+   ],
+   "a": 3,
+   "why": "A court judgment from one country is hard to enforce in another, while an arbitration award can be enforced in any country that has joined the New York Convention, so arbitration gains an advantage here that it would not have against an Alberta supplier, where a Canadian judgment is readily enforced. The lawsuit option tempts because litigation is usually described as fair and binding, but 'most enforceable' fails across borders. Which law governs depends on the contract's choice-of-law terms and conflict-of-law rules, not simply on where the buyer or the seller sits.",
+   "hint": "Ask what changes about enforcing a result when the other party's assets are in another country.",
+   "refs": [
+    "ARBITRATION",
+    "TEXT_LAW"
+   ],
+   "confidence": "medium",
+   "flag": ""
+  },
+  {
+   "slide": 91,
+   "area": "III",
+   "topic": "Reporting environmental non-compliance",
+   "q": "An engineer is concerned that their employer consistently fails to follow its own policies on handling process wastewater, particularly because those wastewater handling policies were needed to ensure compliance with environmental regulations. The engineer has reported this to their supervisor several times, but the reports have produced no change in how the employer operates. To make sure the situation gets resolved, which of the following should the engineer do?",
+   "o": [
+    "Write improved wastewater handling policies that will satisfy the regulations, though only if doing so truly is their job.",
+    "Go back to their supervisor with the report once more, because both the supervisor and the engineer could bear criminal responsibility if the environmental regulations are not being met.",
+    "Prepare a clear explanation of the policies for the people responsible for following them, in case there has been a misunderstanding.",
+    "Report the situation to the appropriate government authority."
+   ],
+   "a": 3,
+   "why": "The policies are already adequate; the problem is that they are not followed, so rewriting or re-explaining them does not address it, and repeating a report that has failed several times will not either. With internal reporting tried and ongoing non-compliance with environmental law affecting the public, the paramount duty to public welfare and the duty to act to correct or report a danger (Regulation 941 s. 72(2)(c)) point to the regulator. The 'report again' option tempts with its talk of criminal responsibility, but it is the same step that has already failed.",
+   "hint": "Identify whether the fault lies in the policy or in compliance with it, and which options have already been tried.",
+   "refs": [
+    "REG:s. 72(2)(c)",
+    "REG:s. 77(2)(i)",
+    "EPA"
+   ],
+   "confidence": "medium",
+   "flag": "The usual ladder puts higher management before government, but no option offers that step."
+  },
+  {
+   "slide": 92,
+   "area": "III",
+   "topic": "Hazard control hierarchy",
+   "q": "When carrying out the recommended risk analysis for a new process, which of these statements is false?",
+   "o": [
+    "Hazards have to be identified before their risks are reduced",
+    "Risks have to be assessed before effectiveness is verified",
+    "Administrative controls have to be applied before engineering controls",
+    "Which rules & procedures could help has to be considered before which PPE & training could help"
+   ],
+   "a": 2,
+   "why": "Hazard analysis runs in four steps: identify hazards, assess risks, reduce risks, verify effectiveness. Risk reduction follows a hierarchy: eliminate or substitute, then engineering controls such as guards and interlocks, then administrative controls such as rules and procedures, then protective equipment and training. The statement that puts administrative controls ahead of engineering controls reverses that order. The rules-before-PPE statement sounds odd but is in the correct order, since rules and procedures are administrative controls.",
+   "hint": "Write out the control hierarchy from most to least effective, then translate each option into its terms.",
+   "refs": [
+    "TEXT_ETHICS"
+   ],
+   "confidence": "high",
+   "flag": ""
+  },
+  {
+   "slide": 93,
+   "area": "IV",
+   "topic": "Statute-barred claims",
+   "q": "An attempt to sue someone for breach of contract will probably be statute barred if:",
+   "o": [
+    "The defect is patent and the work was delivered 5 years ago.",
+    "The defect is latent and the work was delivered more than 2 years ago.",
+    "A disclaimer limits their liability for this kind of breach.",
+    "The damages had their breach as only the proximate cause."
+   ],
+   "a": 0,
+   "why": "'Statute barred' means the limitation period has run out. A patent defect is obvious on delivery, so Ontario's basic 2-year period under the Limitations Act, 2002 starts then and is long gone after 5 years. A latent defect cannot be seen at delivery, so the 2 years run from when it is or ought to be discovered, up to the 15-year ultimate limit; that makes the 'more than 2 years' option the trap. A disclaimer or a causation argument goes to whether the claim succeeds, not to whether it is out of time.",
+   "hint": "Decide when the clock starts for a defect you can see and for one you cannot.",
+   "refs": [
+    "LIMITATIONS:s. 4",
+    "LIMITATIONS:s. 5",
+    "TEXT_LAW"
+   ],
+   "confidence": "high",
+   "flag": ""
+  },
+  {
+   "slide": 94,
+   "area": "IV",
+   "topic": "Partnership liability",
+   "q": "Steve and Jones go into business together, offering engineering services to the public. Following a string of bad decisions by Jones, the business is being sued in tort by several former clients and by people affected by engineering work that Jones did. Suppose Steve is extremely wealthy, Jones is destitute, and none of the mistakes were Steve's fault; then",
+   "o": [
+    "Paying for these mistakes will probably fall to Steve, but only if he and Jones registered the partnership and signed a partnership agreement.",
+    "Paying for these mistakes will probably fall to Steve, but only if he and Jones signed a partnership agreement, even if they did not register the partnership.",
+    "Paying for these mistakes will probably fall to Steve if they did not register the partnership or sign a partnership agreement.",
+    "Paying for these mistakes will probably fall to Steve whatever the partnership status, but only if Steve was the supervising engineer for the business."
+   ],
+   "a": 2,
+   "why": "A partnership exists in law whenever people carry on a business in common with a view to profit; no registration or written agreement is needed to create one. Partners are jointly and severally liable for wrongs committed in the firm's business, so the plaintiffs can collect everything from the wealthy partner. The 'only if' paperwork options wrongly make liability depend on registration or a written agreement, and the supervising-engineer option ties it to who supervised.",
+   "hint": "Ask what creates a partnership in law, and what 'joint and several' lets a plaintiff do.",
+   "refs": [
+    "PARTNERSHIPS:s. 2",
+    "TEXT_LAW"
+   ],
+   "confidence": "high",
+   "flag": ""
+  },
+  {
+   "slide": 95,
+   "area": "IV",
+   "topic": "Workplace injury lawsuits",
+   "q": "Apex Engineering has been engaged as the engineering consultant on a new office building project. A senior engineer from Apex Engineering, inspecting the client's construction site, grows concerned on seeing workers carry equipment across a 6 m drop over a makeshift bridge made from a wooden board. One worker brushes the concern aside, assuring the engineer that the board is stronger than it looks, so the engineer tests the claim by jumping up and down on it. The board gives way on the third jump and the engineer is seriously hurt in the fall. Which one of these is true?",
+   "o": [
+    "The engineer can probably sue the worker who gave the assurance that the board was stronger than it looked, because the worker gave negligent advice on which the engineer relied.",
+    "The engineer can probably sue the client, provided the client failed to identify a prime contractor and so became primarily responsible for site safety.",
+    "The engineer probably has no one to sue, because they should have known better and in this situation the injury was their own fault",
+    "The engineer probably has no one to sue, because the injury happened while the engineer was working and all of the construction workers were working too."
+   ],
+   "a": 3,
+   "why": "The engineer was hurt while at work, so the injury falls under no-fault workers' compensation, which replaces the right to sue covered employers and their workers with insurance benefits (in Ontario, Workplace Safety and Insurance Act, 1997 s. 28). That bars the claims against the worker and the client. The 'own fault' option reaches the same result for the wrong reason: the engineer's carelessness would only reduce damages through contributory negligence; it is the compensation scheme that removes the lawsuit.",
+   "hint": "Two options reach the same outcome; choose the one with the legally correct reason.",
+   "refs": [
+    "WSIA:s. 28",
+    "OHSA",
+    "TEXT_LAW"
+   ],
+   "confidence": "high",
+   "flag": ""
+  }
+ ]
+}

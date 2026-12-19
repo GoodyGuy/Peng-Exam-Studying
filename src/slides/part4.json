@@ -1,0 +1,272 @@
+{"part": 4, "questions": [
+  {"slide": 34, "area": "V", "topic": "Role of Engineers Canada",
+   "q": "Engineers Canada",
+   "o": [
+     "Is the regulator of the regulators",
+     "Oversees engineering in federal industries only, and in the territories",
+     "Helps the associations work together without imposing binding rules on them",
+     "None of the above"
+   ],
+   "a": 2,
+   "why": "Engineers Canada is a national organization whose members are the 12 provincial and territorial engineering regulators. It accredits undergraduate programs, supports mobility between jurisdictions and speaks to the federal government, but it cannot license, discipline or direct anyone. Calling it the regulator of the regulators is the tempting mistake: licensing is a provincial and territorial power, so nothing sits above the regulators, and the territories and federal industries are covered by the ordinary regulators.",
+   "hint": "Ask which level of government holds the power to license professions, and who that power was handed to.",
+   "refs": ["ENGCAN", "NPPE_BLUEPRINT:V.1"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 35, "area": "V", "topic": "Interprovincial mobility",
+   "q": "Professional members who hold an Alberta licence",
+   "o": [
+     "May work in Ontario automatically, with no steps to take",
+     "Need to contact PEO and go through a few simple, nominal steps to be licensed in Ontario",
+     "Need to contact PEO and go through significant further steps, including writing the PPE and possibly an experience interview",
+     "Are handled as ordinary applicants in Ontario"
+   ],
+   "a": 1,
+   "why": "Each province licenses separately, so an Ontario licence is needed before practising here (Professional Engineers Act s. 12(1)). The labour mobility rules of the Canadian Free Trade Agreement mean a person already licensed in one province is recognized in another without significant new exams or assessment, so the transfer is quick. It is still an application, not an automatic right, which rules out the first option, and being re-examined or treated as a new applicant is exactly what the agreement prevents.",
+   "hint": "Think about what a mobility agreement removes and what it leaves in place.",
+   "refs": ["CFTA", "PEA:s. 12(1)", "PEO_LICENCES"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 36, "area": "V", "topic": "Mobility agreement name",
+   "q": "The agreement that sets out how an engineer from one province can more easily work in another is the",
+   "o": [
+     "CTFO",
+     "CFTO",
+     "CFRB",
+     "CFTA"
+   ],
+   "a": 3,
+   "why": "CFTA is the Canadian Free Trade Agreement, which took effect in 2017 and replaced the 1995 Agreement on Internal Trade. Its labour mobility rules let a professional licensed in one province obtain a licence in another without starting over. The other three are look-alike letter sets that do not name any trade or mobility agreement, so the only skill tested is remembering the letters in the right order: Canadian, Free, Trade, Agreement.",
+   "hint": "Spell out the full name of the agreement and take the first letter of each word.",
+   "refs": ["CFTA", "ENGCAN"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 37, "area": "V", "topic": "Ontario licence requirements",
+   "q": "Which of these is not needed to get a professional engineering licence in Ontario",
+   "o": [
+     "Good character",
+     "A B.Eng. or equivalent",
+     "Canadian citizenship or Permanent Resident status",
+     "At least 24 months of engineering experience"
+   ],
+   "a": 2,
+   "why": "Professional Engineers Act s. 14(1) requires an applicant to be at least 18, meet the academic and experience requirements and be of good character; the former citizenship clause, s. 14(1)(a), is repealed. Regulation 941 s. 33(1) sets the degree, at least 24 months of experience with a competency-based assessment, and the professional practice examination. Older versions of this question listed 12 months of Canadian experience as a requirement, but that rule was revoked in 2023 and the minimum dropped from 48 to 24 months in 2026.",
+   "hint": "One of these is a rule in at least one other province but not here.",
+   "refs": ["PEA:s. 14(1)", "REG:s. 33(1)", "PEO_APPLY"],
+   "confidence": "high",
+   "flag": "Smallest fix for current law: the slide's fourth option (12 months of Canadian experience) is no longer required either, so it was replaced with the current 24-month experience rule to leave exactly one correct answer. Intended answer unchanged."},
+
+  {"slide": 38, "area": "V", "topic": "Alberta licence requirements",
+   "q": "Which of these is not needed to get a professional engineering licence in Alberta",
+   "o": [
+     "Good character",
+     "A B.Eng. or equivalent",
+     "Canadian citizenship or Permanent Resident status",
+     "At least 12 months of Canadian experience"
+   ],
+   "a": 3,
+   "why": "Unlike Ontario, Alberta reserves professional member status for Canadian citizens and permanent residents; a qualified applicant who is neither is registered as a licensee instead. That makes the citizenship option a real requirement there, even though it is the right answer to the same question about Ontario. Good character and an engineering degree or equivalent are required in every province, and a fixed 12 months of Canadian experience was an old Ontario rule, not an Alberta one. This reflects Alberta's rules as study material for the national exam presents them, so check with APEGA before relying on the details.",
+   "hint": "Do not carry the Ontario answer over; one province has a separate registration class for qualified people who lack a particular status.",
+   "refs": ["ENGCAN", "NPPE_BLUEPRINT:V.2"],
+   "confidence": "medium",
+   "flag": "Alberta-specific. Answer follows Alberta's rules as the prep course presents them; APEGA's site confirms the citizenship or permanent resident rule and a 48-month experience minimum, and lists no fixed Canadian-experience period on the pages checked."},
+
+  {"slide": 39, "area": "V", "topic": "Misuse of title",
+   "q": "Someone employed by a construction company, who does not belong to any provincial licensing body, puts \"project engineer\" as their job title on social media. The likely consequences are:",
+   "o": [
+     "Nothing, since the person said and did nothing in person",
+     "Nothing, since using this title this way puts no public safety at risk",
+     "Nothing, since the provincial regulator has no jurisdiction online",
+     "The person will get an order to take the title down, and possibly a fine"
+   ],
+   "a": 3,
+   "why": "Under Professional Engineers Act s. 40(2)(a.1), an unlicensed person who uses \"engineer\" in a way that suggests they may practise professional engineering commits an offence, with a fine of up to $10,000 for a first offence. Where the title appears makes no difference: a profile, a resume and a business card are treated alike. The safety argument is the tempting one, but under s. 40(2.1) it is the person using the title who must show it would not mislead.",
+   "hint": "The test is what a reader would believe, not where the words appear.",
+   "refs": ["PEA:s. 40(2)", "PEO_UNLICENSED"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 40, "area": "V", "topic": "Licensing of firms",
+   "q": "If your employer is an engineering consulting firm, then",
+   "o": [
+     "Your company may have to be registered with the provincial engineering regulator, depending on the province or territory",
+     "You and every other engineer employed there must each personally carry professional liability insurance (or be exempt from it) to do client work through the company",
+     "You must seal every final engineering-related document you produce, even one intended only for internal use",
+     "Your first obligation is owed to your client"
+   ],
+   "a": 0,
+   "why": "Most regulators license the business as well as the person: Ontario requires a certificate of authorization to offer engineering services to the public (Professional Engineers Act s. 12(2)) and Alberta requires a permit to practice. The insurance option is the near miss, because insurance is a real requirement, but it attaches to the certificate holder and not to each employee (Act s. 34, Regulation 941 s. 74). Sealing is optional for documents used only by your own employer (Regulation 941 s. 53(7)), and the duty to public welfare ranks above the duty to a client.",
+   "hint": "For each option, ask who the obligation really falls on and to whom it is owed.",
+   "refs": ["PEA:s. 12(2)", "REG:s. 74", "PEO_COFA"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 41, "area": "V", "topic": "Out-of-province title use",
+   "q": "A professional member from Alberta vacations in Ontario for 4 months of every year and holds a leadership role in a community club while here. He does no technical work in Ontario, but his LinkedIn profile and email signature say he is a professional engineer and do not make clear that the designation comes from APEGA. The most likely initial result is:",
+   "o": [
+     "Nothing, since he had the right to that title when he set up the LinkedIn page and email signature",
+     "Nothing, since he may go on using the title provided he takes on no professional engineering work in Ontario",
+     "PEO's enforcement committee will ask him to clarify his title so he is not holding himself out as an engineer here",
+     "PEO's enforcement committee will hand him a large fine and he will probably face jail time"
+   ],
+   "a": 2,
+   "why": "The right to the title is provincial. Professional Engineers Act s. 40(2)(a) makes it an offence for someone without an Ontario licence to use \"professional engineer\" as an occupational designation, whether or not any engineering work is done, which is why the second option fails. The usual first step is a request to correct the wording, for example by naming the province of licensure. The last option is wrong on two counts: s. 40 offences are prosecuted in court, not decided by PEO, and they carry fines only, never imprisonment.",
+   "hint": "Separate the right to do the work from the right to use the name, and note the word \"initial\".",
+   "refs": ["PEA:s. 40(2)", "PEO_UNLICENSED"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 42, "area": "V", "topic": "Technical society membership",
+   "q": "Becoming a member of the IEEE in Ontario",
+   "o": [
+     "Lets you use the title \"Electronics Engineer\"",
+     "Is compulsory for people in certain areas of practice in order to maintain technical competency",
+     "Can be useful as a CPD tool",
+     "Is redundant if you also belong to PEO"
+   ],
+   "a": 2,
+   "why": "A technical society is a voluntary body that shares knowledge through conferences, courses and publications, and taking part in those is a recognized way to keep learning. It gives no right to an engineering title, which in Ontario comes only from a licence (Professional Engineers Act s. 40(2)), and no regulator makes membership compulsory. It does not duplicate PEO either, because PEO regulates to protect the public and does not supply technical content.",
+   "hint": "Compare what a regulator exists to do with what a knowledge-sharing body exists to do.",
+   "refs": ["NPPE_BLUEPRINT:V.4", "PEO_CPD"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 43, "area": "V", "topic": "Purpose of technical societies",
+   "q": "The fundamental mission of a technical society is to",
+   "o": [
+     "Regulate and accredit those who teach engineering (and other technical subjects)",
+     "Regulate the practice of its technical field",
+     "Protect the public",
+     "Produce and circulate technical information"
+   ],
+   "a": 3,
+   "why": "Technical societies run events and publish material so that people working in a field can exchange knowledge and meet one another. Regulating practice and protecting the public belong to the provincial regulator, which makes those the tempting wrong choices. Accrediting engineering programs is done nationally through Engineers Canada.",
+   "hint": "Think about what these bodies actually produce for their members.",
+   "refs": ["NPPE_BLUEPRINT:V.4", "ENGCAN"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 44, "area": "V", "topic": "Technical societies and CPD",
+   "q": "Becoming a member of the Institute of Electrical and Electronics Engineers",
+   "o": [
+     "May be needed in order to have access to the newest codes and standards for practice",
+     "May be counted toward mandatory CPD hours",
+     "May be needed in order to use the specialization title \"electronics engineer\"",
+     "Is of no real worth, unless an endless supply of paper for lighting the fireplace is counted as a blessing"
+   ],
+   "a": 1,
+   "why": "Taking part in a technical society is a standard example of continuing professional development, so the hours can be reported toward a regulator's requirement. Membership is never a condition of practice: published standards can be bought by anyone, and only a licence gives the right to practise or to use an engineering title. The word \"may\" in the first and third options is what makes them look plausible.",
+   "hint": "Membership is voluntary, so be wary of any option that makes it a condition of something.",
+   "refs": ["PEO_CPD", "NPPE_BLUEPRINT:V.4"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 64, "area": "VI", "topic": "Scope of discipline",
+   "q": "Members who are under investigation for professional misconduct",
+   "o": [
+     "Cannot be found guilty of professional misconduct for other conduct that was not the original subject of the investigation",
+     "Could receive a criminal sentence from the discipline committee if the proceedings find them guilty of criminal negligence",
+     "Might have their licence revoked for a separate instance of professional misconduct that was not originally under investigation but came to light during the proceedings",
+     "Are automatically guilty of professional misconduct if they have been sued successfully and held liable for negligence"
+   ],
+   "a": 2,
+   "why": "An investigation can uncover further problems, and the screening committee may send those to discipline along with the original matter; revocation is one of the available penalties (Professional Engineers Act s. 28(4)(a)). A discipline committee is a professional tribunal, not a criminal court: in Ontario its powers are those listed in s. 28(4), such as revocation, suspension for up to 24 months and a fine of up to $5,000, and it cannot imprison anyone. The negligence option is the near miss, since negligence is a form of misconduct, but a civil judgment is not an automatic finding because the committee must reach its own conclusion under s. 28(2).",
+   "hint": "Ask what a professional tribunal can and cannot take away from someone, and watch for the word \"automatically\".",
+   "refs": ["PEA:s. 28(4)", "PEA:s. 24(2)", "PEO_DISCIPLINE"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 65, "area": "VI", "topic": "Discipline of firms",
+   "q": "Permit holders",
+   "o": [
+     "Cannot themselves be guilty of professional misconduct, although the engineers responsible for their conduct can be",
+     "Can be found guilty of professional misconduct only if they have been convicted of a relevant criminal offence",
+     "Are automatically guilty of professional misconduct if the engineers responsible for them are found guilty of it in separate proceedings",
+     "Can be found guilty of professional misconduct for the actions of the engineers who are responsible for them"
+   ],
+   "a": 3,
+   "why": "A permit holder is a licensed firm (Ontario's term is certificate of authorization holder), and regulators govern firms as well as individuals. In Ontario, Professional Engineers Act s. 28(2) allows a finding of professional misconduct against a member or a holder, and s. 28(4)(a) allows the certificate to be revoked or suspended. A firm acts through its engineers, so their conduct can support a finding against it. The third option is the runner-up and fails on \"automatically\": the firm gets its own hearing, and no criminal conviction is needed.",
+   "hint": "A company can only act through people, and a regulator licenses both.",
+   "refs": ["PEA:s. 28(2)", "PEA:s. 17", "PEO_COMPLAINTS"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 66, "area": "VI", "topic": "Responding to a complaint",
+   "q": "Members who are being investigated because of a complaint",
+   "o": [
+     "Can often avoid a discipline hearing by admitting that they are guilty",
+     "Have a right to remain silent, and should try to keep information secret so as not to incriminate themselves",
+     "Are automatically guilty of professional misconduct if the engineers responsible for them are found guilty of it in separate proceedings",
+     "Can be found guilty of professional misconduct for the actions of the engineers who are responsible for them"
+   ],
+   "a": 0,
+   "why": "At the screening stage a regulator can settle a matter by agreement instead of holding a hearing. In Ontario the Complaints Committee may take other appropriate action under Professional Engineers Act s. 24(2)(c), which includes accepting a voluntary undertaking; Alberta has a comparable agreed-order route. The fourth option is the runner-up because it is true of a firm, but this question is about individual members: a member answers for their own work and for the people they supervise, not for the engineers above them. There is no right to silence either, since failing to co-operate with an investigation is itself misconduct under Regulation 941 s. 72(2)(l).",
+   "hint": "Read the stem again to see who is being investigated, and remember that discipline has an equivalent of a settlement.",
+   "refs": ["PEA:s. 24(2)", "REG:s. 72(2)(l)", "PEO_COMPLAINTS"],
+   "confidence": "medium",
+   "flag": "The last two options repeat those of the previous question and read as statements about firms; kept as on the slide. First option chosen as best; the fourth is the runner-up and is true only of permit holders."},
+
+  {"slide": 67, "area": "VI", "topic": "Stages of the process",
+   "q": "The person who filed the complaint might be called as a witness during which stage of the discipline process?",
+   "o": [
+     "Gathering of evidence",
+     "Investigation and peer review",
+     "Discipline hearing",
+     "a & c"
+   ],
+   "a": 2,
+   "why": "Witnesses testify only at the hearing, which runs like a trial: the regulator prosecutes, the licence holder defends, and the complainant usually appears as a witness, not as a party (Professional Engineers Act s. 30(1)). The combined option is the trap, because the complainant does supply information at the start, but in that first stage staff only notify the licence holder and collect documents and written responses. The screening committee in the second stage decides on the written record without any hearing (s. 24(5)).",
+   "hint": "Supplying information and being called as a witness are not the same thing.",
+   "refs": ["PEA:s. 30", "PEA:s. 24(5)", "PEO_COMPLAINTS"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 68, "area": "VI", "topic": "Agreed resolution of a complaint",
+   "q": "Okafor, P.Eng., is being investigated on possible professional misconduct charges after a complaint brought by Lindqvist, P.Eng. At the investigation and peer review stage, Okafor may be able to admit guilt and accept a penalty, provided which of these parties agree",
+   "o": [
+     "Okafor, the case manager and the investigative committee",
+     "Lindqvist, Okafor and the investigative committee",
+     "Okafor and the investigative committee",
+     "Lindqvist, the case manager and the investigative committee"
+   ],
+   "a": 0,
+   "why": "The case manager and investigative committee belong to Alberta's process, where an agreed outcome needs three consents: the person complained against, the investigative committee, and a case manager from the discipline committee who reviews the proposal. The complainant starts the process but is not a party to the agreement, so both options that include Lindqvist are wrong, and the third option leaves out the case manager. Ontario differs: there is no case manager, and the Complaints Committee alone decides under Professional Engineers Act s. 24(2), where it may accept a voluntary undertaking in place of a referral to discipline.",
+   "hint": "Decide first whether the complainant is a party, then ask who checks the deal on behalf of the body that would have heard the case.",
+   "refs": ["NPPE_BLUEPRINT:VI.1", "PEA:s. 24(2)", "PEO_COMPLAINTS"],
+   "confidence": "medium",
+   "flag": "Follows Alberta's process (case manager, investigative committee); the stem does not name the province, as on the slide. Under Ontario's process the closest match would be the third option, with the Complaints Committee in place of the investigative committee."},
+
+  {"slide": 69, "area": "VI", "topic": "Value of advanced study",
+   "q": "The greatest professional benefit of finishing a higher degree at a university is:",
+   "o": [
+     "Long-lasting CPD, through a better understanding of fundamentals and how they are applied",
+     "The chance to claim many hours of class as CPD on your annual review",
+     "Higher salary expectations while you are pursuing the degree",
+     "Short-term CPD that is valuable until technology changes, but no longer"
+   ],
+   "a": 0,
+   "why": "The point of continuing professional development is to maintain and raise competence, and advanced study strengthens the fundamentals that stay useful when tools and technologies change. Reportable hours are a real by-product but not the benefit, which makes that the tempting wrong answer. The short-term option describes narrow product training, not a degree.",
+   "hint": "Ask what continuing professional development is for, not how it is counted.",
+   "refs": ["TEXT_ETHICS", "PEO_CPD"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 70, "area": "VI", "topic": "CPD is mandatory",
+   "q": "CPD",
+   "o": [
+     "Is a sensible way to stay current, but is not explicitly required anywhere",
+     "Is mandatory for some disciplines and optional for others",
+     "Is mandatory if you offer engineering services to the public, but not if you only do engineering for an employer",
+     "Is a mandatory part of practising engineering in any discipline"
+   ],
+   "a": 3,
+   "why": "Every Canadian engineering regulator requires licence holders to keep their competence current. In Ontario, Regulation 941 s. 51.2 requires an annual practice declaration and practice module, plus reported professional development hours for those who are practising, and the Registrar may suspend a licence for non-compliance. The third option borrows the public-versus-employer split that applies to the certificate of authorization, but the professional development duty does not turn on it; only the number of hours can vary.",
+   "hint": "The duty attaches to holding a licence and practising, not to the kind of work.",
+   "refs": ["REG:s. 51.2", "PEO_CPD"],
+   "confidence": "high", "flag": ""},
+
+  {"slide": 71, "area": "VI", "topic": "Manager's duties to staff",
+   "q": "As an engineering manager, you are obliged to",
+   "o": [
+     "Help the people under you only when public safety and welfare make it necessary",
+     "That, plus help them with technical matters they need help with, so long as it helps them do work for your employer",
+     "Both of those, plus provide professional development opportunities, even in non-technical areas, to those who are interested",
+     "All of the above, plus provide information against them when a complaints committee investigation requires it"
+   ],
+   "a": 3,
+   "why": "The options stack, so the task is to find the longest list that is still true. Regulation 941 s. 77(7)(v) requires a practitioner to provide opportunity for the professional development and advancement of associates and subordinates, which carries the answer at least as far as the third option. The fourth beats it because the duty to the regulator sits beside loyalty to staff: failing to co-operate with an investigation is professional misconduct under s. 72(2)(l), and s. 77(8) requires unprofessional conduct to be exposed before the proper tribunal. Loyalty to subordinates does not extend to withholding information from an investigation.",
+   "hint": "Each option adds one duty to the one before it; decide whether the last addition is a real duty or a breach of loyalty.",
+   "refs": ["REG:s. 77(7)", "REG:s. 72(2)(l)", "TEXT_ETHICS"],
+   "confidence": "medium",
+   "flag": "Cumulative options kept as on the slide, including the word 'only' in the first. Fourth option chosen as the most complete; the third is the runner-up and is correct as far as it goes."}
+]}

@@ -1,0 +1,5 @@
+# course slide PDFs are copyrighted: never publish
+Raw PDFS/
+*.pdf
+.claude/
+__pycache__/
