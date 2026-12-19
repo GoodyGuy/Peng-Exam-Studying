@@ -24,7 +24,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-body{margin:0;font:16px/1.55 var(--body);color:var(--ink);background-color:var(--paper);
+body{margin:0;font:1rem/1.55 var(--body);color:var(--ink);background-color:var(--paper);
   background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
   background-size:24px 24px}
 a{color:var(--blue)}
@@ -47,7 +47,7 @@ nav a small{color:inherit;opacity:.7}
 nav .theme{margin:auto 6px 0;border-color:#9FB0CB;background:transparent;color:#fff;font-weight:500}
 nav .theme:hover{background:#22314F}
 .menu{display:none}
-main{padding:28px clamp(16px,4vw,48px) 80px;max-width:1040px;width:100%}
+main{padding:28px clamp(16px,4vw,48px) 80px;max-width:85rem;width:100%;margin-inline:auto}
 main:focus{outline:none}
 
 /* drawing title block: the one loud element */
@@ -64,7 +64,7 @@ main:focus{outline:none}
 
 .sheet{background:var(--sheet);border:1px solid var(--line);padding:20px 24px;margin-bottom:18px}
 .sheet>h2:first-child,.sheet>h3:first-child{margin-top:0}
-.prose{max-width:74ch}
+.prose{max-width:100ch}
 .prose li{margin-bottom:.3em}
 mark{background:var(--hl);color:#16233B;padding:0 .15em}
 table{border-collapse:collapse;width:100%;margin:.6em 0 1em;font-size:.95rem}
@@ -103,8 +103,8 @@ label{font-size:.9rem}
 .qhead .clock.low{color:var(--hl)}
 .qhead button{border-color:#fff;background:transparent;color:#fff}
 .qhead button:hover{background:#22314F}
-.stem{font-size:1.12rem;white-space:pre-line;max-width:74ch}
-.opts{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px;max-width:78ch}
+.stem{font-size:1.12rem;white-space:pre-line}
+.opts{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}
 .opts label{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;border:2px solid var(--line);padding:10px 12px;cursor:pointer;font-size:1rem;background:var(--sheet);border-radius:3px}
 .opts label:hover{border-color:var(--ink)}
 .opts input{position:absolute;opacity:0}
@@ -117,7 +117,7 @@ label{font-size:.9rem}
 .opts input+label.wrong{border-color:var(--bad);background:var(--bad-soft)}
 .opts input+label.wrong .k{background:var(--bad);border-color:var(--bad);color:var(--sheet)}
 .opts .note{display:block;font-size:.8rem;font-weight:600}
-.why{border-left:4px solid var(--blue);background:var(--blue-soft);padding:12px 16px;margin:12px 0;max-width:78ch}
+.why{border-left:4px solid var(--blue);background:var(--blue-soft);padding:12px 16px;margin:12px 0}
 .why h4{margin:0 0 .3em}
 .why p{white-space:pre-line}
 .why .refs{font-size:.9rem;margin:0}
@@ -130,7 +130,7 @@ label{font-size:.9rem}
 .navgrid button.gbad{background:var(--bad-soft);border-color:var(--bad)}
 
 .opts label.out{opacity:.5;text-decoration:line-through;cursor:not-allowed}
-.hint{border-left:4px solid #C99A1B;background:var(--warn-soft);padding:10px 14px;margin:10px 0;max-width:78ch}
+.hint{border-left:4px solid #C99A1B;background:var(--warn-soft);padding:10px 14px;margin:10px 0}
 fieldset.modes{border:0;padding:0;margin:0 0 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
 fieldset.modes legend{font:600 1rem var(--display);padding:0;margin-bottom:6px}
 label.mode{display:grid;grid-template-columns:auto 1fr;gap:10px;border:2px solid var(--line);padding:12px 14px;cursor:pointer;font-size:.93rem;border-radius:3px}
@@ -155,6 +155,21 @@ details.sec h4{border-bottom:1px solid var(--grid);padding-bottom:3px}
 .toc li{break-inside:avoid;margin-bottom:.25em}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--sheet)}
+select,input{max-width:100%} .row>label{min-width:0;max-width:100%}
+/* wide screens: side panel beside the content, bigger type on large monitors */
+@media (min-width:1280px){
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) 20rem;gap:18px;align-items:start}
+  .cols>.mainc{grid-column:1;grid-row:1}
+  .cols>.side{grid-column:2;grid-row:1;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}
+  .cols.quiz>.side{top:112px;max-height:calc(100vh - 128px)}
+  .cols .prose{max-width:none}
+  .cols .toc{columns:1}
+  .side .row>label{flex:1 1 100%} .side select{width:100%} .side .row>span.grow{display:none}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+  .split>.why{margin:14px 0 0}
+}
+@media (min-width:1700px){html{font-size:106.25%}}
 dialog{border:2px solid var(--ink);background:var(--sheet);color:var(--ink);padding:20px 24px;max-width:min(440px,92vw);border-radius:3px}
 dialog::backdrop{background:rgba(8,12,20,.6)}
 dialog p{margin:0 0 16px;font-size:1.05rem}
@@ -169,7 +184,7 @@ dialog p{margin:0 0 16px;font-size:1.05rem}
   .tb{grid-template-columns:1fr}.tb .f{border-left:0;border-top:2px solid var(--ink)}
   .toc{columns:1} h1{font-size:1.6rem}
   .qhead{top:46px}
-  table{display:block;overflow-x:auto} select,input{max-width:100%} .row>label{min-width:0;max-width:100%}
+  table{display:block;overflow-x:auto}
 }
 @media print{:root{color-scheme:light!important}nav,.menu,.qhead button,.noprint{display:none!important}body{background:#fff}.shell{display:block}details>.in{display:block}}
 </style>
@@ -298,12 +313,12 @@ function vHome(){
      ${missed?`<button data-act="missed">Practise ${missed} missed or unsure questions</button>`:""}
      <a class="btn quiet" href="#/tests">See all tests</a></div>
      <p class="muted small" style="margin:.8em 0 0">You have tried ${seen} of ${Q.length} questions. Progress is saved in this browser only.</p></div>
-   <h2>The six syllabus areas</h2><div class="grid">${DATA.areas.map(a=>{const p=areaProgress(a.id);return `<div class="pick">
+   <h2>The six syllabus areas</h2><div class="grid g3">${DATA.areas.map(a=>{const p=areaProgress(a.id);return `<div class="pick">
      <h3>${esc(a.id)}. ${esc(a.name)}</h3><p>${esc(a.blurb)}</p>
      <div class="small muted">${esc(a.weight)} of the exam. ${p.right} of ${p.total} answered correctly last time.</div>
      <div class="bar" role="img" aria-label="${p.right} of ${p.total} correct"><i style="width:${p.total?100*p.right/p.total:0}%"></i></div>
      <div class="row"><a class="btn" href="#/study/${a.id}">Read notes</a><a class="btn" href="#/tests/${a.id}">Test this area</a></div></div>`}).join("")}</div>
-   <h2>About the exam</h2><div class="sheet prose">${DATA.exam.html}</div>
+   <h2>About the exam</h2>${withToc(DATA.exam.html,"ex")}
    ${hist.length?`<h2>Your recent tests</h2><div class="sheet"><table><tr><th>Test</th><th>Date</th><th>Score</th></tr>${hist.slice(0,10).map(h=>`<tr><td>${esc(h.title)}</td><td>${new Date(h.when).toLocaleString()}</td><td>${h.right} / ${h.total} (${Math.round(100*h.right/h.total)}%)</td></tr>`).join("")}</table><button class="quiet" data-act="reset">Clear all saved progress</button></div>`:""}`;
 }
 function vStudy(id){
@@ -317,11 +332,11 @@ function vStudy(id){
 function withToc(html,pre){
   const heads=[];
   html=html.replace(/<h3>([\s\S]*?)<\/h3>/g,(m,t)=>{heads.push(t);return `<h3 id="${pre}-${heads.length}" tabindex="-1">${t}</h3>`});
-  return (heads.length>3?`<div class="sheet"><b>On this page</b><ol class="toc">${heads.map((t,i)=>`<li><a href="#" data-jump="${pre}-${i+1}">${t}</a></li>`).join("")}</ol></div>`:"")+`<div class="sheet prose">${html}</div>`;
+  return heads.length>3?`<div class="cols"><div class="sheet side"><b>On this page</b><ol class="toc">${heads.map((t,i)=>`<li><a href="#" data-jump="${pre}-${i+1}">${t}</a></li>`).join("")}</ol></div><div class="sheet prose mainc">${html}</div></div>`:`<div class="sheet prose">${html}</div>`;
 }
 function vPage(key){
   const pg=DATA.pages[key];
-  return titleBlock(esc(pg.title),esc(pg.blurb),pg.fields)+pg.sections.map(s=>`<div class="sheet prose"><h2>${esc(s.h)}</h2>${s.html}</div>`).join("");
+  return titleBlock(esc(pg.title),esc(pg.blurb),pg.fields)+`<div class="cols"><div class="sheet side noprint"><b>On this page</b><ol class="toc">${pg.sections.map((s,i)=>`<li><a href="#" data-jump="pg-${i}">${esc(s.h)}</a></li>`).join("")}</ol></div><div class="mainc">${pg.sections.map((s,i)=>`<div class="sheet prose"><h2 id="pg-${i}" tabindex="-1">${esc(s.h)}</h2>${s.html}</div>`).join("")}</div></div>`;
 }
 function vTests(scope){
   if(scope!==undefined&&(AM.has(scope)||/^P\d+$/.test(scope)||scope==="missed"||scope==="new")){setup.scope=scope}
@@ -343,7 +358,7 @@ function vTests(scope){
      <label>Clock<br><select name="timer"><option value="pace" ${sel(setup.timer,"pace")}>Count down at exam pace (${Math.round(PACE())} seconds a question)</option><option value="custom" ${sel(setup.timer,"custom")}>Count down from my own time</option><option value="none" ${sel(setup.timer,"none")}>Stopwatch only, no limit</option></select></label>
      <label id="minWrap" ${setup.timer==="custom"?"":"hidden"}>Minutes<br><input type="number" name="min" min="1" max="600" value="${esc(setup.min)}" style="width:100px"></label>
      <span class="grow"></span><span id="setupInfo" class="muted" aria-live="polite"></span><button class="pri" type="submit">Start test</button></div></form>
-   <h2>Shortcuts</h2><div class="grid">
+   <h2>Shortcuts</h2><div class="grid g3">
     <div class="pick"><h3>Full mock exam</h3><p>${E.mockN} random questions in exam proportions, ${E.mockMin} minutes, full test mode.</p><button data-act="mock">Start mock exam</button></div>
     <div class="pick"><h3>Study 20 questions</h3><p>20 random questions in study mode with a stopwatch.</p><button data-act="quick">Start studying</button></div>
     <div class="pick"><h3>Missed and unsure</h3><p>${missed?`The ${missed} questions you got wrong last time or marked “not sure”, in study mode.`:"Nothing here yet. Questions you miss or mark “not sure” collect here."}</p><button data-act="missed" ${missed?"":"disabled"}>Study these</button></div></div>
@@ -369,13 +384,13 @@ function vPool(area){
   if(area!==undefined&&AM.has(area))poolF.area=area;
   return titleBlock("Full question pool","Every question in this guide, with its answer and reasoning. Search it, filter it, or turn any filtered set into a test.",
     [["All questions",Q.length],["From course slides",Q.filter(q=>q.src==="slides").length],["Extra questions",Q.filter(q=>q.src!=="slides").length],["Tried so far",Q.filter(q=>stats[q.id]).length]])
-  +`<div class="sheet noprint"><div class="row">
+  +`<div class="cols"><div class="sheet side noprint"><div class="row">
     <label class="grow">Search<br><input type="search" id="pf-text" value="${esc(poolF.text)}" placeholder="Try “seal”, “lien”, “s. 12”" style="width:100%"></label>
     <label>Area<br><select id="pf-area"><option value="">All areas</option>${DATA.areas.map(a=>`<option value="${a.id}" ${poolF.area===a.id?"selected":""}>${esc(a.id)}. ${esc(a.name)}</option>`).join("")}</select></label>
     <label>Source<br><select id="pf-src"><option value="">All</option><option value="slides" ${poolF.src==="slides"?"selected":""}>Course slides</option><option value="extra" ${poolF.src==="extra"?"selected":""}>Extra</option></select></label>
     <label>Status<br><select id="pf-st"><option value="">Any</option><option value="new" ${poolF.st==="new"?"selected":""}>Never tried</option><option value="missed" ${poolF.st==="missed"?"selected":""}>Missed or unsure</option><option value="right" ${poolF.st==="right"?"selected":""}>Correct last time</option></select></label>
     </div><div class="row" style="margin-top:12px"><label><input type="checkbox" id="pf-show" ${poolF.show?"checked":""}> Show every answer and its reasoning</label><span class="grow"></span><button data-act="poolquiz" data-mode="study">Study these</button><button data-act="poolquiz" data-mode="exam">Full test of these</button></div></div>
-   <div id="poolList">${poolList()}</div>`;
+   <div id="poolList" class="mainc">${poolList()}</div></div>`;
 }
 function poolList(){
   const qs=filterQs(poolF);
@@ -394,7 +409,7 @@ function vQuiz(){
   const id=quiz.ids[quiz.i],q=QM.get(id),n=quiz.ids.length,picked=quiz.ans[id]??null,study=quiz.mode==="study",reveal=study&&quiz.checked[id];
   const answered=quiz.ids.filter(x=>quiz.ans[x]!=null).length,h=quiz.hints[id]||0;
   return `<div class="qhead"><b>${esc(quiz.title)}</b><span>Question ${quiz.i+1} of ${n}</span><span class="grow"></span><span>${answered} answered</span><span class="clock" id="clock" aria-label="${quiz.limit?"Time left":"Time used"}"></span><button data-go="#/tests">Save and exit</button><button data-act="finish">Finish and grade</button></div>
-  <div class="sheet"><div class="row" style="margin-bottom:10px"><span class="tag">${esc(q.area)}. ${esc(AM.get(q.area).name)}</span>${study?`<span class="tag">${esc(q.topic)}</span>`:""}</div>
+  <div class="cols quiz"><div class="sheet mainc"><div class="row" style="margin-bottom:10px"><span class="tag">${esc(q.area)}. ${esc(AM.get(q.area).name)}</span>${study?`<span class="tag">${esc(q.topic)}</span>`:""}</div>
    <p class="stem" id="stem" tabindex="-1">${esc(q.q)}</p>${optsHtml(q,picked,reveal,quiz.elim[id])}
    ${study&&h&&!reveal?`<div class="hint"><b>Hint.</b> ${esc(hintText(q))}</div>`:""}
    ${reveal?(picked==null?`<p><span class="tag unsure">Answer revealed without answering</span></p>`:`<p><span class="tag ${picked===q.a?"ok":"bad"}">${picked===q.a?"Right":"Wrong"}</span></p>`)+whyHtml(q):""}
@@ -403,11 +418,11 @@ function vQuiz(){
      ${quiz.i<n-1?`<button class="${!study||reveal?"pri":""}" data-act="next">Next</button>`:`<button class="pri" data-act="finish">Finish and grade</button>`}
      <span class="grow"></span><label><input type="checkbox" id="unsure" ${quiz.unsure[id]?"checked":""}> I am not sure about this one</label></div>
    <p class="muted small" style="margin:.8em 0 0">Keys: a to ${letter(q.o.length-1)} picks an answer, left and right arrows move between questions.${study?"":" Full test mode: answers and reasoning appear after you finish."}</p></div>
-  <div class="sheet"><b>Jump to a question</b><div class="navgrid">${quiz.ids.map((x,i)=>{const qq=QM.get(x),c=quiz.checked[x];
+  <div class="sheet side"><b>Jump to a question</b><div class="navgrid">${quiz.ids.map((x,i)=>{const qq=QM.get(x),c=quiz.checked[x];
     const cls=[i===quiz.i?"cur":"",c?(quiz.ans[x]===qq.a?"gok":"gbad"):quiz.ans[x]!=null?"done":"",quiz.unsure[x]?"flag":""].join(" ");
     return `<button class="${cls}" data-act="jump" data-i="${i}" aria-label="Question ${i+1}${quiz.ans[x]!=null?", answered":""}${quiz.unsure[x]?", marked not sure":""}">${i+1}</button>`}).join("")}</div>
    <p class="small muted" style="margin:.8em 0 0">Blue is answered, yellow is marked not sure${study?", green and red are submitted answers":""}.</p>
-   <p class="small muted" style="margin:.8em 0 0">Save and exit keeps this test and pauses the clock, so you can resume it from any page. <button class="quiet" data-act="abandon">Discard this test</button></p></div>`;
+   <p class="small muted" style="margin:.8em 0 0">Save and exit keeps this test and pauses the clock, so you can resume it from any page. <button class="quiet" data-act="abandon">Discard this test</button></p></div></div>`;
 }
 let revF="all";
 function vResults(){
@@ -425,7 +440,7 @@ function vResults(){
    <h2>Review every question</h2><div class="filters" role="group" aria-label="Filter questions">${F.map(([k,l,c])=>`<button data-act="revf" data-f="${k}" aria-pressed="${revF===k}">${l} (${c})</button>`).join("")}</div>
    ${show.length?show.map(({it,i})=>{const q=QM.get(it.id),s=state(it);
      return `<article class="rev ${s}"><header><span class="qn">Question ${i+1}</span><span class="tag ${s==="ok"?"ok":s==="bad"?"bad":"unsure"}">${s==="ok"?"Right":s==="bad"?"Wrong":"Not answered"}</span>${it.u?'<span class="tag unsure">Marked not sure</span>':""}${it.h?'<span class="tag">Hint used</span>':""}<span class="tag">${esc(q.area)}. ${esc(AM.get(q.area).name)}</span></header>
-      <p class="stem">${esc(q.q)}</p>${optsHtml(q,it.a,true).replace(/name="opt"|id="o\d"|for="o\d"/g,"")}${whyHtml(q)}</article>`}).join(""):`<p class="muted">No questions in this group.</p>`}`;
+      <div class="split"><div><p class="stem">${esc(q.q)}</p>${optsHtml(q,it.a,true).replace(/name="opt"|id="o\d"|for="o\d"/g,"")}</div>${whyHtml(q)}</div></article>`}).join(""):`<p class="muted">No questions in this group.</p>`}`;
 }
 
 /* ---------- router ---------- */
