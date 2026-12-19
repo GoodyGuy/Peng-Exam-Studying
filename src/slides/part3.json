@@ -198,7 +198,7 @@
    "why": "Under Ontario's Limitations Act, 2002 a claim must be started within two years of the day it was discovered or ought to have been discovered by a reasonable person in the claimant's position (ss. 4 and 5), and never more than 15 years after the act or omission (s. 15); the earlier date governs. Owner B had to inspect the electrical system in 2015, and a proper inspection would have found the oversized fuses, so the two-year clock started then and ran out in 2017. The runner-up, 2023, counts two years from the fire and ignores the 'ought to have discovered' rule; 2025 is only the 15-year outer cap.",
    "hint": "The two-year clock can start before the claimant actually knows about the problem.",
    "refs": ["LIMITATIONS:s. 4", "LIMITATIONS:s. 5", "LIMITATIONS:s. 15"],
-   "confidence": "medium",
+   "confidence": "low",
    "flag": "Answered the way the discoverability rule is taught: the negligent 2015 inspection fixes when the claim ought to have been discovered. 2023 is the tempting alternative, and in a real dispute the discovery date would be argued on the evidence."},
 
   {"slide": 81, "area": "IV", "topic": "Patent term",
@@ -414,7 +414,7 @@
    "why": "The engineer owed a duty of care to those who would foreseeably be harmed by a dangerous design, breached it, and caused the loss; tort needs no contract between them. The runner-up is 'none', on the idea that time has run out, but under Ontario's Limitations Act, 2002 the claim is in time: 2021 is within two years of discovery in 2020 (s. 4) and within 15 years of the 2010 design (s. 15). Owner A and the builder did not make the design error, so claims against them are much weaker.",
    "hint": "Identify whose careless act caused the loss, then check both limitation clocks.",
    "refs": ["LIMITATIONS:s. 4", "LIMITATIONS:s. 15", "TEXT_LAW"],
-   "confidence": "high",
+   "confidence": "low",
    "flag": ""},
 
   {"slide": 99, "area": "IV", "topic": "Negligent misstatement",

@@ -487,7 +487,7 @@
    "why": "Alpha settles the matter by asking what an admired person would do and copying that person, which is how virtue ethics works: right action follows from being, or imitating, a person of good character. The story is full of costs and benefits to pull you toward utilitarianism, the runner-up, but the stem says the decision came from following her imagined role model, not from adding up outcomes. The question asks which theory matches her reasoning, not whether telling Beta something untrue was acceptable.",
    "hint": "Ignore what Alpha did and look only at the last thing she consulted before deciding.",
    "refs": ["TEXT_ETHICS"],
-   "confidence": "high", "flag": ""},
+   "confidence": "low", "flag": ""},
 
   {"slide": 39, "area": "III", "topic": "Engineering managers' duties",
    "q": "Managers in engineering",

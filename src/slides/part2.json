@@ -157,7 +157,7 @@
    "why": "Risks to a project or business belong to the owner, who decides how much risk to accept and what to spend on reducing it. The consulting engineer identifies risks and recommends responses, much as a physician advises a patient who then makes the decision, so the owner does not act alone and the split is not equal. The engineer's own duty to keep public safety risk low is a separate matter that no client can take over.",
    "hint": "Think of the relationship between a patient and a doctor when a treatment decision has to be made.",
    "refs": ["TEXT_ETHICS", "GL_PRACTICE"],
-   "confidence": "high", "flag": ""},
+   "confidence": "low", "flag": ""},
 
   {"slide": 49, "area": "III", "topic": "Examples of risk management",
    "q": "Which of these actions are examples of risk management?",

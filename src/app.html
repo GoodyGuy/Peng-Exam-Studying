@@ -155,6 +155,10 @@ details.sec h4{border-bottom:1px solid var(--grid);padding-bottom:3px}
 .toc li{break-inside:avoid;margin-bottom:.25em}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--sheet)}
+dialog{border:2px solid var(--ink);background:var(--sheet);color:var(--ink);padding:20px 24px;max-width:min(440px,92vw);border-radius:3px}
+dialog::backdrop{background:rgba(8,12,20,.6)}
+dialog p{margin:0 0 16px;font-size:1.05rem}
+.resume{border-left:6px solid var(--blue)}
 
 @media (max-width:820px){
   .shell{display:block}
@@ -178,6 +182,7 @@ details.sec h4{border-bottom:1px solid var(--grid);padding-bottom:3px}
 <nav id="nav" aria-label="Study guide sections"></nav>
 <main id="main" tabindex="-1"></main>
 </div>
+<dialog id="dlg" aria-labelledby="dlgMsg"><p id="dlgMsg"></p><div class="row" style="justify-content:flex-end"><button type="button" id="dlgNo">Cancel</button><button type="button" class="pri" id="dlgYes"></button></div></dialog>
 <script>const DATA=/*__DATA__*/null;</script>
 <script>
 "use strict";
@@ -192,6 +197,10 @@ const Q=DATA.questions, QM=new Map(Q.map(q=>[q.id,q])), AM=new Map(DATA.areas.ma
 const PASS=DATA.exam.pass;
 let stats=store.get("stats",{});   // id -> {n,r,last:"r"|"w"|"s",u:bool}
 let quiz=store.get("quiz",null);   // test in progress
+if(quiz&&!quiz.paused&&quiz.seen)quiz.paused=quiz.seen;   // tab was closed mid-test: do not count the time away
+// in-page confirm: window.confirm() is silently answered "Cancel" in embedded browsers
+let dlgFn=null;
+function ask(msg,yes,fn){$("#dlgMsg").textContent=msg;$("#dlgYes").textContent=yes;$("#dlgNo").hidden=!fn;dlgFn=fn;$("#dlg").showModal()}
 let result=store.get("result",null);
 let tick=null;
 
@@ -242,7 +251,7 @@ function drawIds(pool,n,weighted){
   return shuffle(ids.slice(0,n));
 }
 function startQuiz({title,ids,mode,limitSec}){
-  if(!ids.length){alert("No questions match that choice yet.");return}
+  if(!ids.length){ask("No questions match that choice yet.","OK");return}
   quiz={title,ids,mode,limit:Math.round(limitSec||0),start:Date.now(),ans:{},unsure:{},checked:{},hints:{},elim:{},i:0};
   store.set("quiz",quiz);location.hash="#/quiz";render();
 }
@@ -257,7 +266,7 @@ function hintText(q){
   const r=(q.refs||[]).map(x=>{const [k,...d]=x.split(":"),s=DATA.sources[k];return s?s.name+(d.length?", "+d.join(":").trim():""):x});
   return `This is about “${q.topic}”.`+(r.length?` The answer comes from ${r.join(" and ")}.`:"");
 }
-function finishQuiz(){
+function finishQuiz(timeUp){
   if(!quiz)return;
   clearInterval(tick);
   const items=quiz.ids.map(id=>({id,a:quiz.ans[id]??null,u:!!quiz.unsure[id],h:quiz.hints[id]||0}));
@@ -268,10 +277,10 @@ function finishQuiz(){
     stats[it.id]=s;
   }
   const right=items.filter(it=>it.a===QM.get(it.id).a).length;
-  result={title:quiz.title,when:Date.now(),secs:Math.round((Date.now()-quiz.start)/1000),limit:quiz.limit,items,right};
+  result={title:quiz.title,when:Date.now(),secs:Math.round((Date.now()-quiz.start)/1000),limit:quiz.limit,items,right,timeUp:timeUp===true};
   const hist=store.get("history",[]);hist.unshift({title:result.title,when:result.when,right,total:items.length});
   store.set("history",hist.slice(0,30));store.set("stats",stats);store.set("result",result);
-  quiz=null;store.del("quiz");location.hash="#/results";render();
+  quiz=null;store.del("quiz");location.replace("#/results");render();
 }
 
 /* ---------- views ---------- */
@@ -284,7 +293,6 @@ function vHome(){
   return titleBlock("NPPE study guide","National Professional Practice Examination, written for the Ontario P.Eng. licence through PEO. Read each syllabus area, then test yourself and review the reasoning behind every answer.",
     [["Questions on the exam",E.questions],["Time allowed",E.time],["Pass mark",E.passText],["Questions in this guide",Q.length]])
   +`<div class="sheet"><h2>Start here</h2><div class="row">
-     ${quiz?`<button class="pri" data-go="#/quiz">Continue “${esc(quiz.title)}”</button>`:""}
      <button class="${quiz?"":"pri"}" data-act="mock">Start a full mock exam</button>
      <button data-act="quick">Study 20 random questions</button>
      ${missed?`<button data-act="missed">Practise ${missed} missed or unsure questions</button>`:""}
@@ -322,7 +330,6 @@ function vTests(scope){
   const sel=(v,c)=>v===c?"selected":"";
   return titleBlock("Tests and quizzes","Every test is a fresh random draw. Choose what to cover, how many questions, the clock and the mode, then start.",
      [["Question pool",Q.length],["From course slides",Q.filter(q=>q.src==="slides").length],["Extra questions",Q.filter(q=>q.src!=="slides").length],["Missed or unsure",missed]])
-  +(quiz?`<div class="sheet"><b>You have a test in progress:</b> ${esc(quiz.title)} <button class="pri" data-go="#/quiz">Continue</button> <button class="quiet" data-act="abandon">Discard it</button></div>`:"")
   +`<form class="sheet" id="setup"><h2>Set up a test</h2>
     <fieldset class="modes"><legend>Mode</legend>
      <label class="mode"><input type="radio" name="mode" value="exam" ${setup.mode==="exam"?"checked":""}><span><b>Full test mode</b><br>Like the real exam. No hints, no answers shown. You get your score and the reasoning for every question after you finish.</span></label>
@@ -386,7 +393,7 @@ function vQuiz(){
   if(!quiz)return titleBlock("No test in progress","Set one up on the tests page.")+`<a class="btn pri" href="#/tests">Set up a test</a>`;
   const id=quiz.ids[quiz.i],q=QM.get(id),n=quiz.ids.length,picked=quiz.ans[id]??null,study=quiz.mode==="study",reveal=study&&quiz.checked[id];
   const answered=quiz.ids.filter(x=>quiz.ans[x]!=null).length,h=quiz.hints[id]||0;
-  return `<div class="qhead"><b>${esc(quiz.title)}</b><span>Question ${quiz.i+1} of ${n}</span><span class="grow"></span><span>${answered} answered</span><span class="clock" id="clock" aria-label="${quiz.limit?"Time left":"Time used"}"></span><button data-act="finish">Finish and grade</button></div>
+  return `<div class="qhead"><b>${esc(quiz.title)}</b><span>Question ${quiz.i+1} of ${n}</span><span class="grow"></span><span>${answered} answered</span><span class="clock" id="clock" aria-label="${quiz.limit?"Time left":"Time used"}"></span><button data-go="#/tests">Save and exit</button><button data-act="finish">Finish and grade</button></div>
   <div class="sheet"><div class="row" style="margin-bottom:10px"><span class="tag">${esc(q.area)}. ${esc(AM.get(q.area).name)}</span>${study?`<span class="tag">${esc(q.topic)}</span>`:""}</div>
    <p class="stem" id="stem" tabindex="-1">${esc(q.q)}</p>${optsHtml(q,picked,reveal,quiz.elim[id])}
    ${study&&h&&!reveal?`<div class="hint"><b>Hint.</b> ${esc(hintText(q))}</div>`:""}
@@ -399,7 +406,8 @@ function vQuiz(){
   <div class="sheet"><b>Jump to a question</b><div class="navgrid">${quiz.ids.map((x,i)=>{const qq=QM.get(x),c=quiz.checked[x];
     const cls=[i===quiz.i?"cur":"",c?(quiz.ans[x]===qq.a?"gok":"gbad"):quiz.ans[x]!=null?"done":"",quiz.unsure[x]?"flag":""].join(" ");
     return `<button class="${cls}" data-act="jump" data-i="${i}" aria-label="Question ${i+1}${quiz.ans[x]!=null?", answered":""}${quiz.unsure[x]?", marked not sure":""}">${i+1}</button>`}).join("")}</div>
-   <p class="small muted" style="margin:.8em 0 0">Blue is answered, yellow is marked not sure${study?", green and red are submitted answers":""}.</p></div>`;
+   <p class="small muted" style="margin:.8em 0 0">Blue is answered, yellow is marked not sure${study?", green and red are submitted answers":""}.</p>
+   <p class="small muted" style="margin:.8em 0 0">Save and exit keeps this test and pauses the clock, so you can resume it from any page. <button class="quiet" data-act="abandon">Discard this test</button></p></div>`;
 }
 let revF="all";
 function vResults(){
@@ -410,7 +418,7 @@ function vResults(){
   const rows=DATA.areas.map(a=>{const x=its.filter(it=>QM.get(it.id).area===a.id);if(!x.length)return"";const r=x.filter(it=>state(it)==="ok").length;return `<tr><td>${esc(a.id)}. ${esc(a.name)}</td><td>${r} / ${x.length}</td><td>${Math.round(100*r/x.length)}%</td><td><a href="#/study/${a.id}">Read notes</a></td></tr>`}).join("");
   const show=its.map((it,i)=>({it,i})).filter(({it})=>revF==="all"||(revF==="unsure"?it.u:state(it)===revF));
   const F=[["all","All",n],["bad","Wrong",cnt.bad],["unsure","Marked not sure",cnt.unsure],["skip","Not answered",cnt.skip],["ok","Right",cnt.ok]];
-  return titleBlock(esc(result.title),`Finished ${new Date(result.when).toLocaleString()}.`,[["Score",`${result.right} / ${n}`],["Time used",fmtTime(result.secs)],["Wrong",cnt.bad],["Not answered",cnt.skip]])
+  return titleBlock(esc(result.title),`Finished ${new Date(result.when).toLocaleString()}.${result.timeUp?" Time ran out, so the test was graded as it stood.":""}`,[["Score",`${result.right} / ${n}`],["Time used",fmtTime(result.secs)],["Wrong",cnt.bad],["Not answered",cnt.skip]])
   +`<div class="sheet"><div class="row"><div class="score" style="color:${pct>=PASS?"var(--ok)":"var(--bad)"}">${pct}%</div><div class="grow"><b>${pct>=PASS?"At or above":"Below"} the ${PASS}% pass line.</b><br><span class="muted small">The real exam scales scores, so treat this as a guide. Aim well above ${PASS}% here.</span></div>
     <button class="pri" data-act="retake" ${cnt.bad+cnt.skip+cnt.unsure?"":"disabled"}>Study the ones you missed or were unsure of</button><a class="btn" href="#/tests">Take another test</a></div>
     <table><tr><th>Syllabus area</th><th>Right</th><th>Score</th><th></th></tr>${rows}</table></div>
@@ -431,19 +439,23 @@ function render(){
     +`<button type="button" class="theme" data-act="theme">${document.documentElement.dataset.theme==="dark"?"Light mode":"Dark mode"}</button>`;
   $("#nav").classList.remove("open");$("#menuBtn").setAttribute("aria-expanded","false");
   const m=$("#main");
-  m.innerHTML=view==="study"?vStudy(arg):view==="page"&&DATA.pages[arg]?vPage(arg):view==="tests"?vTests(arg):view==="pool"?vPool(arg):view==="quiz"?vQuiz():view==="results"?vResults():vHome();
+  const top=(h==="#/home"?"":`<div class="row noprint" style="margin-bottom:14px"><button class="quiet" data-act="back">Back</button></div>`)
+    +(quiz&&view!=="quiz"?`<div class="sheet resume noprint"><div class="row"><span class="grow" style="min-width:200px"><b>Test in progress:</b> ${esc(quiz.title)}. ${quiz.ids.filter(x=>quiz.ans[x]!=null).length} of ${quiz.ids.length} answered, clock paused.</span><button class="pri" data-go="#/quiz">Resume test</button><button data-act="abandon">Discard test</button></div></div>`:"");
+  m.innerHTML=top+(view==="study"?vStudy(arg):view==="page"&&DATA.pages[arg]?vPage(arg):view==="tests"?vTests(arg):view==="pool"?vPool(arg):view==="quiz"?vQuiz():view==="results"?vResults():vHome());
   if(view==="quiz"&&quiz){
+    if(quiz.paused){quiz.start+=Date.now()-quiz.paused;delete quiz.paused}
     const clock=()=>{const el=$("#clock");if(!el)return;const used=(Date.now()-quiz.start)/1000;
-      if(quiz.limit){const left=quiz.limit-used;el.textContent=fmtTime(left)+" left";el.classList.toggle("low",left<300);if(left<=0){alert("Time is up. Your test will now be graded.");finishQuiz()}}
+      quiz.seen=Date.now();store.set("quiz",quiz);
+      if(quiz.limit){const left=quiz.limit-used;el.textContent=fmtTime(left)+" left";el.classList.toggle("low",left<300);if(left<=0)finishQuiz(true)}
       else el.textContent=fmtTime(used)};
     clock();tick=setInterval(clock,1000);
-  }
+  }else if(quiz&&!quiz.paused){quiz.paused=Date.now();store.set("quiz",quiz)}
   if(view==="tests")readSetup();
 }
 function goQ(i){quiz.i=Math.max(0,Math.min(quiz.ids.length-1,i));store.set("quiz",quiz);render();window.scrollTo({top:0,behavior:"instant"});$("#stem")?.focus?.()}
 function confirmFinish(){
   const left=quiz.ids.filter(x=>quiz.ans[x]==null).length;
-  if(!left||confirm(`${left} question${left===1?" is":"s are"} not answered. Grade the test anyway?`))finishQuiz();
+  if(left)ask(`${left} question${left===1?" is":"s are"} not answered. Grade the test anyway?`,"Grade it",finishQuiz);else finishQuiz();
 }
 const STARTS=["mock","quick","missed","poolquiz","retake"];
 const ACT={
@@ -453,8 +465,10 @@ const ACT={
   poolquiz:d=>{const ids=shuffle(filterQs(poolF)).map(q=>q.id);startQuiz({title:`${d.mode==="exam"?"Full test":"Study session"}: ${ids.length} questions from the pool`,ids,mode:d.mode,limitSec:d.mode==="exam"?ids.length*PACE():0})},
   retake:()=>startQuiz({title:"Study session: questions to review",ids:shuffle(result.items.filter(it=>it.u||it.a!==QM.get(it.id).a).map(it=>it.id)),mode:"study"}),
   setn:d=>{const f=$("#setup");f.elements.n.value=d.n==="all"?scopeQs(f.elements.scope.value,f.elements.src.value).length:d.n;readSetup()},
-  abandon:()=>{if(confirm("Discard the test in progress? Your answers in it will be lost.")){quiz=null;store.del("quiz");render()}},
-  reset:()=>{if(confirm("Clear all saved progress, test history and results in this browser?")){stats={};result=null;quiz=null;["stats","result","quiz","history"].forEach(store.del);render()}},
+  abandon:()=>ask("Discard this test? Your answers in it will be lost.","Discard test",()=>{quiz=null;store.del("quiz");if(location.hash.startsWith("#/quiz"))location.replace("#/tests");render()}),
+  reset:()=>ask("Clear all saved progress, test history and results in this browser?","Clear everything",()=>{stats={};result=null;quiz=null;["stats","result","quiz","history"].forEach(store.del);render()}),
+  // shortcut: on the first page of a visit there is nothing to go back to, so go home
+  back:()=>{if(history.length>1)history.back();else location.hash="#/home"},
   prev:()=>goQ(quiz.i-1), next:()=>goQ(quiz.i+1), jump:d=>goQ(+d.i),
   check:()=>{const id=quiz.ids[quiz.i];if(quiz.mode!=="study"||quiz.ans[id]==null)return;quiz.checked[id]=true;store.set("quiz",quiz);render()},
   reveal:()=>{const id=quiz.ids[quiz.i];if(quiz.mode!=="study")return;delete quiz.ans[id];quiz.checked[id]=true;store.set("quiz",quiz);render()},
@@ -470,8 +484,8 @@ document.addEventListener("click",e=>{
   const j=e.target.closest("[data-jump]");if(j){e.preventDefault();const el=document.getElementById(j.dataset.jump);el.scrollIntoView();el.focus({preventScroll:true});return}
   const g=e.target.closest("[data-go]");if(g){location.hash=g.dataset.go;return}
   const b=e.target.closest("[data-act]");if(b&&!b.disabled){
-    if(quiz&&STARTS.includes(b.dataset.act)&&!confirm("Starting a new test discards the one in progress. Continue?"))return;
-    ACT[b.dataset.act](b.dataset);
+    const act=b.dataset.act,d={...b.dataset},run=()=>ACT[act](d);
+    if(quiz&&STARTS.includes(act))ask("You have a test in progress. Starting a new one discards it.","Discard and start new",run);else run();
   }
 });
 document.addEventListener("change",e=>{
@@ -487,16 +501,17 @@ document.addEventListener("change",e=>{
 document.addEventListener("input",e=>{if(e.target.id==="pf-text"){poolF.text=e.target.value;$("#poolList").innerHTML=poolList()}else if(e.target.form&&e.target.form.id==="setup")readSetup()});
 document.addEventListener("submit",e=>{
   if(e.target.id!=="setup")return;e.preventDefault();readSetup();
-  if(quiz&&!confirm("Starting a new test discards the one in progress. Continue?"))return;
-  startFromSetup({});
+  if(quiz)ask("You have a test in progress. Starting a new one discards it.","Discard and start new",()=>startFromSetup({}));else startFromSetup({});
 });
 document.addEventListener("keydown",e=>{
-  if(!quiz||!location.hash.startsWith("#/quiz")||e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)&&e.target.type!=="radio"&&e.target.type!=="checkbox")return;
+  if(!quiz||$("#dlg").open||!location.hash.startsWith("#/quiz")||e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)&&e.target.type!=="radio"&&e.target.type!=="checkbox")return;
   const i="abcdefgh".indexOf(e.key.toLowerCase());
   if(i>=0){const r=$("#o"+i);if(r&&!r.disabled){r.checked=true;r.dispatchEvent(new Event("change",{bubbles:true}))}}
   else if(e.key==="ArrowRight"&&e.target.type!=="radio")goQ(quiz.i+1);
   else if(e.key==="ArrowLeft"&&e.target.type!=="radio")goQ(quiz.i-1);
 });
+$("#dlgYes").addEventListener("click",()=>{$("#dlg").close();const f=dlgFn;dlgFn=null;if(f)f()});
+$("#dlgNo").addEventListener("click",()=>$("#dlg").close());
 $("#menuBtn").addEventListener("click",()=>{const o=$("#nav").classList.toggle("open");$("#menuBtn").setAttribute("aria-expanded",o)});
 window.addEventListener("hashchange",()=>{render();window.scrollTo({top:0,behavior:"instant"});$("#main").focus({preventScroll:true})});
 render();

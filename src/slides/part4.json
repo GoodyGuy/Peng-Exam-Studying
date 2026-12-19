@@ -68,7 +68,7 @@
    "why": "Unlike Ontario, Alberta reserves professional member status for Canadian citizens and permanent residents; a qualified applicant who is neither is registered as a licensee instead. That makes the citizenship option a real requirement there, even though it is the right answer to the same question about Ontario. Good character and an engineering degree or equivalent are required in every province, and a fixed 12 months of Canadian experience was an old Ontario rule, not an Alberta one. This reflects Alberta's rules as study material for the national exam presents them, so check with APEGA before relying on the details.",
    "hint": "Do not carry the Ontario answer over; one province has a separate registration class for qualified people who lack a particular status.",
    "refs": ["ENGCAN", "NPPE_BLUEPRINT:V.2"],
-   "confidence": "medium",
+   "confidence": "low",
    "flag": "Alberta-specific. Answer follows Alberta's rules as the prep course presents them; APEGA's site confirms the citizenship or permanent resident rule and a 48-month experience minimum, and lists no fixed Canadian-experience period on the pages checked."},
 
   {"slide": 39, "area": "V", "topic": "Misuse of title",
@@ -153,7 +153,7 @@
    "why": "Taking part in a technical society is a standard example of continuing professional development, so the hours can be reported toward a regulator's requirement. Membership is never a condition of practice: published standards can be bought by anyone, and only a licence gives the right to practise or to use an engineering title. The word \"may\" in the first and third options is what makes them look plausible.",
    "hint": "Membership is voluntary, so be wary of any option that makes it a condition of something.",
    "refs": ["PEO_CPD", "NPPE_BLUEPRINT:V.4"],
-   "confidence": "high", "flag": ""},
+   "confidence": "low", "flag": ""},
 
   {"slide": 64, "area": "VI", "topic": "Scope of discipline",
    "q": "Members who are under investigation for professional misconduct",
