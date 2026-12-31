@@ -817,7 +817,7 @@
     "The firm would not be exempted from having to carry professional liability insurance by any of the above."
    ],
    "a": 2,
-   "why": "Regulation 941 s. 74(2) lists the exemptions: participation in the Ontario Association of Architects' indemnity plan, other insurance that covers substantially all claims, pollution, nuclear, aviation or shipping hazards, and written notice to each client that the holder is uninsured together with the client's written authority to proceed. The uninsured route runs through disclosure to clients, not through approval by PEO, so the official-sounding waiver form describes a process that does not exist. The nuclear-hazards and architects' plan options are real exemptions, which also rules out 'none of the above'.",
+   "why": "Regulation 941 s. 74(2) lists the exemptions: participation in the Ontario Association of Architects' indemnity plan, other insurance that covers substantially all claims, pollution, nuclear, aviation or shipping hazards, and written notice to each client that the holder is uninsured together with the client's written authority to proceed. The uninsured route runs through disclosure to clients. PEO does supply a notice form (s. 74(3)), but it goes to the client, and the regulation has no step where PEO approves a waiver. The nuclear-hazards and architects' plan options are real exemptions, which also rules out 'none of the above'.",
    "hint": "For the uninsured route, ask whose consent the regulation actually requires.",
    "refs": [
     "REG:s. 74(2)",

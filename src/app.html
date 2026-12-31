@@ -49,6 +49,7 @@ nav .theme:hover{background:#22314F}
 .menu{display:none}
 main{padding:28px clamp(16px,4vw,48px) 80px;max-width:85rem;width:100%;margin-inline:auto}
 main:focus{outline:none}
+main:has(.pager){padding-bottom:20px}
 
 /* drawing title block: the one loud element */
 .tb{display:grid;grid-template-columns:minmax(0,1fr) auto;border:2px solid var(--ink);background:var(--sheet);margin-bottom:22px}
@@ -156,6 +157,18 @@ details.sec h4{border-bottom:1px solid var(--grid);padding-bottom:3px}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--sheet)}
 select,input{max-width:100%} .row>label{min-width:0;max-width:100%}
+/* study notes, one page at a time */
+.pager{position:sticky;bottom:0;z-index:2;background:var(--panel);color:#fff;padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:-18px}
+.pager .btn{border-color:#fff;background:transparent;color:#fff}
+.pager .btn:hover{background:#22314F}
+.pager .btn.pri{background:var(--pri);border-color:var(--pri)}
+.pager .btn[aria-disabled=true]{visibility:hidden}
+.topics summary{cursor:pointer;font-weight:600}
+.topics ol{list-style:none;margin:.6em 0 0;padding:0}
+.topics ol ol{margin:0 0 .4em;padding-left:1em;font-size:.92rem}
+.topics a{display:block;padding:4px 8px;text-decoration:none;border-left:3px solid transparent}
+.topics a:hover{background:var(--tint)}
+.topics a[aria-current]{border-left-color:var(--blue);background:var(--blue-soft);font-weight:600;color:var(--ink)}
 /* wide screens: side panel beside the content, bigger type on large monitors */
 @media (min-width:1280px){
   .cols{display:grid;grid-template-columns:minmax(0,1fr) 20rem;gap:18px;align-items:start}
@@ -163,6 +176,11 @@ select,input{max-width:100%} .row>label{min-width:0;max-width:100%}
   .cols>.side{grid-column:2;grid-row:1;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}
   .cols.quiz>.side{top:112px;max-height:calc(100vh - 128px)}
   .cols .prose{max-width:none}
+  /* the text column sets the height; the topic list scrolls inside it, and Next stays in one spot */
+  .cols.paged>.mainc{display:flex;flex-direction:column;min-height:calc(100vh - 150px)}
+  .cols.paged.first>.mainc{min-height:calc(100vh - 340px)}
+  .cols.paged>.mainc>.prose{flex:1}
+  .cols.paged>.side{position:static;height:0;min-height:100%;max-height:none;margin-bottom:0}
   .cols .toc{columns:1}
   .side .row>label{flex:1 1 100%} .side select{width:100%} .side .row>span.grow{display:none}
   .g3{grid-template-columns:repeat(3,1fr)}
@@ -321,12 +339,74 @@ function vHome(){
    <h2>About the exam</h2>${withToc(DATA.exam.html,"ex")}
    ${hist.length?`<h2>Your recent tests</h2><div class="sheet"><table><tr><th>Test</th><th>Date</th><th>Score</th></tr>${hist.slice(0,10).map(h=>`<tr><td>${esc(h.title)}</td><td>${new Date(h.when).toLocaleString()}</td><td>${h.right} / ${h.total} (${Math.round(100*h.right/h.total)}%)</td></tr>`).join("")}</table><button class="quiet" data-act="reset">Clear all saved progress</button></div>`:""}`;
 }
-function vStudy(id){
+// Cut an area's notes into pages of about one screen: a page never crosses an <h3> topic, and breaks fall on
+// an <h4>, then between blocks, then between list items or table rows.
+// lines of text that fit on this screen under the header and above the Previous/Next bar
+// shortcut: measured once at load, so a window resized later needs a reload to be paged again
+const PAGE_LINES=Math.max(12,Math.min(40,Math.floor((innerHeight-250)/(innerWidth<1700?29.5:26)))),pagesCache={};
+// height of a block in lines of text: about 95 characters fit on a line, and a table column gets width by its longest cell
+function blockLines(el){
+  const n=x=>x.textContent.trim().length;
+  if(el.matches("li"))return Math.ceil(n(el)/90)+.25;
+  if(el.matches("ul,ol"))return [...el.children].reduce((t,x)=>t+blockLines(x),.6);
+  if(el.matches("table")){
+    const rows=[...el.querySelectorAll("tr")].map(r=>[...r.children].map(n)),w=[];
+    rows.forEach(r=>r.forEach((c,i)=>w[i]=Math.max(w[i]||8,c)));
+    const sum=w.reduce((a,b)=>a+b,0),h=rows.map(r=>Math.max(...r.map((c,i)=>Math.ceil(c/(88*Math.max(w[i]/sum,.1)))))+.65);
+    el.rowLines=h;return h.reduce((a,b)=>a+b,.6)}
+  return Math.ceil(n(el)/95)+.6;
+}
+function studyPages(a){
+  if(pagesCache[a.id])return pagesCache[a.id];
+  const box=document.createElement("template");box.innerHTML=a.html;
+  const size=blockLines;
+  const cut=el=>{   // a list or table longer than a page becomes several
+    if(size(el)<=PAGE_LINES||!el.matches("ul,ol,table"))return [el];
+    const rows=[...(el.matches("table")?el.querySelectorAll("tr"):el.children)],lines=el.rowLines||rows.map(size),head=el.matches("table")?rows.shift():null,out=[];let cur,w=0,n=0;
+    for(const r of rows){const z=lines[n+(head?1:0)];
+      if(!cur||w+z>PAGE_LINES-3){cur=el.cloneNode(false);if(head)cur.append(head.cloneNode(true));if(el.matches("ol"))cur.start=n+1;out.push(cur);w=0}
+      cur.append(r.cloneNode(true));w+=z;n++}
+    return out};
+  const topics=[];
+  for(const el of box.content.children){
+    if(el.matches("h3")&&!(topics.length===1&&!topics[0].t)){topics.push({t:el.innerHTML,groups:[{h:"",els:[]}]});continue}
+    if(el.matches("h3")){topics[0].t=el.innerHTML;continue}   // text before the first topic stays on page 1
+    if(!topics.length)topics.push({t:"",groups:[{h:"",els:[]}]});
+    const g=topics.at(-1).groups;
+    if(el.matches("h4"))g.push({h:el.innerHTML,els:[]});else g.at(-1).els.push(...cut(el))}
+  const pages=[];
+  topics.forEach((tp,ti)=>{
+    let pg=null;const add=()=>{pg={ti,t:tp.t,heads:[],html:"",w:pages.length?0:7};pages.push(pg)};
+    for(const g of tp.groups){
+      if(!g.h&&!g.els.length)continue;
+      const total=g.els.reduce((n,e)=>n+size(e),0);
+      // start a sub-heading that will not fit on a new page, unless this page is still mostly empty
+      const first=(g.els[0]?size(g.els[0]):0)+(g.els[1]&&g.els[0].matches("p")&&size(g.els[0])<4?size(g.els[1]):0);
+      if(!pg||pg.html&&pg.w+total+1.5>PAGE_LINES&&(pg.w>PAGE_LINES*.6||pg.w+first>PAGE_LINES))add();
+      if(g.h){pg.heads.push(g.h);pg.html+=`<h4>${g.h}</h4>`;pg.w+=1.5}
+      g.els.forEach((e,i)=>{const z=size(e);
+        // keep a lead-in line with the list or table it introduces
+        const lead=g.els[i+1]&&e.matches("p")&&z<4?size(g.els[i+1]):0;
+        if(i&&pg.w+z+lead>PAGE_LINES+1){add();if(g.h){pg.html+=`<h4>${g.h} (continued)</h4>`;pg.w=1.5}}
+        pg.html+=e.outerHTML;pg.w+=z})}
+    // a short last page joins the one before it
+    const l=pages.at(-1),k=pages.at(-2);
+    if(k&&l.ti===ti&&k.ti===ti&&l.w<5){k.html+=l.html.replace(/^<h4>[^<]* \(continued\)<\/h4>/,"");k.heads.push(...l.heads);pages.pop()}
+  });
+  return pagesCache[a.id]=pages;
+}
+function vStudy(id,num){
   const a=AM.get(id);if(!a)return vHome();
-  const p=areaProgress(id);
-  return titleBlock(`${esc(a.id)}. ${esc(a.name)}`,esc(a.blurb),[["Share of the exam",esc(a.weight)],["Practice questions",p.total],["Tried",p.seen],["Correct last time",p.right]])
-   +`<div class="row noprint" style="margin-bottom:16px"><a class="btn pri" href="#/tests/${id}">Set up a test on this area</a><a class="btn quiet" href="#/pool/${id}">Browse its questions</a></div>
-   ${withToc(a.html,"a"+id)}`;
+  const P=studyPages(a),i=Math.max(0,Math.min(P.length-1,(parseInt(num)||1)-1)),pg=P[i],url=n=>`#/study/${id}/${n+1}`;
+  const same=P.map((x,n)=>({x,n})).filter(({x})=>x.ti===pg.ti),part=same.findIndex(({n})=>n===i);
+  const topics=[...new Set(P.map(x=>x.ti))].map(ti=>{const f=P.findIndex(x=>x.ti===ti),on=ti===pg.ti;
+    return `<li><a href="${url(f)}" ${on&&f===i?'aria-current="page"':on?'aria-current="true"':""}>${P[f].t}</a>${on?`<ol>${same.flatMap(({x,n})=>x.heads.map(h=>`<li><a href="${url(n)}" ${n===i?'aria-current="page"':""}>${h}</a></li>`)).join("")}</ol>`:""}</li>`}).join("");
+  const p=areaProgress(id),links=`<div class="row noprint" style="margin-bottom:16px"><a class="btn pri" href="#/tests/${id}">Set up a test on this area</a><a class="btn quiet" href="#/pool/${id}">Browse its questions</a></div>`;
+  return (i===0?titleBlock(`${esc(a.id)}. ${esc(a.name)}`,esc(a.blurb),[["Share of the exam",esc(a.weight)],["Practice questions",p.total],["Tried",p.seen],["Correct last time",p.right]])+links
+      :`<h1 style="font-size:1.5rem">${esc(a.id)}. ${esc(a.name)}</h1>`)
+   +`<div class="cols paged${i?"":" first"}"><details class="sheet side topics noprint" ${matchMedia("(min-width:1280px)").matches?"open":""}><summary>Topics in this section</summary><ol>${topics}</ol></details>
+     <div class="mainc"><div class="sheet prose"><h3>${pg.t}${same.length>1?` <span class="muted small">part ${part+1} of ${same.length}</span>`:""}</h3>${pg.html}</div>
+     <div class="pager noprint"><a class="btn" id="pgPrev" href="${url(i-1)}" ${i?"":'aria-disabled="true" tabindex="-1"'}>Previous</a><span>Page ${i+1} of ${P.length}</span>${i<P.length-1?`<a class="btn pri" id="pgNext" href="${url(i+1)}">Next</a>`:`<a class="btn pri" href="#/tests/${id}">Test this area</a>`}</div></div></div>`;
 }
 // number each <h3> so long notes get a jump list
 function withToc(html,pre){
@@ -449,14 +529,14 @@ const NAV=()=>[["#/home","Home"],["#/tests","Tests and quizzes"],["#/pool","Full
   ["grp","Ontario law"],...Object.entries(DATA.pages).map(([k,p])=>["#/page/"+k,p.nav])];
 function render(){
   clearInterval(tick);
-  const h=location.hash||"#/home",[,view,arg]=h.split("/");
+  const h=location.hash||"#/home",[,view,arg,sub]=h.split("/");
   $("#nav").innerHTML=`<p class="brand">NPPE study guide</p><p class="sub">Ontario P.Eng. licence, PEO</p>`+NAV().map(([u,l])=>u==="grp"?`<p class="grp">${esc(l)}</p>`:`<a href="${u}" ${h===u||(u!=="#/home"&&h.startsWith(u+"/"))?'aria-current="page"':""}>${esc(l)}</a>`).join("")
     +`<button type="button" class="theme" data-act="theme">${document.documentElement.dataset.theme==="dark"?"Light mode":"Dark mode"}</button>`;
   $("#nav").classList.remove("open");$("#menuBtn").setAttribute("aria-expanded","false");
   const m=$("#main");
   const top=(h==="#/home"?"":`<div class="row noprint" style="margin-bottom:14px"><button class="quiet" data-act="back">Back</button></div>`)
     +(quiz&&view!=="quiz"?`<div class="sheet resume noprint"><div class="row"><span class="grow" style="min-width:200px"><b>Test in progress:</b> ${esc(quiz.title)}. ${quiz.ids.filter(x=>quiz.ans[x]!=null).length} of ${quiz.ids.length} answered, clock paused.</span><button class="pri" data-go="#/quiz">Resume test</button><button data-act="abandon">Discard test</button></div></div>`:"");
-  m.innerHTML=top+(view==="study"?vStudy(arg):view==="page"&&DATA.pages[arg]?vPage(arg):view==="tests"?vTests(arg):view==="pool"?vPool(arg):view==="quiz"?vQuiz():view==="results"?vResults():vHome());
+  m.innerHTML=top+(view==="study"?vStudy(arg,sub):view==="page"&&DATA.pages[arg]?vPage(arg):view==="tests"?vTests(arg):view==="pool"?vPool(arg):view==="quiz"?vQuiz():view==="results"?vResults():vHome());
   if(view==="quiz"&&quiz){
     if(quiz.paused){quiz.start+=Date.now()-quiz.paused;delete quiz.paused}
     const clock=()=>{const el=$("#clock");if(!el)return;const used=(Date.now()-quiz.start)/1000;
@@ -519,6 +599,8 @@ document.addEventListener("submit",e=>{
   if(quiz)ask("You have a test in progress. Starting a new one discards it.","Discard and start new",()=>startFromSetup({}));else startFromSetup({});
 });
 document.addEventListener("keydown",e=>{
+  if(location.hash.startsWith("#/study/")&&!$("#dlg").open&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey){
+    if(e.key==="ArrowRight")$("#pgNext")?.click();else if(e.key==="ArrowLeft")$("#pgPrev:not([aria-disabled])")?.click();return}
   if(!quiz||$("#dlg").open||!location.hash.startsWith("#/quiz")||e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)&&e.target.type!=="radio"&&e.target.type!=="checkbox")return;
   const i="abcdefgh".indexOf(e.key.toLowerCase());
   if(i>=0){const r=$("#o"+i);if(r&&!r.disabled){r.checked=true;r.dispatchEvent(new Event("change",{bubbles:true}))}}
