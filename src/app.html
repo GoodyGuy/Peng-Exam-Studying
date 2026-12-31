@@ -339,11 +339,9 @@ function vHome(){
    <h2>About the exam</h2>${withToc(DATA.exam.html,"ex")}
    ${hist.length?`<h2>Your recent tests</h2><div class="sheet"><table><tr><th>Test</th><th>Date</th><th>Score</th></tr>${hist.slice(0,10).map(h=>`<tr><td>${esc(h.title)}</td><td>${new Date(h.when).toLocaleString()}</td><td>${h.right} / ${h.total} (${Math.round(100*h.right/h.total)}%)</td></tr>`).join("")}</table><button class="quiet" data-act="reset">Clear all saved progress</button></div>`:""}`;
 }
-// Cut an area's notes into pages of about one screen: a page never crosses an <h3> topic, and breaks fall on
-// an <h4>, then between blocks, then between list items or table rows.
-// lines of text that fit on this screen under the header and above the Previous/Next bar
-// shortcut: measured once at load, so a window resized later needs a reload to be paged again
-const PAGE_LINES=Math.max(12,Math.min(40,Math.floor((innerHeight-250)/(innerWidth<1700?29.5:26)))),pagesCache={};
+// Group an area's notes into book-like pages: each <h3> topic starts a new page, and the text under an <h4>
+// is never split, so a long one makes a taller page. PAGE_LINES is the length a page aims for.
+const PAGE_LINES=34,pagesCache={};
 // height of a block in lines of text: about 95 characters fit on a line, and a table column gets width by its longest cell
 function blockLines(el){
   const n=x=>x.textContent.trim().length;
@@ -353,59 +351,45 @@ function blockLines(el){
     const rows=[...el.querySelectorAll("tr")].map(r=>[...r.children].map(n)),w=[];
     rows.forEach(r=>r.forEach((c,i)=>w[i]=Math.max(w[i]||8,c)));
     const sum=w.reduce((a,b)=>a+b,0),h=rows.map(r=>Math.max(...r.map((c,i)=>Math.ceil(c/(88*Math.max(w[i]/sum,.1)))))+.65);
-    el.rowLines=h;return h.reduce((a,b)=>a+b,.6)}
+    return h.reduce((a,b)=>a+b,.6)}
   return Math.ceil(n(el)/95)+.6;
 }
 function studyPages(a){
   if(pagesCache[a.id])return pagesCache[a.id];
   const box=document.createElement("template");box.innerHTML=a.html;
-  const size=blockLines;
-  const cut=el=>{   // a list or table longer than a page becomes several
-    if(size(el)<=PAGE_LINES||!el.matches("ul,ol,table"))return [el];
-    const rows=[...(el.matches("table")?el.querySelectorAll("tr"):el.children)],lines=el.rowLines||rows.map(size),head=el.matches("table")?rows.shift():null,out=[];let cur,w=0,n=0;
-    for(const r of rows){const z=lines[n+(head?1:0)];
-      if(!cur||w+z>PAGE_LINES-3){cur=el.cloneNode(false);if(head)cur.append(head.cloneNode(true));if(el.matches("ol"))cur.start=n+1;out.push(cur);w=0}
-      cur.append(r.cloneNode(true));w+=z;n++}
-    return out};
   const topics=[];
   for(const el of box.content.children){
-    if(el.matches("h3")&&!(topics.length===1&&!topics[0].t)){topics.push({t:el.innerHTML,groups:[{h:"",els:[]}]});continue}
-    if(el.matches("h3")){topics[0].t=el.innerHTML;continue}   // text before the first topic stays on page 1
-    if(!topics.length)topics.push({t:"",groups:[{h:"",els:[]}]});
+    if(el.matches("h3")&&topics.length===1&&!topics[0].t){topics[0].t=el.innerHTML;continue}   // text before the first topic stays on page 1
+    if(el.matches("h3")||!topics.length)topics.push({t:"",groups:[{h:"",html:"",w:0}]});
+    if(el.matches("h3")){topics.at(-1).t=el.innerHTML;continue}
     const g=topics.at(-1).groups;
-    if(el.matches("h4"))g.push({h:el.innerHTML,els:[]});else g.at(-1).els.push(...cut(el))}
+    if(el.matches("h4"))g.push({h:el.innerHTML,html:el.outerHTML,w:1.5});
+    else{g.at(-1).html+=el.outerHTML;g.at(-1).w+=blockLines(el)}}
   const pages=[];
   topics.forEach((tp,ti)=>{
-    let pg=null;const add=()=>{pg={ti,t:tp.t,heads:[],html:"",w:pages.length?0:7};pages.push(pg)};
+    const lead=ti?0:7;   // page 1 also carries the title block
+    const total=tp.groups.reduce((n,g)=>n+g.w,lead),goal=total/Math.max(1,Math.ceil(total/PAGE_LINES-.15)),own=[];
+    let pg={ti,t:tp.t,heads:[],html:"",w:lead};own.push(pg);
     for(const g of tp.groups){
-      if(!g.h&&!g.els.length)continue;
-      const total=g.els.reduce((n,e)=>n+size(e),0);
-      // start a sub-heading that will not fit on a new page, unless this page is still mostly empty
-      const first=(g.els[0]?size(g.els[0]):0)+(g.els[1]&&g.els[0].matches("p")&&size(g.els[0])<4?size(g.els[1]):0);
-      if(!pg||pg.html&&pg.w+total+1.5>PAGE_LINES&&(pg.w>PAGE_LINES*.6||pg.w+first>PAGE_LINES))add();
-      if(g.h){pg.heads.push(g.h);pg.html+=`<h4>${g.h}</h4>`;pg.w+=1.5}
-      g.els.forEach((e,i)=>{const z=size(e);
-        // keep a lead-in line with the list or table it introduces
-        const lead=g.els[i+1]&&e.matches("p")&&z<4?size(g.els[i+1]):0;
-        if(i&&pg.w+z+lead>PAGE_LINES+1){add();if(g.h){pg.html+=`<h4>${g.h} (continued)</h4>`;pg.w=1.5}}
-        pg.html+=e.outerHTML;pg.w+=z})}
+      if(pg.heads.length&&pg.w+g.w/2>goal)own.push(pg={ti,t:tp.t,heads:[],html:"",w:0});
+      if(g.h)pg.heads.push(g.h);
+      pg.html+=g.html;pg.w+=g.w}
     // a short last page joins the one before it
-    const l=pages.at(-1),k=pages.at(-2);
-    if(k&&l.ti===ti&&k.ti===ti&&l.w<5){k.html+=l.html.replace(/^<h4>[^<]* \(continued\)<\/h4>/,"");k.heads.push(...l.heads);pages.pop()}
-  });
+    if(own.length>1&&pg.w<goal*.4){const k=own.at(-2);k.html+=pg.html;k.heads.push(...pg.heads);k.w+=pg.w;own.pop()}
+    pages.push(...own)});
   return pagesCache[a.id]=pages;
 }
 function vStudy(id,num){
   const a=AM.get(id);if(!a)return vHome();
   const P=studyPages(a),i=Math.max(0,Math.min(P.length-1,(parseInt(num)||1)-1)),pg=P[i],url=n=>`#/study/${id}/${n+1}`;
-  const same=P.map((x,n)=>({x,n})).filter(({x})=>x.ti===pg.ti),part=same.findIndex(({n})=>n===i);
+  const same=P.map((x,n)=>({x,n})).filter(({x})=>x.ti===pg.ti);
   const topics=[...new Set(P.map(x=>x.ti))].map(ti=>{const f=P.findIndex(x=>x.ti===ti),on=ti===pg.ti;
     return `<li><a href="${url(f)}" ${on&&f===i?'aria-current="page"':on?'aria-current="true"':""}>${P[f].t}</a>${on?`<ol>${same.flatMap(({x,n})=>x.heads.map(h=>`<li><a href="${url(n)}" ${n===i?'aria-current="page"':""}>${h}</a></li>`)).join("")}</ol>`:""}</li>`}).join("");
   const p=areaProgress(id),links=`<div class="row noprint" style="margin-bottom:16px"><a class="btn pri" href="#/tests/${id}">Set up a test on this area</a><a class="btn quiet" href="#/pool/${id}">Browse its questions</a></div>`;
   return (i===0?titleBlock(`${esc(a.id)}. ${esc(a.name)}`,esc(a.blurb),[["Share of the exam",esc(a.weight)],["Practice questions",p.total],["Tried",p.seen],["Correct last time",p.right]])+links
       :`<h1 style="font-size:1.5rem">${esc(a.id)}. ${esc(a.name)}</h1>`)
    +`<div class="cols paged${i?"":" first"}"><details class="sheet side topics noprint" ${matchMedia("(min-width:1280px)").matches?"open":""}><summary>Topics in this section</summary><ol>${topics}</ol></details>
-     <div class="mainc"><div class="sheet prose"><h3>${pg.t}${same.length>1?` <span class="muted small">part ${part+1} of ${same.length}</span>`:""}</h3>${pg.html}</div>
+     <div class="mainc"><div class="sheet prose"><h3>${pg.t}</h3>${pg.html}</div>
      <div class="pager noprint"><a class="btn" id="pgPrev" href="${url(i-1)}" ${i?"":'aria-disabled="true" tabindex="-1"'}>Previous</a><span>Page ${i+1} of ${P.length}</span>${i<P.length-1?`<a class="btn pri" id="pgNext" href="${url(i+1)}">Next</a>`:`<a class="btn pri" href="#/tests/${id}">Test this area</a>`}</div></div></div>`;
 }
 // number each <h3> so long notes get a jump list

@@ -13,7 +13,7 @@ It is one HTML file with no dependencies. You can also download `index.html` and
 - **Study mode**: submit each answer to see at once whether it is right and why. You can ask for a hint, rule out a wrong option, or reveal the answer.
 - **Results**: score against the 65 pass line, score by syllabus area, and a review of every question. Missed questions are collected so you can retry them.
 - **Full question pool**: browse and search every question, filter by area, source or status.
-- **Study notes** for each syllabus area, with key points highlighted and split into pages sized to your screen (use Previous and Next, or the left and right arrow keys). Also summaries of the Professional Engineers Act and Regulation 941, a page of numbers to memorize, and official links.
+- **Study notes** for each syllabus area, with key points highlighted and split into pages like a book (use Previous and Next, or the left and right arrow keys). Also summaries of the Professional Engineers Act and Regulation 941, a page of numbers to memorize, and official links.
 - **Dark mode**: toggle at the bottom of the side menu.
 
 Progress is saved in your browser only. Nothing is sent anywhere.
